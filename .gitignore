@@ -1,0 +1,4 @@
+/.lake/
+/private/
+*.olean
+.DS_Store
