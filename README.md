@@ -95,8 +95,10 @@ forbidden-token check on every push and pull request to `main`.
 
 ## How this was made
 
-The proofs were written by Claude (Anthropic) under the supervision of Adrian Lam, who chose the
-statements; Lean checks every proof.
+The mathematics comes from the sources cited in each file and in this README. Claude (Anthropic)
+wrote the Lean formalization under the supervision of Adrian Lam, who chose and approved every
+formal statement. Lean checks every proof. Where a formal proof follows a different route from
+its source, this is recorded in docs/DEVIATIONS.md.
 
 ## Citation
 
