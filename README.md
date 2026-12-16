@@ -11,7 +11,7 @@ formalized chapters of two textbooks, Gilbarg–Trudinger and Krylov, together w
 and parabolic oblique/Robin problems and the parabolic Sobolev embedding. Everything here is
 proved in Lean from Mathlib, PaperLib and Tau Ceti; nothing is assumed.
 
-**Status:** 904 Lean files, 203,865 lines; no `sorry`, and every declaration
+**Status:** 904 Lean files, 203,864 lines; no `sorry`, and every declaration
 depends only on the standard axioms `propext`, `Classical.choice`, `Quot.sound`.
 
 **Overview pages:** [Lean formalizations](https://www.asc.ohio-state.edu/lam.184/lean.html) (all
