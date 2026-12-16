@@ -1,20 +1,228 @@
 # ReactionDiffusionLib
 
 [![CI](https://github.com/kylamadrian-hub/ReactionDiffusionLib/actions/workflows/ci.yml/badge.svg)](https://github.com/kylamadrian-hub/ReactionDiffusionLib/actions/workflows/ci.yml)
+[![Kernel replay](https://github.com/kylamadrian-hub/ReactionDiffusionLib/actions/workflows/kernel-replay.yml/badge.svg)](https://github.com/kylamadrian-hub/ReactionDiffusionLib/actions/workflows/kernel-replay.yml)
 
-A Lean 4 library of proved results on reaction–diffusion equations: classical foundations
-(comparison principles, heat-kernel and Duhamel calculus, the Cauchy problem, maximum
-principles, regularity and compactness, ODE tools) and published results on travelling waves,
-forced waves, front tails and Liouville theorems, each in a folder named after its subject.
-Everything here is proved in Lean from Mathlib; nothing is assumed.
+A Lean 4 library of proved results on reaction–diffusion equations and the linear elliptic and
+parabolic theory behind them: classical foundations (comparison principles, heat-kernel and
+Duhamel calculus, the Cauchy problem, maximum principles, regularity and compactness, ODE tools),
+published results on travelling waves, forced waves, front tails and Liouville theorems, and
+formalized chapters of two textbooks, Gilbarg–Trudinger and Krylov, together with the elliptic
+and parabolic oblique/Robin problems and the parabolic Sobolev embedding. Everything here is
+proved in Lean from Mathlib, PaperLib and Tau Ceti; nothing is assumed.
 
-**Status:** 162 Lean files, 37,657 lines; no `sorry`, and every declaration depends only on
-the standard axioms `propext`, `Classical.choice`, `Quot.sound`.
+**Status:** 904 Lean files, 203,865 lines; no `sorry`, and every declaration
+depends only on the standard axioms `propext`, `Classical.choice`, `Quot.sound`.
+
+**Overview pages:** [Lean formalizations](https://www.asc.ohio-state.edu/lam.184/lean.html) (all
+projects) · [Elliptic and parabolic estimates](https://www.asc.ohio-state.edu/lam.184/gt.html)
+(Gilbarg–Trudinger results and their parabolic counterparts, with one-page PDFs) ·
+[The oblique derivative problem](https://www.asc.ohio-state.edu/lam.184/oblique.html) (results,
+dependencies and PDFs).
+
+## How to read the main results
+
+The sections below list the main theorems of the textbook and PDE-theory folders by topic: the
+statement, the book reference (printed page of the edition cited in [Citation](#citation)), the
+Lean name, a link **[Lean]** to the Lean statement (its docstring quotes the printed statement,
+if any, and lists every encoding choice) and, where available, a link **[PDF]** to a one-page typeset version.
+
+Conventions: a constant $C = C(n, \alpha, \dots)$ is chosen before the data and depends only on
+the listed quantities; where a norm is a sum of parts, the Lean statement bounds each part
+(equivalent up to a numerical factor in $C$). Dimension $n \ge 1$ throughout, and domains need
+not be connected unless stated. Krylov's functions are complex-valued (the real case is a
+special case). The differences from the printed statements are listed in
+[Errata and deviations](#errata-and-deviations).
+
+## 1. Schauder theory and the oblique derivative problem
+
+Folders `GilbargTrudinger/Ch06_Schauder/` (Gilbarg–Trudinger §6.7, "Other boundary conditions;
+the oblique derivative problem"), `ObliqueProblem/` and `EllipticOblique/`.
+
+Setting: $Lu = a^{ij}D_{ij}u + b^iD_iu + cu$ with $a^{ij}\xi_i\xi_j \ge \lambda\lvert\xi\rvert^2$,
+$Nu = \gamma u + \beta\cdot Du$; Hölder norms as in GT (4.5)–(4.6), with GT's weighted norms
+$\lvert\cdot\rvert'$ and $\lvert\cdot\rvert^{\ast}$. The gradient of $u$ on the boundary is a
+continuous extension of $Du$, used in the boundary condition. In Lemma 6.29 and Theorem 6.30 the
+bound $\Lambda$ applies to the sup norm and the Hölder seminorm of each coefficient separately.
+Lean names are in `ReactionDiffusionLib.GilbargTrudinger` unless written in full.
+
+* **Theorem 6.26** (GT p. 123). Let $x_0 \in \overline{\mathbb R^n_+}$, $B_R^+ = B_R(x_0)\cap\mathbb R^n_+$, $T = B_{2R}(x_0)\cap\lbrace x_n = 0\rbrace$, and let $u \in C^2(B_{2R}^+)\cap C^1(B_{2R}^+\cup T)$ solve $\Delta u = f$ in $B_{2R}^+$, $au + b\cdot Du = \varphi$ on $T$, with $a \le 0$, $b_n \gt 0$, $f \in C^\alpha$, $\varphi \in C^{1,\alpha}(T)$. Then $u \in C^{2,\alpha}(\overline{B_R^+})$ and
+  $$\lvert u\rvert'_{2,\alpha;B_R^+} \le C\left(\lvert u\rvert_{0;B_{2R}^+} + R\lvert b\rvert^{-1}\lvert\varphi\rvert'_{1,\alpha;T} + R^2\lvert f\rvert'_{0,\alpha;B_{2R}^+}\right),\qquad C = C(n,\alpha,b_n/\lvert b\rvert).$$
+  GT normalises $\lvert b\rvert = 1$; the Lean statement allows any $b$, hence the factor $\lvert b\rvert^{-1}$.
+  `gt_thm_6_26` · [Lean](ReactionDiffusionLib/GilbargTrudinger/Ch06_Schauder/Thm6_26.lean)
+* **Lemma 6.27** (GT p. 125). For a bounded open $\Omega \subset \mathbb R^n_+$ with boundary portion $T$ on $\lbrace x_n = 0\rbrace$ and $u$, $f$, $\varphi$, $a$, $b$ as in Theorem 6.26: $\lvert u\rvert^{\ast}_{2,\alpha;\Omega\cup T} \le C(\lvert u\rvert_{0;\Omega} + \lvert b\rvert^{-1}\lvert\varphi\rvert_{1,\alpha;T} + \lvert f\rvert_{0,\alpha;\Omega})$, $C = C(n,\alpha,b_n/\lvert b\rvert,\mathrm{diam}(\Omega))$.
+  `gt_lemma_6_27` · [Lean](ReactionDiffusionLib/GilbargTrudinger/Ch06_Schauder/Lemma6_27.lean)
+* **Lemma 6.28** (GT p. 125). The same estimate (6.71) for $A^{ij}D_{ij}u = f$, with a constant matrix satisfying $\lambda\lvert\xi\rvert^2 \le A^{ij}\xi_i\xi_j \le \Lambda\lvert\xi\rvert^2$, and $C = C(n,\alpha,\lambda,\Lambda,b_n/\lvert b\rvert,\mathrm{diam}(\Omega))$.
+  `gt_lemma_6_28` · [Lean](ReactionDiffusionLib/GilbargTrudinger/Ch06_Schauder/Lemma6_28.lean)
+* **Lemma 6.29** (GT p. 126). For $Lu = f$ in a bounded open $\Omega\subset\mathbb R^n_+$ and $\gamma u + \beta\cdot Du = \varphi$ on the boundary portion $T$, with $\lvert\beta_n\rvert \ge \kappa \gt 0$ and coefficient norms at most $\Lambda$: (6.73) $\lvert u\rvert^{\ast}_{2,\alpha;\Omega\cup T} \le C(\lvert u\rvert_{0;\Omega} + \lvert\varphi\rvert_{1,\alpha;T} + \lvert f\rvert_{0,\alpha;\Omega})$, $C = C(n,\alpha,\lambda,\Lambda,\kappa,\mathrm{diam}(\Omega))$.
+  `gt_lemma_6_29` · [Lean](ReactionDiffusionLib/GilbargTrudinger/Ch06_Schauder/Lemma6_29.lean)
+* **Theorem 6.30** (GT p. 127). On a $C^{2,\alpha}$ domain, for $u \in C^{2,\alpha}(\overline\Omega)$ with $Lu = f$ in $\Omega$, $Nu = \varphi$ on $\partial\Omega$, $\lvert\beta\cdot\nu\rvert \ge \kappa \gt 0$ on $\partial\Omega$ and coefficient norms at most $\Lambda$: (6.77) $\lvert u\rvert_{2,\alpha;\Omega} \le C(\lvert u\rvert_{0;\Omega} + \lvert\varphi\rvert_{1,\alpha;\Omega} + \lvert f\rvert_{0,\alpha;\Omega})$, $C = C(n,\alpha,\lambda,\Lambda,\kappa,\Omega)$.
+  `gt_thm_6_30` · [Lean](ReactionDiffusionLib/GilbargTrudinger/Ch06_Schauder/Thm6_30.lean)
+* **Theorem 6.31** (GT p. 128). On a $C^{2,\alpha}$ domain, with $c \le 0$, coefficients in $C^\alpha(\overline\Omega)$, $\gamma,\beta \in C^{1,\alpha}(\partial\Omega)$ and $\gamma(\beta\cdot\nu) \gt 0$ on $\partial\Omega$: for all $f \in C^\alpha(\overline\Omega)$, $\varphi \in C^{1,\alpha}(\partial\Omega)$ the problem $Lu = f$ in $\Omega$, $Nu = \varphi$ on $\partial\Omega$ has a solution $u \in C^{2,\alpha}(\overline\Omega)$, unique even among $u \in C(\overline\Omega)\cap C^2(\Omega)$ whose gradient extends continuously to $\overline\Omega$.
+  `gt_thm_6_31` · [Lean](ReactionDiffusionLib/GilbargTrudinger/Ch06_Schauder/Thm6_31.lean)
+* **Remark after Theorem 6.31** (GT p. 130). The same conclusion for connected $\Omega$ when $\gamma(\beta\cdot\nu) \gt 0$ is replaced by $\beta\cdot\nu \ne 0$, $\gamma(\beta\cdot\nu) \ge 0$ on $\partial\Omega$, and $c \not\equiv 0$ in $\Omega$ or $\gamma \not\equiv 0$ on $\partial\Omega$.
+  `gt_thm_6_31_remark` · [Lean](ReactionDiffusionLib/GilbargTrudinger/Ch06_Schauder/Thm6_31Remark.lean)
+* **Schauder estimate near a boundary portion** (own statement; a local form of GT Theorem 6.30). Let $T$ be a $C^{2,\alpha}$ boundary portion of an open set $\Omega$ (possibly unbounded) and $\Omega' \subset \Omega$ with compact closure in $\Omega\cup T$. If $Lu = f$ in $\Omega$, $\gamma u + \beta\cdot Du = \varphi$ on $T$, $\lvert\beta\cdot\nu\rvert \ge \kappa$ on $T$ and $\lvert u\rvert \le M_0$, then $\lVert Du\rVert_{0;\Omega'} + \lVert D^2u\rVert_{0;\Omega'} + [D^2u]_{\alpha;\Omega'} \le C(M_0 + \lvert\varphi\rvert_{1,\alpha;\Omega} + \lvert f\rvert_{0,\alpha;\Omega})$, with $C$ depending only on $n,\alpha,\Omega,T,\Omega',\lambda,\Lambda,\kappa$ and the coefficient bound.
+  `ReactionDiffusionLib.ObliqueProblem.schauder_estimate_near_boundary_portion` · [Lean](ReactionDiffusionLib/ObliqueProblem/SchauderEstimateNearBoundaryPortion.lean)
+* **Unique solvability for a large shift** (own statement; proof along GT Theorems 6.30–6.31). On a bounded $C^{2,\alpha}$ domain with $\lvert\beta\cdot\nu\rvert \ge \kappa$ on $\partial\Omega$ and no sign condition on $c$ or $\gamma$, there is $\mu_0$ such that for $\mu \ge \mu_0$ the problem $(L-\mu)u = f$ in $\Omega$, $\gamma u + \beta\cdot Du = \varphi$ on $\partial\Omega$ has a solution $u \in C^{2,\alpha}(\overline\Omega)$ with $\lvert u\rvert_{2,\alpha;\Omega} \le C(\lvert f\rvert_{0,\alpha;\Omega} + \lvert\varphi\rvert_{1,\alpha;\Omega})$, unique among $u \in C(\overline\Omega)\cap C^2(\Omega)$ whose gradient extends continuously to $\overline\Omega$; $\mu_0$ depends only on $n,\alpha,\Omega,\lambda,\Lambda,\kappa$ and the coefficient bound, $C$ also on $\mu$.
+  `ReactionDiffusionLib.ObliqueProblem.exists_unique_of_large_shift` · [Lean](ReactionDiffusionLib/ObliqueProblem/ExistsUniqueOfLargeShift.lean)
+
+**Elliptic oblique/Robin problem in $W^2_p$** (own statements, modelled on Krylov §9.3: Theorem
+9.3.5, estimate (9.3.10), Exercises 9.3.6–9.3.7, pp. 194–196). Here $W^2_p(\Omega)$ is Krylov's
+space (Definitions 1.3.1–1.3.2), $\mathring W^1_p(\Omega)$ the closure of $C^\infty_c(\Omega)$ in
+$W^1_p(\Omega)$, and the boundary condition $Bu = g$ on $\partial\Omega$ is encoded as
+$Bu - g \in \mathring W^1_p(\Omega)$.
+
+* **Main theorem.** Let $\Omega\subset\mathbb R^d$ be a bounded $C^{1,1}$ domain, $1 \lt p \lt \infty$, $a$ symmetric, $\kappa$-elliptic and continuous on $\overline\Omega$, $b$, $c$ measurable and bounded, $\beta$, $\gamma$ Lipschitz on $\overline\Omega$, $\lvert\beta\cdot\nu\rvert \ge \delta \gt 0$ on $\partial\Omega$; $Lu = a^{ij}D_{ij}u + b^iD_iu + cu$, $Bu = \beta^iD_iu + \gamma u$. There are $\lambda_0 \gt 0$ and $N$ such that for $\lambda \ge \lambda_0$: (i) for $f \in L_p(\Omega)$ and $g \in W^1_p(\Omega)$ there is a unique $u \in W^2_p(\Omega)$ with $Lu - \lambda u = f$ and $Bu - g \in \mathring W^1_p(\Omega)$; (ii) every such $u$ satisfies
+  $$\lVert D^2u\rVert + \sqrt\lambda\lVert Du\rVert + \lambda\lVert u\rVert \le N\left(\lVert Lu-\lambda u\rVert + \lVert Dg\rVert + \sqrt\lambda\lVert g\rVert\right)\qquad(\text{norms in } L_p(\Omega)).$$
+  $\lambda_0$ and $N$ are chosen after the domain and the coefficients; the statement does not record how they depend on them.
+  `ReactionDiffusionLib.EllipticOblique.elliptic_obliqueRobin_W2p` · [Lean](ReactionDiffusionLib/EllipticOblique/ObliqueRobinW2p.lean)
+* **Boundary coefficients on $\partial\Omega$ only.** The same conclusions when $\beta$, $\gamma$ are given and Lipschitz on $\partial\Omega$ only, the boundary operator being formed with any Lipschitz extension to $\overline\Omega$; the solution and the constants do not depend on the extension.
+  `ReactionDiffusionLib.EllipticOblique.elliptic_obliqueRobin_W2p_of_frontier` · [Lean](ReactionDiffusionLib/EllipticOblique/ObliqueRobinW2pOfFrontier.lean)
+
+## 2. Strong solutions: local maximum principle, Hölder and Harnack estimates
+
+Folder `GilbargTrudinger/Ch09_StrongSolutions/` (Gilbarg–Trudinger §9.7, "A local maximum
+principle", and §9.8, "Hölder and Harnack estimates"). Lean names are in the namespace
+`ReactionDiffusionLib.GilbargTrudinger`.
+
+Setting: strong solutions $u \in W^{2,n}(\Omega)$, with weak derivatives; equations and
+inequalities hold almost everywhere, and suprema, infima and oscillations are essential ones
+(for the continuous representative, the pointwise ones). $L = a^{ij}D_{ij} + b^iD_i + c$ is
+strictly elliptic with constant $\lambda$, has bounded coefficients and satisfies (9.47):
+$\Lambda/\lambda \le \gamma$ and $(\lvert b\rvert/\lambda)^2,\ \lvert c\rvert/\lambda \le \nu$. A
+constant $C = C(n,\gamma,\nu R^2,p)$ is one constant serving all data with $\nu R^2 \le K$, for
+each bound $K$. Balls are $B = B_{2R}(y) \subset \Omega$.
+
+* **Theorem 9.20** (GT p. 244). If $Lu \ge f$ with $f \in L^n(\Omega)$, then for $p \gt 0$, (9.48) $\sup_{B_R(y)} u \le C\left(\left(\frac{1}{\lvert B\rvert}\int_B (u^+)^p\right)^{1/p} + \frac{R}{\lambda}\lVert f\rVert_{L^n(B)}\right)$, $C = C(n,\gamma,\nu R^2,p)$.
+  `gt_thm_9_20` · [Lean](ReactionDiffusionLib/GilbargTrudinger/Ch09_StrongSolutions/Thm9_20.lean) · [PDF](docs/results/GT_9_20_elliptic.pdf)
+* **Corollary 9.21** (GT p. 246). If $Lu \le f$, (9.50) holds for $\sup(-u)$ with $(u^-)^p$; if $Lu = f$, it holds for $\sup\lvert u\rvert$ with $\lvert u\rvert^p$; one constant serves both.
+  `gt_cor_9_21` · [Lean](ReactionDiffusionLib/GilbargTrudinger/Ch09_StrongSolutions/Cor9_21.lean) · [PDF](docs/results/GT_9_21_elliptic.pdf)
+* **(9.51)** (GT p. 246). If $u \in W^{2,n}(B_R(y))$ and $Lu \ge 0$, $u \ge 0$ in $B_R(y)$, then $u(y) \le \frac{C}{R^n}\int_{B_R(y)} u$, $C = C(n,\gamma,\nu R^2)$.
+  `gt_eq_9_51` · [Lean](ReactionDiffusionLib/GilbargTrudinger/Ch09_StrongSolutions/Eq9_51.lean)
+* **Theorem 9.22** (weak Harnack inequality, GT p. 246). If $Lu \le f$ in $\Omega$, $f \in L^n(\Omega)$ and $u \ge 0$ in $B$, then (9.52) $\left(\frac{1}{\lvert B_R\rvert}\int_{B_R} u^p\right)^{1/p} \le C\left(\inf_{B_R} u + \frac{R}{\lambda}\lVert f\rVert_{L^n(B)}\right)$, with $p \gt 0$ and $C$ depending only on $n,\gamma,\nu R^2$.
+  `gt_thm_9_22` · [Lean](ReactionDiffusionLib/GilbargTrudinger/Ch09_StrongSolutions/Thm9_22.lean) · [PDF](docs/results/GT_9_22_elliptic.pdf)
+* **Lemma 9.23** (GT p. 248). Let $K_0$ be a cube, $w \in L^1(K_0)$, $\Gamma_k = \lbrace x \in K_0 : w(x) \le k\rbrace$. If there are $0 \lt \delta \lt 1$ and $C$ with $\sup_{K_0\cap K_{3r}(z)}(w-k) \le C$ whenever $K_r(z) \subset K_0$ and $\lvert\Gamma_k\cap K_r(z)\rvert \ge \delta\lvert K_r(z)\rvert$, then (9.59) $\sup_{K_0}(w-k) \le C\left(1 + \log(\lvert\Gamma_k\rvert/\lvert K_0\rvert)/\log\delta\right)$ for every $k$ with $\lvert\Gamma_k\rvert \gt 0$ (for $\lvert\Gamma_k\rvert = 0$ the right side is $+\infty$).
+  `gt_lemma_9_23` · [Lean](ReactionDiffusionLib/GilbargTrudinger/Ch09_StrongSolutions/Lemma9_23.lean)
+* **Corollary 9.24** (Hölder estimate, GT p. 250). If $Lu = f$ in $\Omega$, $B_0 = B_{R_0}(y) \subset \Omega$ and $R \le R_0$, then (9.62) $\mathrm{osc}_{B_R(y)} u \le C(R/R_0)^\alpha(\mathrm{osc}_{B_0} u + \bar kR_0)$ with $\bar k = \lambda^{-1}\lVert f - cu\rVert_{L^n(B_0)}$ and $C$, $\alpha \gt 0$ depending only on $n,\gamma,\nu R_0^2$. As printed, (9.62) is the case $\lambda = 1$, the normalisation made in the proof of Theorem 9.22; by scaling, the general form has the factor $\lambda^{-1}$ in $\bar k$, and that is the form formalized here (see [Errata and deviations](#errata-and-deviations), GT-E1).
+  `gt_cor_9_24` · [Lean](ReactionDiffusionLib/GilbargTrudinger/Ch09_StrongSolutions/Cor9_24.lean) · [PDF](docs/results/GT_9_24_elliptic.pdf)
+* **Corollary 9.25** (Harnack inequality, GT p. 250). If $Lu = 0$ and $u \ge 0$ in $\Omega$, then (9.63) $\sup_{B_R(y)} u \le C\inf_{B_R(y)} u$, $C = C(n,\gamma,\nu R^2)$.
+  `gt_cor_9_25` · [Lean](ReactionDiffusionLib/GilbargTrudinger/Ch09_StrongSolutions/Cor9_25.lean) · [PDF](docs/results/GT_9_25_elliptic.pdf)
+
+## 3. Parabolic L<sub>p</sub> theory (Krylov, Chapters 1–4)
+
+Folder `Krylov/` (N. V. Krylov, *Lectures on Elliptic and Parabolic Equations in Sobolev Spaces*,
+Chapters 1–4). Lean names are in the namespace `ReactionDiffusionLib.Krylov`.
+
+Setting: $\mathbb R^{d+1}_T = \lbrace (t,x) : t \gt T\rbrace$ for $T \in [-\infty,\infty)$, and
+$Lu = a^{ij}(t)D_{ij}u$ with $a$ measurable in $t$, symmetric and
+$\kappa\lvert\xi\rvert^2 \le a^{ij}\xi_i\xi_j \le \kappa^{-1}\lvert\xi\rvert^2$. Equations are
+backward: $u_t + Lu - \lambda u = f$. $W^{1,2}_p(\mathbb R^{d+1}_T)$ is the class of $u$ with
+$u, u_t, Du, D^2u \in L_p$ in the sense of Krylov's Definition 2.2.1, and $W^2_p(\mathbb R^d)$
+the class of Chapter 1; norms are in $L_p(\mathbb R^{d+1}_T)$ unless stated. $Q_r = (0,r^2)\times B_r$.
+The folder `ParabolicSobolev/` is internal (Campanato and Poincaré steps of the parabolic
+embedding).
+
+**Chapter 2.**
+
+* **Lemma 2.1.1** (p. 46). For $u \in C^{1,k+2}_0(\mathbb R^{d+1}_T)$, $f = u_t + Lu - \lambda u$, $\lambda \gt 0$ and $n \le k$: $\lVert D^nu_t\rVert_2 + \lVert D^nD^2u\rVert_2 + \sqrt\lambda\lVert D^nDu\rVert_2 + \lambda\lVert D^nu\rVert_2 \le N\lVert D^nf\rVert_2$, $N = N(d,\kappa,k)$.
+  `krylov_lemma_2_1_1` · [Lean](ReactionDiffusionLib/Krylov/Ch02_Parabolic/Lemma2_1_1.lean)
+* **Theorem 2.1.6** (p. 50). For $\lambda \gt 0$ and $1 \le p \lt \infty$, the set $\lbrace(\partial_t + \Delta - \lambda)\phi : \phi \in C^\infty_0(\mathbb R^{d+1})\rbrace$ is dense in $L_p(\mathbb R^{d+1})$.
+  `krylov_thm_2_1_6` · [Lean](ReactionDiffusionLib/Krylov/Ch02_Parabolic/Theorem2_1_6.lean)
+* **Lemma 2.1.7** (p. 50). Let $\lambda \gt 0$ and $u$ have continuous $u_t$, $Du$, $D^2u$ on $\mathbb R^{d+1}$. If $u$ is bounded above and $u_t + \Delta u - \lambda u \ge 0$, then $u \le 0$; if $u$ is bounded and $u_t + \Delta u - \lambda u = 0$, then $u \equiv 0$.
+  `krylov_lemma_2_1_7` · [Lean](ReactionDiffusionLib/Krylov/Ch02_Parabolic/Lemma2_1_7.lean)
+* **Density** (p. 51, case $r = 1$, $k = 0$). For $1 \le p \lt \infty$, $C^{1,2}_0(\overline{\mathbb R^{d+1}_T})$ is dense in $W^{1,2}_p(\mathbb R^{d+1}_T)$.
+  `krylov_density_C012_W12p` · [Lean](ReactionDiffusionLib/Krylov/Ch02_Parabolic/DensityC012W12p.lean)
+* **Theorem 2.2.8** (p. 54). For $\lambda \gt 0$ and $f \in L_2(\mathbb R^{d+1}_T)$, $u_t + \Delta u - \lambda u = f$ has a unique solution $u \in W^{1,2}_2(\mathbb R^{d+1}_T)$, and $\lVert u_t\rVert_2 + \lVert D^2u\rVert_2 + \lambda\lVert u\rVert_2 \le N\lVert u_t + \Delta u - \lambda u\rVert_2$ for all $u \in W^{1,2}_2$.
+  `krylov_thm_2_2_8` · [Lean](ReactionDiffusionLib/Krylov/Ch02_Parabolic/Theorem2_2_8.lean)
+* **Lemma 2.2.11 (i)** (p. 55). For $\lambda \gt 0$, $1 \le p \lt \infty$ and $f \in L_p(\mathbb R^{d+1}_T)$, the integral defining $\mathcal G_\lambda f$ (Krylov, Remark 2.1.3, (6), p. 48) converges absolutely almost everywhere and $\lVert\mathcal G_\lambda f\rVert_p \le \lambda^{-1}\lVert f\rVert_p$.
+  `krylov_lemma_2_2_11_i` · [Lean](ReactionDiffusionLib/Krylov/Ch02_Parabolic/Lemma2_2_11i.lean)
+* **Lemma 2.2.11 (ii)** (p. 55). For $u \in W^{1,2}_p(\mathbb R^{d+1}_T)$, $1 \le p \lt \infty$: $u = \mathcal G_\lambda(\lambda u - Lu - u_t)$ almost everywhere.
+  `krylov_lemma_2_2_11_ii` · [Lean](ReactionDiffusionLib/Krylov/Ch02_Parabolic/Lemma2_2_11ii.lean)
+* **Theorem 2.2.12** (p. 56). For $\lambda \gt 0$ and $f \in W^{0,k}_2(\mathbb R^{d+1}_T)$, $u_t + Lu - \lambda u = f$ has a unique solution $u \in W^{1,k+2}_2(\mathbb R^{d+1}_T)$; and for $\lambda \ge 0$, $\lVert u_t\rVert_{W^{0,k}_2} + \lVert D^2u\rVert_{W^{0,k}_2} + \lambda\lVert u\rVert_{W^{0,k}_2} \le N\lVert u_t + Lu - \lambda u\rVert_{W^{0,k}_2}$, $N = N(d,\kappa,k)$.
+  `krylov_thm_2_2_12` · [Lean](ReactionDiffusionLib/Krylov/Ch02_Parabolic/Theorem2_2_12.lean)
+
+**Chapter 3** (filtrations of partitions, maximal and sharp functions). $(\mathbb C_n)$ is a
+filtration of partitions of a measure space $(\Omega,\mu)$ with constant $N_0$ (Definition
+3.1.1), `𝓜f` and `f^#` are the dyadic maximal and sharp functions, and on
+$\mathbb R^{d+1}$, $\mathbb R^d$ `𝕄f` and `f^♯` denote the maximal and sharp
+functions over cylinders and balls (§3.3); $q = p/(p-1)$. Each Lean statement assumes the
+standing assumptions of p. 73 that it uses.
+
+| Result | Statement | Lean |
+| --- | --- | --- |
+| Example 3.1.2 (p. 74) | for `d ≥ 1`, the dyadic cubes form a filtration of partitions of `ℝ^d` | `krylov_example_3_1_2` · [Lean](ReactionDiffusionLib/Krylov/Ch03_Filtrations/Example3_1_2.lean) |
+| Example 3.1.3 (p. 74) | the parabolic dyadic cubes form a filtration of partitions of `ℝ^{d+1}` | `krylov_example_3_1_3` · [Lean](ReactionDiffusionLib/Krylov/Ch03_Filtrations/Example3_1_3.lean) · [PDF](docs/results/GT_9_further_Krylov_Example_3_1_3.pdf) |
+| Lemma 3.1.6 (pp. 75–76) | (i) `∫ f_τ dμ = ∫ f dμ`, also over `{τ < ∞}`, for `f ≥ 0` and a stopping time `τ`; (ii) `τ = inf{n : g_n > λ}` is a stopping time with `g_τ ≤ N₀λ` and `μ{τ < ∞} ≤ λ⁻¹ ∫_{τ<∞} g dμ` | `krylov_lemma_3_1_6` · [Lean](ReactionDiffusionLib/Krylov/Ch03_Filtrations/Lemma3_1_6.lean) · [PDF](docs/results/GT_9_further_Krylov_Lemma_3_1_6.pdf) |
+| Corollary 3.2.1 (p. 78) | weak (1,1): `μ{𝓜g > λ} ≤ λ⁻¹ ∫ g 1{𝓜g > λ} dμ` for `g ≥ 0` integrable | `krylov_cor_3_2_1` · [Lean](ReactionDiffusionLib/Krylov/Ch03_Filtrations/Corollary3_2_1.lean) |
+| Corollary 3.2.3 (p. 78) | `‖𝓜g‖_p ≤ q ‖g‖_p` for `g ≥ 0` integrable, `1 < p < ∞` | `krylov_cor_3_2_3` · [Lean](ReactionDiffusionLib/Krylov/Ch03_Filtrations/Corollary3_2_3.lean) |
+| Theorem 3.2.4 (p. 79) | Hardy–Littlewood: `‖𝓜g‖_p ≤ q ‖g‖_p` for `g ∈ L_p`, `1 < p < ∞` | `krylov_thm_3_2_4` · [Lean](ReactionDiffusionLib/Krylov/Ch03_Filtrations/Theorem3_2_4.lean) |
+| Lemma 3.2.9 (p. 80) | `μ{‖f‖ ≥ c} ≤ (4/c) ∫ 1{𝓜f > c/(2N₀)} f^# dμ` (with `2/c` if `f ≥ 0`) | `krylov_lemma_3_2_9` · [Lean](ReactionDiffusionLib/Krylov/Ch03_Filtrations/Lemma3_2_9.lean) |
+| Theorem 3.2.10 (p. 81) | Fefferman–Stein: `‖f‖_p ≤ N ‖f^#‖_p`, `N = (2q)^p N₀^(p−1)` | `krylov_thm_3_2_10` · [Lean](ReactionDiffusionLib/Krylov/Ch03_Filtrations/Theorem3_2_10.lean) |
+| Remark 3.2.12 (4) (p. 82) | `‖f^#_p‖_q ≤ N ‖f^#‖_q` for `1 < p < q < ∞`, `N = N(p, q, N₀)` | `krylov_remark_3_2_12` · [Lean](ReactionDiffusionLib/Krylov/Ch03_Filtrations/Remark3_2_12.lean) |
+| Theorem 3.3.1 (p. 87) | dyadic `g^#` ≤ `N g^♯` pointwise; `‖g‖_p ≤ N ‖g^♯‖_p` on `ℝ^{d+1}` and (for `d ≥ 1`) on `ℝ^d` | `krylov_thm_3_3_1` · [Lean](ReactionDiffusionLib/Krylov/Ch03_Filtrations/Theorem3_3_1.lean) |
+| Theorem 3.3.2 (p. 88) | the cylinder and ball maximal functions are bounded on `L_p`, `1 < p < ∞` | `krylov_thm_3_3_2` · [Lean](ReactionDiffusionLib/Krylov/Ch03_Filtrations/Theorem3_3_2.lean) |
+| Corollary 3.3.3 (p. 90) | `‖g^♯‖_p ≤ N(d, p) ‖g^#‖_p` on `ℝ^{d+1}` and on `ℝ^d` | `krylov_cor_3_3_3` · [Lean](ReactionDiffusionLib/Krylov/Ch03_Filtrations/Corollary3_3_3.lean) |
+
+**Chapter 4** ($0 \lt \kappa \lt 1$).
+
+* **Lemma 4.2.5** (p. 102). If $u \in C^\infty_0(\mathbb R^{d+1})$ and $u_t + Lu = 0$ in $Q_2$, then $\lvert D^mD^2u\rvert^2 + \lvert D^mu_t\rvert^2 \le N\int_{Q_2}\lvert D^2u\rvert^2$ at every point of $Q_1$, $N = N(d,m,\kappa)$.
+  `krylov_lemma_4_2_5` · [Lean](ReactionDiffusionLib/Krylov/Ch04_Parabolic/Lemma4_2_5.lean)
+* **Theorem 4.2.6** (p. 103). If $u$ is smooth, $u_t + Lu = 0$ in $Q_{\nu r}$, $\nu \ge 2$, $r \gt 0$, then the mean square oscillation of $D^2u$ over $Q_r$ is at most $N\nu^{-2}$ times the mean of $\lvert D^2u\rvert^2$ over $Q_{\nu r}$, $N = N(d,\kappa)$.
+  `krylov_thm_4_2_6` · [Lean](ReactionDiffusionLib/Krylov/Ch04_Parabolic/Theorem4_2_6.lean)
+* **Theorem 4.3.8** (p. 109). Let $1 \lt p \lt \infty$. (i) For $\lambda \gt 0$ and $f \in L_p(\mathbb R^{d+1}_T)$, $u_t + Lu - \lambda u = f$ has a unique solution $u \in W^{1,2}_p(\mathbb R^{d+1}_T)$, and $\lVert u_t\rVert_p + \lVert D^2u\rVert_p + \lambda\lVert u\rVert_p \le N\lVert u_t + Lu - \lambda u\rVert_p$ for all $u \in W^{1,2}_p$. (ii) For constant coefficients, the same in $W^2_p(\mathbb R^d)$ for $Lu - \lambda u = f$, with $\lVert D^2u\rVert_p + \lambda\lVert u\rVert_p \le N\lVert Lu - \lambda u\rVert_p$. In both, $N = N(d,\kappa,p)$.
+  `krylov_thm_4_3_8` · [Lean](ReactionDiffusionLib/Krylov/Ch04_Parabolic/Theorem4_3_8.lean) · [PDF](docs/results/GT_9_9_parabolic_Krylov_4_3_8.pdf)
+* **Theorem 4.3.12** (p. 111). For $1 \lt p, q \lt \infty$ and $\lambda \gt 0$: if $u \in W^{1,2}_p(\mathbb R^{d+1}_T)$ and $u_t + Lu - \lambda u \in L_q$, then $u \in W^{1,2}_q(\mathbb R^{d+1}_T)$; the same for $W^2_p(\mathbb R^d)$ with constant coefficients.
+  `krylov_thm_4_3_12` · [Lean](ReactionDiffusionLib/Krylov/Ch04_Parabolic/Theorem4_3_12.lean) · [PDF](docs/results/GT_9_further_Krylov_4_3_12.pdf)
+
+## 4. The parabolic oblique/Robin problem
+
+Folder `ParabolicOblique/` (own statement, extending Krylov's Theorem 4.3.8 and the elliptic
+oblique theory of Krylov §9.3). The equation is backward on $Q = (T,\infty)\times\Omega$,
+$T \in [-\infty,\infty)$, with no condition at $t = T$, as in Krylov's Theorem 4.3.8. The
+boundary condition $Bu = g$ on $(T,\infty)\times\partial\Omega$ is encoded as
+$Bu - g \in \mathring W^{0,1}_p(Q)$, the closure of $C^\infty_c(Q)$ in the norm
+$\lVert h\rVert_{L_p(Q)} + \lVert Dh\rVert_{L_p(Q)}$, and the boundary data range over
+$G(Q) = \lbrace g : g, g_t, Dg \in L_p(Q)\rbrace$.
+
+* **Theorem.** Let $\Omega\subset\mathbb R^d$ be a bounded $C^{1,1}$ domain, $1 \lt p \lt \infty$, $a$ real, symmetric, $\kappa$-elliptic and uniformly continuous on $\mathbb R\times\Omega$, $b$, $c$ measurable and bounded by $K$, $\beta$, $\gamma$ bounded by $K$, Lipschitz in $x$ and Hölder of order $\theta \in (1/2, 1]$ in $t$, with $\lvert\beta\cdot\nu\rvert \ge \delta \gt 0$ on $\mathbb R\times\partial\Omega$. Let $Lu = u_t + a^{ij}D_{ij}u + b^iD_iu + cu - \lambda u$ and $Bu = \beta^iD_iu + \gamma u$. There are $\lambda_0 \gt 0$ and $N$ such that for every $T$ and $\lambda \ge \lambda_0$: (i) for $f \in L_p(Q)$ and $g \in G(Q)$ there is a unique $u \in W^{1,2}_p(Q)$ with $Lu = f$ and $Bu - g \in \mathring W^{0,1}_p(Q)$; (ii) every such $u$ satisfies
+  $$\lVert u_t\rVert + \lVert D^2u\rVert + \sqrt\lambda\lVert Du\rVert + \lambda\lVert u\rVert \le N\left(\lVert Lu\rVert + \lVert Dg\rVert + \sqrt\lambda\lVert g\rVert + \lambda^{-1/2}\lVert g_t\rVert\right)\qquad(\text{norms in } L_p(Q)).$$
+  $\lambda_0$ and $N$ are chosen after the domain and the coefficients and do not depend on $T$; the statement does not record how they depend on the data.
+  `ReactionDiffusionLib.ParabolicOblique.parabolic_obliqueRobin_W12p` · [Lean](ReactionDiffusionLib/ParabolicOblique/ObliqueRobinW12p.lean) · [PDF](docs/results/GT_9_14_parabolic_oblique_Robin.pdf)
+
+The docstring of the Lean statement explains why each hypothesis is needed.
+
+## 5. Parabolic Sobolev embeddings
+
+Folder `ParabolicEmbedding/` (Y.-Z. Chen, 二阶抛物型偏微分方程 [Second Order Parabolic Partial
+Differential Equations], Ch. 2; the classical embedding is Ladyzhenskaya–Solonnikov–Ural'tseva, Ch. II,
+Lemma 3.3). Lean names are in the namespace `ReactionDiffusionLib.ParabolicEmbedding`. The
+conclusion "$u \in C^{m,m/2}$" means: $u$ has a representative $U$, continuous up to the
+boundary, whose Hölder norm (Chen (3.12)–(3.13)) is bounded as stated; for $m \gt 1$ the
+spatial derivatives of $U$ exist at every point.
+
+* **Bounded $C^2$ cylinder** (Chen, Ch. 2, Theorem 3.4, p. 38). Let $\Omega\subset\mathbb R^n$ be a bounded $C^2$ domain, $Q_T = \Omega\times(0,T]$, $p \ge 1$, and $m = 2 - (n+2)/p \gt 0$ not an integer. For every $T_0 \gt 0$ there is $C$ such that for all $T \ge T_0$ and $u \in W^{2,1}_p(Q_T)$: $u \in C^{m,m/2}(\overline{Q_T})$ and $\lvert u\rvert_{m;Q_T} \le C\lVert u\rVert_{W^{2,1}_p(Q_T)}$ (3.13).
+  `parabolic_sobolev_embedding` · [Lean](ReactionDiffusionLib/ParabolicEmbedding/SobolevEmbeddingBounded.lean)
+* **Whole space** (own formulation with Chen's norms). For $p \gt d + 2$ and $\alpha = 1 - (d+2)/p$, every $u \in W^{1,2}_p(\mathbb R^{d+1})$ (Krylov's class) has a continuous representative $U$ with spatial derivatives everywhere and $\lvert U\rvert_{1+\alpha;\mathbb R^{d+1}} \le C(d,p)\lVert u\rVert_{W^{2,1}_p(\mathbb R^{d+1})}$.
+  `parabolic_sobolev_embedding_wholeSpace` · [Lean](ReactionDiffusionLib/ParabolicEmbedding/SobolevEmbeddingWholeSpace.lean)
+* **Gradient in $L^q$** (Chen, Ch. 2, Theorem 2.3 (1), p. 29; Ladyzhenskaya–Solonnikov–Ural'tseva, Ch. II, Lemma 3.3). Let $\Omega\subset\mathbb R^n$ be a bounded $C^2$ domain, $Q_T = \Omega\times(0,T]$, $1 \le p \lt n+2$ and $q = (n+2)p/(n+2-p)$. For every $T_0 \gt 0$ there is $C$ such that for all $T \ge T_0$ and $u \in W^{2,1}_p(Q_T)$: $\lVert Du\rVert_{L^q(Q_T)} \le C\lVert u\rVert_{W^{2,1}_p(Q_T)}$ (2.21).
+  `parabolic_sobolev_embedding_gradient` · [Lean](ReactionDiffusionLib/ParabolicEmbedding/SobolevEmbeddingGradient.lean)
+* **Embedding into $L^{q_1}$** (Chen, Ch. 2, Theorem 2.3 (2), p. 29; Ladyzhenskaya–Solonnikov–Ural'tseva, Ch. II, Lemma 3.3). With $\Omega$ and $Q_T$ as above, $1 \le p \lt (n+2)/2$ and $q_1 = (n+2)p/(n+2-2p)$: for every $T_0 \gt 0$ there is $C$ such that for all $T \ge T_0$ and $u \in W^{2,1}_p(Q_T)$: $\lVert u\rVert_{L^{q_1}(Q_T)} \le C\lVert u\rVert_{W^{2,1}_p(Q_T)}$ (2.22).
+  `parabolic_sobolev_embedding_lp` · [Lean](ReactionDiffusionLib/ParabolicEmbedding/SobolevEmbeddingLp.lean)
+
+Several headline theorems come with Lean examples showing that their hypotheses can be met (for instance
+`ParabolicEmbedding/Internal/Bounded/NonVacuity.lean`: a nonzero function satisfying the
+hypotheses of the bounded embedding in both regimes `0 < m < 1` and `1 < m < 2`).
 
 ## Layout
 
-All folders are under `ReactionDiffusionLib/`. Each folder has its own README giving the exact
-source (paper, theorem) and saying whether the full result or only the case used is proved.
+All folders are under `ReactionDiffusionLib/`. Folders named `Internal/` hold the proofs; their
+declarations are not part of the stable interface.
+
+### Earlier folders
+
+Each of these folders has its own README giving the exact source (paper, theorem) and saying
+whether the full result or only the case used is proved.
 
 | Folder | Content | Source |
 | --- | --- | --- |
@@ -28,7 +236,7 @@ source (paper, theorem) and saying whether the full result or only the case used
 
 There is no umbrella module; `lake build` builds every module of the library.
 
-## Deviations from the sources
+#### Deviations from the sources
 
 [`docs/DEVIATIONS.md`](docs/DEVIATIONS.md) records where the Lean
 statements differ from the cited sources: 8 deviations (one per source, two for
@@ -51,26 +259,90 @@ Lam–Wu). The main ones:
 All solutions are classical (or, for the Cauchy problem, mild and strong solutions in explicit
 classes); see the record for the conventions.
 
+### Textbook and PDE-theory folders
+
+| Folder | Content | Source |
+| --- | --- | --- |
+| `GilbargTrudinger/` | §6.7, Other boundary conditions; the oblique derivative problem (Theorem 6.26, Lemmas 6.27–6.29, Theorems 6.30–6.31 and the remark after 6.31), §9.7, A local maximum principle (Theorem 9.20, Corollary 9.21, (9.51)), and §9.8, Hölder and Harnack estimates (Theorem 9.22, Lemma 9.23, Corollaries 9.24–9.25), for strong solutions, with the definitions they use | D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*, reprint of the 1998 ed., Springer, 2001 |
+| `ObliqueProblem/` | a Schauder estimate near a curved `C^{2,α}` boundary portion for the oblique derivative problem (a local form of GT Theorem 6.30, `Ω` possibly unbounded), and unique solvability of `(L − μ)u = f`, `γu + β·Du = φ` for large shifts `μ` | own statements built on GT §6.7 |
+| `EllipticOblique/` | the elliptic oblique/Robin problem on a bounded `C^{1,1}` domain: unique solvability in `W^2_p` and the a priori estimate for `λ ≥ λ₀` (`elliptic_obliqueRobin_W2p`), and the version with boundary coefficients given on `∂Ω` only (`elliptic_obliqueRobin_W2p_of_frontier`) | own statements, modelled on Krylov §9.3 |
+| `Krylov/` | Chapter 1 (the class `W^2_p(ℝ^d)`), Chapter 2 (Lemmas 2.1.1, 2.1.7, 2.2.11 (i)–(ii), Theorems 2.1.6, 2.2.8, 2.2.12, density of `C_0^{1,2}` in `W^{1,2}_p`), Chapter 3 (filtrations of partitions, maximal and sharp functions: Examples 3.1.2–3.1.3, Lemmas 3.1.6, 3.2.9, Theorems 3.2.4, 3.2.10 (Fefferman–Stein), 3.3.1, 3.3.2, Corollaries 3.2.1, 3.2.3, 3.3.3, Remark 3.2.12), Chapter 4 (Lemma 4.2.5, Theorems 4.2.6, 4.3.8, 4.3.12), with the definitions they use | N. V. Krylov, *Lectures on Elliptic and Parabolic Equations in Sobolev Spaces*, Graduate Studies in Mathematics 96, AMS, 2008 |
+| `ParabolicOblique/` | the parabolic oblique/Robin problem on a bounded `C^{1,1}` cylinder: `W^{1,2}_p` estimate and unique solvability for `λ ≥ λ₀` (`parabolic_obliqueRobin_W12p`) | own statement, extending Krylov, Theorem 4.3.8, and the elliptic oblique theory of Krylov §9.3 |
+| `ParabolicEmbedding/` | the parabolic Sobolev embedding `W^{2,1}_p(Q_T) ↪ C^{m,m/2}(Q̄_T)` on a bounded `C²` cylinder (`parabolic_sobolev_embedding`) on the whole space (`parabolic_sobolev_embedding_wholeSpace`), and the bounds `‖Du‖_{L^q} ≤ C‖u‖_{W^{2,1}_p}` (`parabolic_sobolev_embedding_gradient`) and `‖u‖_{L^{q₁}} ≤ C‖u‖_{W^{2,1}_p}` (`parabolic_sobolev_embedding_lp`) | Y.-Z. Chen (陈亚浙), 二阶抛物型偏微分方程 [Second Order Parabolic Partial Differential Equations] (in Chinese), Peking University Press, 2003, Ch. 2, Theorems 2.3 and 3.4 (formulation); whole space: own formulation with Chen's norms |
+| `ParabolicSobolev/` | internal: Campanato and Poincaré steps of the embedding | |
+| `Proof/` | one proof module per main theorem of the textbook folders (see "How the main statements are organised") | |
+
+Not in this release: the formalization of the Lam–Lou book (a separate later release).
+
+### How the main statements are organised
+
+Each main statement of the textbook folders is in its own file, with a docstring quoting the
+printed statement and listing every encoding choice and every difference from the print. The
+statement was fixed and reviewed against the book before its proof was written; its proof is a
+single line `by exact ReactionDiffusionLib.Proof.<name> …` that calls the proof module
+`ReactionDiffusionLib/Proof/<File>.lean`, which proves exactly the same type. The definitions
+the statements use are in the same folders (one definition per file).
+
+## Book indexes
+
+[`docs/GT_INDEX.md`](docs/GT_INDEX.md) and [`docs/KRYLOV_INDEX.md`](docs/KRYLOV_INDEX.md) list
+the numbered results of Gilbarg–Trudinger and Krylov and say, for each one, whether and where it
+is formalized (in this library, in Mathlib, in PaperLib or in Tau Ceti).
+
+See also: [Elliptic and parabolic estimates in Lean: where to find each Gilbarg–Trudinger
+result](https://www.asc.ohio-state.edu/lam.184/gt.html).
+
+## Errata and deviations
+
+[`docs/ERRATA-AND-DEVIATIONS.md`](docs/ERRATA-AND-DEVIATIONS.md) records where the Lean
+statements of the textbook and PDE-theory folders differ from the printed sources: one erratum
+(Gilbarg–Trudinger) and 24 deviations (Gilbarg–Trudinger 8, Krylov 7, Chen 5, own statements 4).
+The main items:
+
+* **Dimension and domains.** Gilbarg–Trudinger's standing assumption `n ≥ 2` is replaced by
+  `n ≥ 1`; domains need not be connected unless the statement needs it; symmetry of `aⁱʲ` is not
+  assumed.
+* **Corollary 9.24 (GT-E1).** Gilbarg–Trudinger print estimate (9.62) for the normalisation
+  `λ = 1` used in the proof of Theorem 9.22; by scaling, the general form has the factor `λ⁻¹` in
+  `k̄`, and the Lean statement is this general form.
+* **Normalisations made explicit.** Where Gilbarg–Trudinger normalises a constant in the proof
+  (`|b| = 1` in Theorem 6.26), the Lean statement carries the normalisation explicitly.
+* **Constants.** In Krylov's Remark 3.2.12 the constant depends on `p`, `q` and the constant
+  `N₀` of the filtration (fixed throughout the section).
+* **Proof routes.** Some proofs follow a different route from the book (for example the
+  `L_p` estimate of Krylov's Theorem 4.3.8 (i) by a dissipativity argument); the statements are
+  unaffected.
+
+The deviations of the earlier folders are in [`docs/DEVIATIONS.md`](docs/DEVIATIONS.md) (see
+also [above](#deviations-from-the-sources)).
+
 ## Building
 
-Lean `v4.36.0` (`lean-toolchain`) and Mathlib `v4.36.0` (pinned in `lake-manifest.json`; the only
-dependency). With [elan](https://github.com/leanprover/elan) installed:
+Lean `v4.36.0` (`lean-toolchain`). Dependencies, pinned in `lake-manifest.json`:
+PaperLib ([google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers),
+rev `73c76b4ba5589d4214cc55baeacc7d3984d29c86`), which brings Mathlib `v4.36.0`
+(`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`) and Tau Ceti
+(`d91980bdc255e6e50506be147ad9bcb88eb9fcc0`). With
+[elan](https://github.com/leanprover/elan) installed:
 
 ```sh
 git clone https://github.com/kylamadrian-hub/ReactionDiffusionLib.git
 cd ReactionDiffusionLib
 lake exe cache get   # download the compiled Mathlib
-lake build
+lake build           # builds PaperLib and Tau Ceti from source the first time
 ```
+
+The first build compiles the parts of PaperLib and Tau Ceti that the library imports; this takes
+considerably longer than the library itself.
 
 ## Checking
 
 * **Build.** `lake build` checks every proof.
-* **Axiom audit.** After `lake build`, run `python3 scripts/axiom_audit.py`. It generates a
-  Lean file under `.lake/axiom_audit/` that imports every module, checks that every declaration
-  of the library depends only on `propext`, `Classical.choice` and `Quot.sound` (a `sorry`
-  would show up as the axiom `sorryAx`), checks that every declaration named in the folder
-  READMEs exists, and prints its axioms. It exits with status 0 if the audit passes.
+* **Axiom audit.** After `lake build`, run `python3 scripts/axiom_audit.py`. It generates a Lean
+  file under `.lake/axiom_audit/` that imports every module, checks that every declaration of the
+  library depends only on `propext`, `Classical.choice` and `Quot.sound` (a `sorry` would show up
+  as the axiom `sorryAx`), checks that every declaration named in the folder READMEs exists, and
+  prints its axioms. It exits with status 0 if the audit passes.
 * **Forbidden tokens.** `scripts/forbidden_tokens.sh` greps the sources for `sorry`, `admit`,
   `native_decide` and `axiom` declarations.
 * **Kernel replay.** Lean's `leanchecker` re-checks the declarations of a compiled module in the
@@ -89,16 +361,38 @@ lake build
 
   Do not pass a folder or package name (such as `ReactionDiffusionLib`): `leanchecker` then
   replays every module with that prefix in parallel, which needs far more memory.
+* **Statement check.** Each main statement was fixed and approved before its proof was written;
+  these checks confirm that the published statements are, byte for byte, the fixed ones and that
+  each proof is a one-line call to its proof module. `frozen-manifest.json` lists each main statement of the textbook folders and
+  each definition it uses (117 entries), with its source location and the sha256 hashes of its bytes
+  and of its elaborated type. `python3 scripts/check_frozen_anchors.py --root . --manifest
+  frozen-manifest.json` checks the bytes and that each proof is the one-line call to its proof
+  module (`python3 scripts/test_guard.py` is the checker's self-test); `scripts/check.sh` adds the
+  module check, the build of these modules and the comparison of the elaborated hashes
+  (`scripts/abi_dump.py`), including those of the PaperLib and Tau Ceti definitions they use.
 
-Continuous integration (`.github/workflows/ci.yml`) runs the build, the axiom audit and the
-forbidden-token check on every push and pull request to `main`.
+Continuous integration runs on every push and pull request to `main`:
+`.github/workflows/ci.yml` runs the forbidden-token check, the module check, the statement
+guard and its self-test, the build, the axiom audit and `scripts/check.sh`;
+`.github/workflows/kernel-replay.yml` then replays every module of the same commit with
+`leanchecker`, one module per process (pull requests from forks: CI only).
 
 ## How this was made
 
 The mathematics comes from the sources cited in each file and in this README. Claude (Anthropic)
 wrote the Lean formalization under the supervision of Adrian Lam, who chose and approved every
-formal statement. Lean checks every proof. Where a formal proof follows a different route from
-its source, this is recorded in docs/DEVIATIONS.md.
+formal statement. Lean checks every proof. Where a formal proof follows a different route from its
+source, this is recorded in docs/ERRATA-AND-DEVIATIONS.md and docs/DEVIATIONS.md.
+
+Lean checks the proofs, but the formal statements were chosen and approved by hand, so a statement
+may say something different from what was intended, or from its source. If you find a theorem
+whose formal statement should be changed (for example a missing case, an unnecessary hypothesis or
+a different reading of the source), please open an issue on GitHub.
+
+## Acknowledgements
+
+Some proofs adapt code from PaperLib and Tau Ceti (Apache 2.0); the files concerned carry a
+"Portions copyright" line in their headers and are listed in [`NOTICE`](NOTICE).
 
 ## Citation
 
@@ -113,16 +407,28 @@ To cite the library:
 }
 ```
 
-The results of `HeatExpTailAheadOfFront` formalize Lemmas B.1 and B.2(i) of the first paper
-below; the proof of Lemma B.2(i) uses Proposition 3.1 of the second:
+The results of `HeatExpTailAheadOfFront` formalize Lemmas B.1 and B.2(i) of Bouin–Lam–Wu
+(arXiv:2610.26702); the proof of Lemma B.2(i) uses Proposition 3.1 of Lam–Wu (arXiv:2509.11521).
+The linear theory of the textbook folders is part of the groundwork for the formalization of the
+papers of Bouin, Lam and Wu (arXiv:2610.26702 and arXiv:2612.13373):
 
 * É. Bouin, K.-Y. Lam, C.-H. Wu, *Logarithmic corrections and interacting fronts in shifting
   environments and competition systems*, arXiv:2610.26702 (Lemmas B.1 and B.2(i));
+* É. Bouin, K.-Y. Lam, C.-H. Wu, *Enhanced front corrections in shifting environments with heavy
+  tails*, arXiv:2612.13373;
 * K.-Y. Lam, C.-H. Wu, *On the logarithmic correction of transition fronts in shifting
   environments*, Indiana Univ. Math. J. (to appear), arXiv:2509.11521 (Proposition 3.1).
+
+The textbooks formalized in the new folders:
+
+* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+  reprint of the 1998 edition, Classics in Mathematics, Springer, 2001;
+* N. V. Krylov, *Lectures on Elliptic and Parabolic Equations in Sobolev Spaces*, Graduate
+  Studies in Mathematics 96, American Mathematical Society, 2008;
+* Y.-Z. Chen (陈亚浙), 二阶抛物型偏微分方程 [Second Order Parabolic Partial Differential Equations] (in Chinese), Peking University Press, 2003.
 
 The folder READMEs give the references for the other folders.
 
 ## License
 
-Apache 2.0; see `LICENSE`.
+Apache 2.0; see `LICENSE` and `NOTICE`.

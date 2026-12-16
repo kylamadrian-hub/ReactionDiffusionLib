@@ -1,5 +1,7 @@
 name: CI
 
+# Build, axiom audit and project checks. Runs on every push and pull request to main.
+
 on:
   push:
     branches: [main]
@@ -17,7 +19,7 @@ permissions:
 jobs:
   build:
     name: Build and audit
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 300
     steps:
       - name: Checkout
@@ -45,11 +47,54 @@ jobs:
       - name: Forbidden tokens
         run: scripts/forbidden_tokens.sh
 
+      - name: Module check
+        run: python3 scripts/check_lean_modules.py --root .
+
+      - name: Frozen-statement guard and its self-test
+        run: |
+          set -Eeuo pipefail
+          python3 scripts/check_frozen_anchors.py --root . --manifest frozen-manifest.json
+          python3 scripts/test_guard.py | tail -n 1
+
+      # Clones every dependency at the revision in lake-manifest.json and downloads the
+      # Mathlib build cache. PaperLib, Tau Ceti and cslib have no such cache; their builds are
+      # cached below (the first run builds them from source).
       - name: Get the Mathlib cache
         run: lake exe cache get
+
+      - name: Restore the dependency and project builds
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .lake/packages/PaperLib/.lake/build
+            .lake/packages/TauCeti/.lake/build
+            .lake/packages/cslib/.lake/build
+            .lake/packages/cslib-frontier/.lake/build
+            .lake/build
+          key: ci-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ github.sha }}
+          restore-keys: |
+            ci-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
 
       - name: Build
         run: lake build
 
+      # Saved on pushes only (pull-request caches are not visible to other runs).
+      - name: Save the dependency and project builds
+        if: always() && github.event_name != 'pull_request'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            .lake/packages/PaperLib/.lake/build
+            .lake/packages/TauCeti/.lake/build
+            .lake/packages/cslib/.lake/build
+            .lake/packages/cslib-frontier/.lake/build
+            .lake/build
+          key: ci-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ github.sha }}
+
       - name: Axiom audit
         run: python3 scripts/axiom_audit.py
+
+      # Guard, module check, build of the frozen modules (already built), and the elaborated
+      # hashes of the frozen declarations and of the PaperLib / Tau Ceti constants they use.
+      - name: Statement check
+        run: scripts/check.sh

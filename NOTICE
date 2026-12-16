@@ -1,0 +1,71 @@
+ReactionDiffusionLib
+Copyright (c) 2026 Adrian Lam
+
+Licensed under the Apache License, Version 2.0 (see the file LICENSE).
+
+This library depends on, and in a few places adapts code from, the following projects, both
+released under the Apache License, Version 2.0:
+
+* PaperLib (google-deepmind/formal-papers), https://github.com/google-deepmind/formal-papers
+  Copyright (c) 2026 The PaperLib contributors.
+* Tau Ceti, https://github.com/TauCetiProject/TauCeti
+  Copyright (c) 2026 The Tau Ceti contributors.
+
+The files below contain code adapted from these projects. Each carries a "Portions copyright"
+line in its header naming the upstream file (and, where only part of the file is adapted, the
+declarations concerned).
+
+Adapted from Tau Ceti:
+
+* ReactionDiffusionLib/GilbargTrudinger/Internal/Ch09/ClassicalCutoff.lean
+    TauCeti/Analysis/PDE/Regularity/KrylovSafonov/LocalMaximumPrinciple.lean
+* ReactionDiffusionLib/GilbargTrudinger/Internal/Ch09/ClassicalLMP.lean
+    TauCeti/Analysis/PDE/Regularity/KrylovSafonov/LocalMaximumPrinciple.lean
+* ReactionDiffusionLib/GilbargTrudinger/Internal/Ch09/StrongApprox.lean
+    TauCeti/Analysis/Sobolev/Wkp/Local/Approximation.lean,
+    TauCeti/Analysis/PDE/MaximumPrinciple/NonDivergence/Sobolev.lean
+* ReactionDiffusionLib/GilbargTrudinger/Internal/Ch09/StrongLMP.lean
+    TauCeti/Analysis/PDE/Regularity/KrylovSafonov/Sobolev.lean
+* ReactionDiffusionLib/GilbargTrudinger/Internal/GT98/MeasureLot.lean
+    TauCeti/Analysis/PDE/Regularity/KrylovSafonov/MeasureEstimate.lean
+* ReactionDiffusionLib/ParabolicEmbedding/Internal/Bounded/HyperplaneReflection.lean
+    TauCeti/Analysis/Sobolev/Local/Reflection.lean
+* ReactionDiffusionLib/ParabolicEmbedding/Internal/Bounded/LineChainRule.lean
+    TauCeti/Analysis/Sobolev/WeakDeriv/MeasurePreserving.lean
+
+Adapted from PaperLib:
+
+* ReactionDiffusionLib/ObliqueProblem/Internal/DomainBridge/CutoffHolder.lean
+    PaperLib/Analysis/PDE/SemilinearNeumannProof/DefiningCharts.lean
+* ReactionDiffusionLib/ObliqueProblem/Internal/DomainBridge/GraphCharts.lean
+    PaperLib/Analysis/PDE/SemilinearNeumannProof/DefiningCharts.lean
+* ReactionDiffusionLib/ObliqueProblem/Internal/DomainBridge/Perturb.lean
+    PaperLib/Analysis/PDE/SemilinearNeumannProof/DefiningCharts.lean
+* ReactionDiffusionLib/ObliqueProblem/Internal/NearBoundary/Chart.lean
+    PaperLib/Analysis/EllipticPDE/DomainGeometry.lean
+* ReactionDiffusionLib/ObliqueProblem/Internal/NormalLift/Composition.lean
+    PaperLib/Analysis/EllipticPDE/BoundaryFlattening.lean
+* ReactionDiffusionLib/ObliqueProblem/Internal/NormalLift/Geometry.lean
+    PaperLib/Analysis/ParabolicEllipticSchauder/NeumannApprox.lean
+* ReactionDiffusionLib/ObliqueProblem/Internal/NormalLift/LiftA.lean
+    PaperLib/Analysis/ParabolicEllipticSchauder/NormalLift.lean
+* ReactionDiffusionLib/ObliqueProblem/Internal/NormalLift/LiftB.lean
+    PaperLib/Analysis/ParabolicEllipticSchauder/NormalLift.lean
+* ReactionDiffusionLib/ObliqueProblem/Internal/NormalLift/Partition.lean
+    PaperLib/Analysis/ParabolicEllipticSchauder/NeumannApprox.lean
+* ReactionDiffusionLib/ObliqueProblem/Internal/NormalLift/ScaledAvgA.lean
+    PaperLib/Analysis/ParabolicEllipticSchauder/ScaledAvg.lean
+* ReactionDiffusionLib/ObliqueProblem/Internal/NormalLift/ScaledAvgB.lean
+    PaperLib/Analysis/ParabolicEllipticSchauder/ScaledAvg.lean
+* ReactionDiffusionLib/ObliqueProblem/Internal/Thm630/Composition.lean
+    PaperLib/Analysis/EllipticPDE/BoundaryFlattening.lean
+* ReactionDiffusionLib/ObliqueProblem/Internal/Thm630/Helpers.lean
+    PaperLib/Analysis/EllipticPDE/BoundaryFlattening.lean
+* ReactionDiffusionLib/ObliqueProblem/Internal/Thm631/Operator.lean
+    PaperLib/Analysis/EllipticPDE/SchauderDirichletExistence.lean
+* ReactionDiffusionLib/ObliqueProblem/Internal/Thm631/Space.lean
+    PaperLib/Analysis/EllipticPDE/DirichletHolderSpace.lean
+
+Neither PaperLib nor Tau Ceti ships a NOTICE file at the pinned revisions
+(PaperLib 73c76b4ba5589d4214cc55baeacc7d3984d29c86, Tau Ceti
+d91980bdc255e6e50506be147ad9bcb88eb9fcc0).

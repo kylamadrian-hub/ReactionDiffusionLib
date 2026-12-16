@@ -1,6 +1,6 @@
 name = "ReactionDiffusionLib"
-version = "0.1.0"
-keywords = ["math", "reaction-diffusion", "KPP", "travelling waves"]
+version = "0.2.0"
+keywords = ["math", "reaction-diffusion", "KPP", "travelling waves", "Sobolev", "Schauder"]
 requiresModuleSystem = true
 defaultTargets = ["ReactionDiffusionLib"]
 
@@ -9,7 +9,15 @@ pp.unicode.fun = true # pretty-prints `fun a ↦ b`
 autoImplicit = false
 relaxedAutoImplicit = false
 weak.linter.mathlibStandardSet = true
+linter.flexible = true
+linter.mathlibStandardSet = true
+linter.style.longFile = 1500
 maxSynthPendingDepth = 3
+
+[[require]]
+name = "PaperLib"
+git = "https://github.com/google-deepmind/formal-papers.git"
+rev = "73c76b4ba5589d4214cc55baeacc7d3984d29c86"
 
 [[require]]
 name = "mathlib"

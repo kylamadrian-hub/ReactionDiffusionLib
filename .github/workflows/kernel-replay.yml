@@ -1,0 +1,97 @@
+name: Kernel replay
+
+# Re-checks every compiled module of the library in Lean's kernel with `leanchecker`, one
+# module per process. Runs after each successful CI run (pushes and pull requests to main),
+# on the same commit, in four shards; it reuses the build cache saved by CI.
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.workflow_run.head_sha || github.sha }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    name: Kernel replay (shard ${{ matrix.shard }} of 4)
+    # Pull requests from forks are not replayed here (workflow_run runs in the base repository's
+    # context); their CI run still builds and audits them.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Free runner disk space
+        run: |
+          set -Eeuo pipefail
+          # Only remove preinstalled, unused SDKs on disposable hosted runners.
+          if [[ "${RUNNER_ENVIRONMENT:-}" == github-hosted ]]; then
+            sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+            sudo docker image prune --all --force > /dev/null || true
+          fi
+          df -h .
+          available_kib="$(df -Pk . | awk 'NR==2 {print $4}')"
+          test "$available_kib" -ge 20971520
+
+      - name: Install elan
+        run: |
+          set -Eeuo pipefail
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Get the Mathlib cache
+        run: lake exe cache get
+
+      # Restore only (the CI workflow saves this cache); the build below is then incremental.
+      - name: Restore the dependency and project builds
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .lake/packages/PaperLib/.lake/build
+            .lake/packages/TauCeti/.lake/build
+            .lake/packages/cslib/.lake/build
+            .lake/packages/cslib-frontier/.lake/build
+            .lake/build
+          key: ci-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ github.event.workflow_run.head_sha || github.sha }}
+          restore-keys: |
+            ci-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+
+      - name: Build
+        run: lake build
+
+      - name: Replay the modules of this shard in the kernel
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -Eeuo pipefail
+          find ReactionDiffusionLib -name '*.lean' | sed 's/\.lean$//; s|/|.|g' | sort \
+            | awk -v s="$SHARD" 'NR % 4 == s' > modules.txt
+          echo "shard $SHARD: $(wc -l < modules.txt) modules"
+          mkdir -p replay-logs
+          # One module per leanchecker process: a package prefix would replay everything at once.
+          xargs -P 2 -I{} sh -c 'lake env leanchecker "$1" > "replay-logs/$1.log" 2>&1 \
+            && echo "OK $1" || echo "FAIL $1"' _ {} < modules.txt > replay.txt
+          for m in $(grep '^FAIL' replay.txt | cut -d' ' -f2); do
+            echo "::group::leanchecker $m"; cat "replay-logs/$m.log"; echo "::endgroup::"
+          done
+          grep '^FAIL' replay.txt || true
+          echo "replayed $(grep -c '^OK' replay.txt || true) of $(wc -l < modules.txt) modules"
+          ! grep -q '^FAIL' replay.txt
