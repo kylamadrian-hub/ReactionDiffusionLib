@@ -1,0 +1,192 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Krylov–Safonov estimates for strong solutions with lower-order terms (Gilbarg–Trudinger §§9.7–9.8)"
+  description: >-
+    A Lean 4 / Mathlib formalization of the Krylov–Safonov theory for strong solutions
+    u ∈ W^{2,n}(Ω) of non-divergence elliptic equations Lu = aⁱʲDᵢⱼu + bⁱDᵢu + cu with
+    measurable, bounded coefficients and lower-order terms, as presented in Gilbarg and
+    Trudinger, Elliptic Partial Differential Equations of Second Order, §§9.7–9.8, under
+    their standing assumption (9.47) (Λ/λ ≤ γ, (|b|/λ)², |c|/λ ≤ ν). It states and proves
+    the local maximum principle for subsolutions (Theorem 9.20), its versions for
+    supersolutions and solutions (Corollary 9.21), the mean value inequality (9.51), the
+    weak Harnack inequality (Theorem 9.22), the measure-theoretic cube lemma (Lemma 9.23),
+    the interior Hölder estimate (Corollary 9.24) and the Harnack inequality
+    (Corollary 9.25), each with constants depending only on n, γ and νR² (and p), as printed.
+    Special cases without lower-order terms of Theorems 9.20–9.22 and Corollary 9.24 are
+    in the Tau Ceti library, on which the proofs build; the versions with lower-order terms,
+    the mean value inequality (9.51) and the Harnack inequality (Corollary 9.25) are, to the
+    maintainer's knowledge, not formalized elsewhere (no systematic search was made).
+  authors:
+    - "Adrian Lam (King-Yeung Lam)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Adrian Lam (King-Yeung Lam)"
+
+classification:
+  arxiv: ["math.AP"]
+  msc2020: ["35J15", "35B65", "35B50", "35B45", "35D35"]
+
+sources:
+  - title: "Elliptic Partial Differential Equations of Second Order (2nd ed.), §9.7 Local estimates and §9.8 Hölder and Harnack estimates"
+    authors:
+      - "David Gilbarg"
+      - "Neil S. Trudinger"
+    type: "book"
+    id: "doi:10.1007/978-3-642-61798-0"
+    location: "Chapter 9, §§9.7–9.8, pp. 244–250: Theorem 9.20, Corollary 9.21, (9.51), Theorem 9.22, Lemma 9.23, Corollaries 9.24 and 9.25 (Classics in Mathematics reprint of the 1983 second edition)"
+    relationship: "formalizes"
+    note: >-
+      Every compared theorem is the printed statement under the standing setting (9.47),
+      with the encodings and recorded deviations listed under fidelity.divergences.
+    author_endorsement: "not-contacted"
+  - title: "Krylov–Safonov Hölder and Harnack estimates for non-divergence equations with measurable coefficients (as cited in Gilbarg–Trudinger, Notes to Chapter 9)"
+    authors:
+      - "Nicolai V. Krylov"
+      - "Mikhail V. Safonov"
+    type: "paper"
+    id: "N. V. Krylov, M. V. Safonov, Izv. Akad. Nauk SSSR Ser. Mat. 44 (1980), 161–175; M. V. Safonov, Zap. Nauchn. Sem. LOMI 96 (1980), 272–287"
+    relationship: "background"
+    note: >-
+      The original source of the Hölder and Harnack estimates of §9.8. The formalization
+      follows the presentation of Gilbarg–Trudinger; these papers were not consulted directly.
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0/TauCeti/Analysis/PDE/Regularity/KrylovSafonov"
+    relationship: "builds-on"
+    note: >-
+      Tau Ceti proves the Krylov–Safonov estimates without lower-order terms (b = 0, c = 0):
+      TauCeti.PDE.exists_le_mul_rpow_mul_eLpNorm_posPart_add_of_wkp (local maximum principle,
+      the case of Theorem 9.20 and Corollary 9.21), TauCeti.PDE.exists_eLpNorm_le_mul_rpow_mul_add_eLpNorm_posPart_of_wkp
+      (weak Harnack inequality, on smaller radii), TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_sum_mul_iteratedGradient_eq
+      (Hölder estimate), and a dyadic measure-decay lemma (TauCeti.volume_le_mul_volume_of_subset_dyadicCube)
+      in place of Lemma 9.23. This formalization uses Tau Ceti's Aleksandrov–Bakelman–Pucci
+      estimate, measure estimate, dyadic Calderón–Zygmund decomposition and Sobolev
+      infrastructure, and adds the lower-order terms b, c with the dependence of the constants
+      on νR² as in GT, the mean value inequality (9.51), Lemma 9.23 in its printed form, and the
+      Harnack inequality (Corollary 9.25).
+  - id: "https://github.com/kylamadrian-hub/ReactionDiffusionLib"
+    relationship: "other"
+    note: >-
+      This entry is a Comparator configuration inside ReactionDiffusionLib; the Solution
+      imports the library's sealed theorems ReactionDiffusionLib.GilbargTrudinger.gt_thm_9_20,
+      gt_cor_9_21, gt_eq_9_51, gt_thm_9_22, gt_lemma_9_23, gt_cor_9_24 and gt_cor_9_25.
+
+status:
+  scope: >-
+    Formalized: GT Theorem 9.20, Corollary 9.21 (both readings), inequality (9.51),
+    Theorem 9.22, Lemma 9.23, Corollary 9.24 and Corollary 9.25, for u ∈ W^{2,n}(Ω) given with
+    explicit weak first and second derivatives, under the standing setting (9.47). Not
+    formalized here: the other results of Chapter 9 (Aleksandrov maximum principle, W^{2,p}
+    theory), boundary estimates (§9.9 onwards).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+  main_results:
+    - declaration: "KrylovSafonov.gt_thm_9_20"
+      file: "Palomar/KrylovSafonov/Challenge.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "Palomar/KrylovSafonov/comparator.json"
+    - declaration: "KrylovSafonov.gt_thm_9_22"
+      file: "Palomar/KrylovSafonov/Challenge.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "Palomar/KrylovSafonov/comparator.json"
+    - declaration: "KrylovSafonov.gt_cor_9_24"
+      file: "Palomar/KrylovSafonov/Challenge.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "Palomar/KrylovSafonov/comparator.json"
+    - declaration: "KrylovSafonov.gt_cor_9_25"
+      file: "Palomar/KrylovSafonov/Challenge.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "Palomar/KrylovSafonov/comparator.json"
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI-assisted: Claude agents wrote the Lean proofs and the proof-only infrastructure
+        under the maintainer's supervision, with Lean, Lake, Mathlib search tools and
+        independent agent statement audits.
+      cost:
+        spend_usd: "subscription-based"
+        hardware: "local machine and GitHub-hosted CI"
+      prompting_notes: >-
+        Each statement was frozen after the maintainer's approval and before any proof was
+        attempted; agents then proved the frozen statements without changing them.
+    - method: "manual"
+      tool_setup: >-
+        The maintainer selected the results, read the source, and chose and approved every
+        definition and theorem statement.
+  spend_usd: "subscription-based"
+  notes: >-
+    The mathematics is Gilbarg and Trudinger's (after Krylov and Safonov). The Lean
+    formalization was made with AI assistance (Claude, Anthropic) under the supervision of the
+    maintainer, who approved every formal statement; Lean checks every proof.
+
+fidelity:
+  divergences: >-
+    (1) n ≥ 1 rather than n ≥ 2. (2) Ω is any open set, not necessarily connected. (3) Symmetry
+    and measurability of the coefficients are not assumed (weaker hypotheses). (4) (9.47) is
+    encoded with pointwise ellipticity bounds l ≤ L in place of the eigenvalues λ(x), Λ(x);
+    equivalent for symmetric coefficient matrices. (5) Each constant is chosen after n, γ, an
+    upper bound K for νR² (and p), and before all data; equivalent to C = C(n, γ, νR², p)
+    since ν is only an upper bound. (6) sup and inf over balls are essential suprema and
+    infima, stated almost everywhere; for the continuous representative they are the pointwise
+    ones. (7) Quantities that may be infinite are compared in [0, ∞]; (u⁻)^p is read as
+    ((−u)⁺)^p. (8) Corollary 9.24: k̄ is read as λ⁻¹‖f − cu‖_{n;B₀} (the normalisation λ = 1 of
+    GT's proof made explicit); osc_{B₀} u enters through a.e. bounds m ≤ u ≤ M. (9) Lemma 9.23
+    is stated for k with |Γ_k| > 0 (for |Γ_k| = 0 the printed bound is +∞) and with open cubes.
+    (10) (9.51) is stated for u ∈ W^{2,n}(B_R(y)) continuous on B_R(y) with (9.47) in B_R(y).
+
+review:
+  status: "author-verified"
+  reviewers:
+    - "Adrian Lam (King-Yeung Lam)"
+  notes: >-
+    Every definition and statement was compared with the printed source by independent agent
+    statement audits (binders, quantifiers, junk values) and approved by the maintainer before
+    it was frozen; the proofs were not reviewed by a person beyond Lean's checking.
+
+alignment:
+  namespace: "KrylovSafonov"
+  statements:
+    - source: "GT Theorem 9.20 (p. 244)"
+      lean: "KrylovSafonov.gt_thm_9_20"
+      module: "Palomar.KrylovSafonov.Challenge"
+      status: "proved"
+    - source: "GT Corollary 9.21 (p. 246)"
+      lean: "KrylovSafonov.gt_cor_9_21"
+      module: "Palomar.KrylovSafonov.Challenge"
+      status: "proved"
+    - source: "GT (9.51) (p. 246)"
+      lean: "KrylovSafonov.gt_eq_9_51"
+      module: "Palomar.KrylovSafonov.Challenge"
+      status: "proved"
+    - source: "GT Theorem 9.22 (p. 246)"
+      lean: "KrylovSafonov.gt_thm_9_22"
+      module: "Palomar.KrylovSafonov.Challenge"
+      status: "proved"
+    - source: "GT Lemma 9.23 (p. 248)"
+      lean: "KrylovSafonov.gt_lemma_9_23"
+      module: "Palomar.KrylovSafonov.Challenge"
+      status: "proved"
+    - source: "GT Corollary 9.24 (p. 250)"
+      lean: "KrylovSafonov.gt_cor_9_24"
+      module: "Palomar.KrylovSafonov.Challenge"
+      status: "proved"
+    - source: "GT Corollary 9.25 (p. 250)"
+      lean: "KrylovSafonov.gt_cor_9_25"
+      module: "Palomar.KrylovSafonov.Challenge"
+      status: "proved"
+
+acknowledgements: >-
+  Mathlib; Tau Ceti (Krylov–Safonov special cases, Aleksandrov–Bakelman–Pucci estimate and
+  Sobolev infrastructure); PaperLib (google-deepmind/formal-papers), a dependency of the
+  library not used by this entry's proofs.

@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Palomar.KrylovSafonov.Challenge",
+  "solution_module": "Palomar.KrylovSafonov.Solution",
+  "theorem_names": [
+    "KrylovSafonov.gt_thm_9_20",
+    "KrylovSafonov.gt_cor_9_21",
+    "KrylovSafonov.gt_eq_9_51",
+    "KrylovSafonov.gt_thm_9_22",
+    "KrylovSafonov.gt_lemma_9_23",
+    "KrylovSafonov.gt_cor_9_24",
+    "KrylovSafonov.gt_cor_9_25"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

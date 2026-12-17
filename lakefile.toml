@@ -27,3 +27,8 @@ rev = "v4.36.0"
 [[lean_lib]]
 name = "ReactionDiffusionLib"
 globs = ["ReactionDiffusionLib.+"]
+
+# Palomar registry entries (Challenge/Solution pairs). Not a default target.
+[[lean_lib]]
+name = "Palomar"
+globs = ["Palomar.+"]
