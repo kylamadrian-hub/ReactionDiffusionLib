@@ -35,22 +35,11 @@ sources:
       - "Neil S. Trudinger"
     type: "book"
     id: "doi:10.1007/978-3-642-61798-0"
-    location: "Chapter 9, §§9.7–9.8, pp. 244–250: Theorem 9.20, Corollary 9.21, (9.51), Theorem 9.22, Lemma 9.23, Corollaries 9.24 and 9.25 (Classics in Mathematics reprint of the 1983 second edition)"
+    location: "Chapter 9, §§9.7–9.8, pp. 244–250: Theorem 9.20, Corollary 9.21, (9.51), Theorem 9.22, Lemma 9.23, Corollaries 9.24 and 9.25 (Classics in Mathematics, Springer 2001, reprint of the 1998 edition)"
     relationship: "formalizes"
     note: >-
       Every compared theorem is the printed statement under the standing setting (9.47),
       with the encodings and recorded deviations listed under fidelity.divergences.
-    author_endorsement: "not-contacted"
-  - title: "Krylov–Safonov Hölder and Harnack estimates for non-divergence equations with measurable coefficients (as cited in Gilbarg–Trudinger, Notes to Chapter 9)"
-    authors:
-      - "Nicolai V. Krylov"
-      - "Mikhail V. Safonov"
-    type: "paper"
-    id: "N. V. Krylov, M. V. Safonov, Izv. Akad. Nauk SSSR Ser. Mat. 44 (1980), 161–175; M. V. Safonov, Zap. Nauchn. Sem. LOMI 96 (1980), 272–287"
-    relationship: "background"
-    note: >-
-      The original source of the Hölder and Harnack estimates of §9.8. The formalization
-      follows the presentation of Gilbarg–Trudinger; these papers were not consulted directly.
     author_endorsement: "not-contacted"
 
 related_formalizations:
@@ -111,8 +100,8 @@ automation:
       models: ["Claude (Anthropic)"]
       framework: "Claude Code"
       tool_setup: >-
-        AI-assisted: Claude agents wrote the Lean proofs and the proof-only infrastructure
-        under the maintainer's supervision, with Lean, Lake, Mathlib search tools and
+        AI-assisted: Claude agents produced the Lean proof code and the proof-only
+        infrastructure under the maintainer's supervision, with Lean, Lake, Mathlib search tools and
         independent agent statement audits.
       cost:
         spend_usd: "subscription-based"
@@ -140,10 +129,15 @@ fidelity:
     since ν is only an upper bound. (6) sup and inf over balls are essential suprema and
     infima, stated almost everywhere; for the continuous representative they are the pointwise
     ones. (7) Quantities that may be infinite are compared in [0, ∞]; (u⁻)^p is read as
-    ((−u)⁺)^p. (8) Corollary 9.24: k̄ is read as λ⁻¹‖f − cu‖_{n;B₀} (the normalisation λ = 1 of
-    GT's proof made explicit); osc_{B₀} u enters through a.e. bounds m ≤ u ≤ M. (9) Lemma 9.23
-    is stated for k with |Γ_k| > 0 (for |Γ_k| = 0 the printed bound is +∞) and with open cubes.
+    ((−u)⁺)^p. (8) Corollary 9.24: k̄ is λ⁻¹‖f − cu‖_{n;B₀}. GT's proof normalises λ = 1; for general λ
+    the factor λ⁻¹ is needed (the printed k̄ has none, and the bound must be invariant under
+    L → tL, f → tf, which preserves (9.47)), so this is the corrected statement; osc_{B₀} u enters through a.e. bounds m ≤ u ≤ M. (9) Lemma 9.23
+    is stated for k with |Γ_k| > 0 (for |Γ_k| = 0 the printed bound is +∞) with open cubes as in GT (p. 248).
     (10) (9.51) is stated for u ∈ W^{2,n}(B_R(y)) continuous on B_R(y) with (9.47) in B_R(y).
+    (11) The λ in the terms (R/λ)‖f‖ of (9.48), (9.50), (9.52) and in k̄ of Corollary 9.24 is a
+    uniform constant lam with lam|ξ|² ≤ aξ·ξ in Ω, while (9.47) is imposed pointwise; this is
+    reading λ as a constant (any lam ≤ inf λ(x) is allowed). The stronger pointwise reading
+    ‖f/λ‖ is not claimed.
 
 review:
   status: "author-verified"
