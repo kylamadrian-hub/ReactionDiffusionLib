@@ -56,6 +56,13 @@ related_formalizations:
       infrastructure, and adds the lower-order terms b, c with the dependence of the constants
       on νR² as in GT, the mean value inequality (9.51), Lemma 9.23 in its printed form, and the
       Harnack inequality (Corollary 9.25).
+  - id: "PALOMAR-2026-10-11-000001"
+    relationship: "independent"
+    note: >-
+      Kinetic Aleksandrov estimates (A. Loher): a kinetic Krylov–Safonov theorem, which also proves
+      Krylov's parabolic Aleksandrov estimate and a parabolic Harnack inequality on the unit cylinder.
+      That entry treats kinetic and parabolic equations without lower-order terms; this entry treats
+      the elliptic estimates of Gilbarg–Trudinger §§9.7–9.8 with the lower-order terms b, c.
   - id: "https://github.com/kylamadrian-hub/ReactionDiffusionLib"
     relationship: "other"
     note: >-
