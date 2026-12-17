@@ -26,8 +26,8 @@ If you use an AI coding assistant, point it to `AGENTS.md` (Claude Code reads `C
 points there). The maintainer's agents use Scott Armstrong's LeanAutoformalizationSkills
 (https://github.com/scottnarmstrong/LeanAutoformalizationSkills, CC BY 4.0: statement audit,
 project architecture, proof patterns, Mathlib search and naming, …); `AGENTS.md` lists the ones
-used here and the repository-specific rules that take precedence over them. AI assistance must be disclosed in the pull request; AI
-systems are not listed as authors.
+used here and the repository-specific rules that take precedence over them. AI assistance must
+be disclosed in the pull request; AI systems are not listed as authors.
 
 ## Development model and licence
 The public repository is generated from the maintainer's development repository. Accepted pull
