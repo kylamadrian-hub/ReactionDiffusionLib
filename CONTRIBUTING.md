@@ -23,9 +23,10 @@ and is never changed afterwards. That is what makes the statements trustworthy.
   call to your proof).
 
 If you use an AI coding assistant, point it to `AGENTS.md` (Claude Code reads `CLAUDE.md`, which
-points there). `AGENTS.md` also lists the Claude Code skills the maintainer's agents use
-(statement audit, project architecture, proof patterns, Mathlib search and naming, …); ask the
-maintainer if you would like copies. AI assistance must be disclosed in the pull request; AI
+points there). The maintainer's agents use Scott Armstrong's LeanAutoformalizationSkills
+(https://github.com/scottnarmstrong/LeanAutoformalizationSkills, CC BY 4.0: statement audit,
+project architecture, proof patterns, Mathlib search and naming, …); `AGENTS.md` lists the ones
+used here and the repository-specific rules that take precedence over them. AI assistance must be disclosed in the pull request; AI
 systems are not listed as authors.
 
 ## Development model and licence

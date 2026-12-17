@@ -50,9 +50,10 @@ statements. If a rule blocks you, stop and tell your user; do not work around it
   maintainer).
 
 ## Workflow skills
-The maintainer's own agents work with the following Claude Code skills. If your user has them
-(ask the maintainer for copies), use them; otherwise follow the rules in this file, which
-summarise them.
+The maintainer's own agents work with the following skills from Scott Armstrong's
+LeanAutoformalizationSkills (https://github.com/scottnarmstrong/LeanAutoformalizationSkills,
+CC BY 4.0), which work with both Claude Code and Codex. Install them from there and use them.
+Where they and this file differ, the rules in this file take precedence for this repository.
 - `lean-project-architecture`: choosing and freezing statements, one declaration per file,
   module boundaries, reusable APIs.
 - `lean-statement-audit`: checking a Lean statement or definition against its source (binders,
