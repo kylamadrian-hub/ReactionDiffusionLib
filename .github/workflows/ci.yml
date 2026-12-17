@@ -78,6 +78,13 @@ jobs:
       - name: Build
         run: lake build
 
+      # Pull requests: every changed .lean file must be lint-silent (see AGENTS.md).
+      - name: Lint changed files
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
+          scripts/lint_changed.sh "origin/${{ github.base_ref }}"
+
       # Saved on pushes only (pull-request caches are not visible to other runs).
       - name: Save the dependency and project builds
         if: always() && github.event_name != 'pull_request'
