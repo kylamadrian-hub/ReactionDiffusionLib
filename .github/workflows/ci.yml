@@ -105,3 +105,30 @@ jobs:
       # hashes of the frozen declarations and of the PaperLib / Tau Ceti constants they use.
       - name: Statement check
         run: scripts/check.sh
+
+      # Palomar registry entries: build each Challenge/Solution pair and judge it with
+      # `lake comparator` (Lean kernel plus the toolchain's nanoda and con-ron kernels),
+      # as Palomar's verifier does. The comparator sandbox needs bubblewrap.
+      - name: Install bubblewrap for lake comparator's sandbox
+        run: |
+          sudo apt-get update -qq >/dev/null
+          sudo apt-get install -y -qq bubblewrap >/dev/null
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: Palomar entries (build, comparator)
+        run: |
+          set -euo pipefail
+          for cfg in Palomar/*/comparator.json; do
+            echo "::group::$cfg"
+            mods=$(python3 -c 'import json,sys; c=json.load(open(sys.argv[1])); print(c["challenge_module"], c["solution_module"])' "$cfg")
+            lake build $mods
+            ext="${RUNNER_TEMP}/$(basename "$(dirname "$cfg")")-comparator.json"
+            python3 - "$cfg" "$ext" <<'PY'
+          import json, sys
+          c = json.load(open(sys.argv[1]))
+          c["external_kernels"] = {"nanoda": ["nanoda_bin"], "con-ron": ["con-ron"]}
+          json.dump(c, open(sys.argv[2], "w"), indent=1)
+          PY
+            lake comparator --config "$ext"
+            echo "::endgroup::"
+          done

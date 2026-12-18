@@ -189,5 +189,5 @@ alignment:
 
 acknowledgements: >-
   Mathlib; Tau Ceti (Krylov–Safonov special cases, Aleksandrov–Bakelman–Pucci estimate and
-  Sobolev infrastructure); PaperLib (google-deepmind/formal-papers), a dependency of the
-  library not used by this entry's proofs.
+  Sobolev infrastructure); PaperLib (google-deepmind/formal-papers), whose modules used by the
+  library are included unchanged under vendor/PaperLib; not used by this entry's proofs.

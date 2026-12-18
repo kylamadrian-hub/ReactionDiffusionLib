@@ -272,4 +272,4 @@ alignment:
 acknowledgements: >-
   Mathlib; Tau Ceti (weak derivatives and Sobolev infrastructure); PaperLib
   (google-deepmind/formal-papers: C² domains and boundary geometry used by the embedding
-  proofs).
+  proofs), whose modules are included unchanged under vendor/PaperLib (Apache-2.0).

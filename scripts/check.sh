@@ -8,7 +8,8 @@
 #   4. Elaborated terms of the frozen declarations match the manifest ABI hashes.
 #   5. Library pins: the closure of PaperLib/TauCeti constants used by the frozen
 #      declarations, and the hashes of their elaborated types and values, match the manifest.
-#      The PaperLib commit is reported for information only.
+#      The PaperLib commit (vendored copy, vendor/PaperLib/README.md) is reported for
+#      information only.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 fail=0
@@ -34,7 +35,7 @@ raise SystemExit(1 if bad else 0)
 PY
 echo "== 5. Library pins =="
 python3 scripts/abi_dump.py lib > "${TMPDIR:-/tmp}/lib_now.json" && python3 - <<'PY' || fail=1
-import json, os, subprocess
+import json, os
 now = json.load(open(os.path.join(os.environ.get("TMPDIR", "/tmp"), "lib_now.json")))
 pins = json.load(open("frozen-manifest.json"))["library_pins"]
 man = {c["name"]: {"type_sha256": c["type_sha256"], "value_sha256": c["value_sha256"]}
@@ -42,10 +43,11 @@ man = {c["name"]: {"type_sha256": c["type_sha256"], "value_sha256": c["value_sha
 missing = sorted(set(now) - set(man))
 extra = sorted(set(man) - set(now))
 drift = sorted(n for n in set(now) & set(man) if now[n] != man[n])
-dep = ".lake/packages/" + pins["library"]
-dep = dep if os.path.isdir(dep) else pins["dependency_path"]
-head = subprocess.run(["git", "-C", dep, "rev-parse", "HEAD"],
-                      capture_output=True, text=True).stdout.strip() or "unknown"
+# PaperLib is vendored (vendor/PaperLib, copied unchanged): its README records the upstream commit.
+readme = os.path.join("vendor", pins["library"], "README.md")
+head = next((line.split(":", 1)[1].strip() for line in open(readme, encoding="utf-8")
+             if line.startswith("Upstream commit:")), "") if os.path.isfile(readme) else ""
+head = head or "unknown"
 same = "same as" if head == pins["commit_at_pinning"] else "differs from"
 print(f"info: {pins['library']} at {head} ({same} commit at pinning {pins['commit_at_pinning']})")
 for label, names in (("unpinned constant in closure", missing),

@@ -318,22 +318,23 @@ also [above](#deviations-from-the-sources)).
 
 ## Building
 
-Lean `v4.36.0` (`lean-toolchain`). Dependencies, pinned in `lake-manifest.json`:
-PaperLib ([google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers),
-rev `73c76b4ba5589d4214cc55baeacc7d3984d29c86`), which brings Mathlib `v4.36.0`
-(`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`) and Tau Ceti
-(`d91980bdc255e6e50506be147ad9bcb88eb9fcc0`). With
+Lean `v4.36.0` (`lean-toolchain`). Dependencies, pinned in `lake-manifest.json`: Mathlib
+`v4.36.0` (`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`) and Tau Ceti
+(`d91980bdc255e6e50506be147ad9bcb88eb9fcc0`). The modules of PaperLib
+([google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers), rev
+`73c76b4ba5589d4214cc55baeacc7d3984d29c86`) that the library uses are included unchanged under
+[`vendor/PaperLib`](vendor/PaperLib) (Apache 2.0; see its README and [`NOTICE`](NOTICE)). With
 [elan](https://github.com/leanprover/elan) installed:
 
 ```sh
 git clone https://github.com/kylamadrian-hub/ReactionDiffusionLib.git
 cd ReactionDiffusionLib
 lake exe cache get   # download the compiled Mathlib
-lake build           # builds PaperLib and Tau Ceti from source the first time
+lake build           # builds the vendored PaperLib modules and Tau Ceti the first time
 ```
 
-The first build compiles the parts of PaperLib and Tau Ceti that the library imports; this takes
-considerably longer than the library itself.
+The first build compiles the vendored PaperLib modules and the parts of Tau Ceti that the library
+imports; this takes considerably longer than the library itself.
 
 ## Checking
 
@@ -392,7 +393,8 @@ a different reading of the source), please open an issue on GitHub.
 ## Acknowledgements
 
 Some proofs adapt code from PaperLib and Tau Ceti (Apache 2.0); the files concerned carry a
-"Portions copyright" line in their headers and are listed in [`NOTICE`](NOTICE).
+"Portions copyright" line in their headers and are listed in [`NOTICE`](NOTICE). The PaperLib
+modules the library uses are included unchanged under [`vendor/PaperLib`](vendor/PaperLib).
 
 ## Citation
 

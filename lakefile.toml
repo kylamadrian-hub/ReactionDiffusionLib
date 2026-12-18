@@ -9,26 +9,38 @@ pp.unicode.fun = true # pretty-prints `fun a ↦ b`
 autoImplicit = false
 relaxedAutoImplicit = false
 weak.linter.mathlibStandardSet = true
-linter.flexible = true
-linter.mathlibStandardSet = true
-linter.style.longFile = 1500
 maxSynthPendingDepth = 3
 
-[[require]]
-name = "PaperLib"
-git = "https://github.com/google-deepmind/formal-papers.git"
-rev = "73c76b4ba5589d4214cc55baeacc7d3984d29c86"
-
+# PaperLib (google-deepmind/formal-papers) is not a dependency: the modules we use are vendored,
+# unchanged, under vendor/PaperLib (see vendor/PaperLib/README.md). Tau Ceti is required directly,
+# at the revision PaperLib 73c76b4ba5589d4214cc55baeacc7d3984d29c86 pinned.
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.36.0"
 
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+
 [[lean_lib]]
 name = "ReactionDiffusionLib"
 globs = ["ReactionDiffusionLib.+"]
+# Mathlib linters, set (not weak) for our own libraries only: the vendored PaperLib.Meta.Megatheorem
+# imports no Mathlib, where a non-weak Mathlib option is an error.
+leanOptions = { linter.flexible = true, linter.mathlibStandardSet = true, linter.style.longFile = 1500 }
 
 # Palomar registry entries (Challenge/Solution pairs). Not a default target.
 [[lean_lib]]
 name = "Palomar"
 globs = ["Palomar.+"]
+leanOptions = { linter.flexible = true, linter.mathlibStandardSet = true, linter.style.longFile = 1500 }
+
+# Vendored PaperLib modules (copied unchanged; Apache-2.0, see vendor/PaperLib/LICENSE), built
+# with the Lean options of PaperLib's own lakefile at 73c76b4ba5589d4214cc55baeacc7d3984d29c86.
+[[lean_lib]]
+name = "PaperLib"
+srcDir = "vendor/PaperLib"
+globs = ["PaperLib.+"]
+leanOptions = { pp.unicode.fun = true, autoImplicit = false, relaxedAutoImplicit = false, maxSynthPendingDepth = 3, warn.sorry = true, warningAsError = true, weak.linter.flexible = true, weak.linter.mathlibStandardSet = true, weak.linter.sorryStatement = true, weak.linter.structurePropField = true, weak.linter.style.header = false, weak.linter.style.longFile = 1500, weak.linter.style.longFileDefValue = 1500 }
