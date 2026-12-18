@@ -1,0 +1,275 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    Parabolic L^p theory: Krylov's model theorems (GSM 96, Theorems 4.2.6, 4.3.8 and 4.3.12) and
+    parabolic Sobolev embeddings of W^{2,1}_p
+  description: >-
+    A Lean 4 / Mathlib formalization of two parts of the L^p theory of second-order parabolic
+    equations. First, the model theorems of N. V. Krylov, Lectures on Elliptic and Parabolic
+    Equations in Sobolev Spaces (GSM 96), Chapter 4: the mean-oscillation estimate for smooth
+    solutions of u_t + a^{ij}(t)D_{ij}u = 0 in a cylinder Q_{νr},
+    ⨍_{Q_r}|D²u − (D²u)_{Q_r}|² ≤ N(d, κ)ν^{−2}⨍_{Q_{νr}}|D²u|² (Theorem 4.2.6), on which the
+    L_p theory rests; and, for 1 < p < ∞, λ > 0 and
+    T ∈ [−∞, ∞), the equation u_t + a^{ij}(t)D_{ij}u − λu = f with measurable, symmetric,
+    uniformly elliptic coefficients depending only on t is uniquely solvable in
+    W^{1,2}_p(ℝ^{d+1}_T) for every f ∈ L_p, with the estimate
+    ‖u_t‖_p + ‖D²u‖_p + λ‖u‖_p ≤ N(d, κ, p)‖u_t + Lu − λu‖_p, and the elliptic equation
+    a^{ij}D_{ij}u − λu = f with constant coefficients is uniquely solvable in W^2_p(ℝ^d) with
+    the corresponding estimate (Theorem 4.3.8); and the solution does not depend on the space:
+    u ∈ W^{1,2}_p and u_t + Lu − λu ∈ L_q imply u ∈ W^{1,2}_q, and likewise for W^2_p
+    (Theorem 4.3.12). Second, the parabolic Sobolev embeddings of W^{2,1}_p(Q_T),
+    Q_T = Ω × (0, T] over a bounded C² domain Ω ⊂ ℝⁿ, special cases (integer order 2, C²
+    domains) of Ladyzhenskaya–Solonnikov–Ural'tseva, Ch. II, Lemma 3.3, stated in the
+    formulation of Chen Yazhe's textbook, Ch. 2, Theorems 2.3 and 3.4: into the parabolic Hölder
+    space C^{m,m/2}(Q̄_T), m = 2 − (n+2)/p > 0 not an integer;
+    of the gradient into L^q, q = (n+2)p/(n+2−p), for p < n + 2; and into L^{q̃},
+    q̃ = (n+2)p/(n+2−2p), for p < (n+2)/2; each with one constant for all T ≥ T₀. A fourth
+    embedding is a whole-space formulation: for p > d + 2, Krylov's W^{1,2}_p(ℝ^{d+1}) embeds
+    into C^{1+α,(1+α)/2}(ℝ^{d+1}), α = 1 − (d+2)/p, with Chen's norms. The Sobolev spaces are
+    Krylov's (closures of classical functions) for Theorems 4.3.8 and 4.3.12 and the
+    whole-space embedding, and Chen's (weak derivatives) for the bounded-cylinder embeddings.
+    To the maintainer's knowledge these results are not formalized elsewhere (no systematic
+    search was made).
+  authors:
+    - "Adrian Lam (King-Yeung Lam)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Adrian Lam (King-Yeung Lam)"
+
+classification:
+  arxiv: ["math.AP"]
+  msc2020: ["35K10", "35J15", "35B45", "35B65", "46E35"]
+
+sources:
+  - title: >-
+      Lectures on Elliptic and Parabolic Equations in Sobolev Spaces (Graduate Studies in
+      Mathematics 96), Chapter 4, §§2–3
+    authors:
+      - "N. V. Krylov"
+    type: "book"
+    id: "doi:10.1090/gsm/096"
+    location: >-
+      Chapter 4: §2, Theorem 6 (Theorem 4.2.6), p. 103; §3, Theorem 8 (Theorem 4.3.8), p. 109, and
+      Theorem 12 (Theorem 4.3.12), p. 111 (American Mathematical Society, 2008, ISBN
+      978-0-8218-4684-1); definitions from the Preface (p. xiv), §1.3 (pp. 8–9), §2.1–2.2 (pp.
+      45–46, 51), p. 87 and p. 93
+    relationship: "formalizes"
+    note: >-
+      Theorem 4.2.6 is stated as printed; Theorems 4.3.8 and 4.3.12 are stated as printed, each
+      as the conjunction of its parabolic part (i) and its elliptic part (ii); the encodings are
+      listed under fidelity.divergences.
+    author_endorsement: "not-contacted"
+  - title: >-
+      二阶抛物型偏微分方程 [Second Order Parabolic Partial Differential Equations] (in Chinese), Chapter 2,
+      §§2–3
+    authors:
+      - "Chen Yazhe (陈亚浙)"
+    type: "book"
+    id: "isbn:978-7-301-05369-0"
+    location: >-
+      Chapter 2: Theorem 2.3 (1)–(2), inequalities (2.21)–(2.22), p. 29; Theorem 3.4, inequality
+      (3.13), p. 38; norms (3.10)–(3.12), pp. 37–38; Definition 1.1, p. 16 (Peking University Press,
+      Beijing, 2003, series 北京大学数学教学系列丛书)
+    relationship: "formalizes"
+    note: >-
+      The three bounded-cylinder embeddings follow Chen's formulation of the statements and
+      norms; the whole-space embedding is a formulation with Chen's norms (see
+      fidelity.divergences).
+    author_endorsement: "not-contacted"
+  - title: >-
+      Linear and Quasi-linear Equations of Parabolic Type (Translations of Mathematical Monographs
+      23), Chapter II, §3
+    authors:
+      - "O. A. Ladyženskaja"
+      - "V. A. Solonnikov"
+      - "N. N. Ural'ceva"
+    type: "book"
+    id: "doi:10.1090/mmono/023"
+    location: >-
+      Chapter II, Lemma 3.3, inequality (3.15) and the second (unnumbered) inequality, p. 80
+      (American Mathematical Society, 1968, ISBN 978-0-8218-1573-1; translated from the Russian
+      edition, Nauka, Moscow, 1967)
+    relationship: "formalizes"
+    note: >-
+      The formalized bounded-cylinder embeddings are special cases of LSU's Lemma 3.3 (integer
+      order 2, C² domains), stated in Chen's formulation; LSU's general statement (arbitrary
+      integral l,
+      derivative orders r, s, exponents p ≥ q, Hölder exponents λ, domains with a cone
+      condition, constants depending on δ ≤ min(d, √T)) is not formalized.
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/kylamadrian-hub/ReactionDiffusionLib"
+    relationship: "other"
+    note: >-
+      This entry is a Comparator configuration inside ReactionDiffusionLib; the Solution
+      imports the library's sealed theorems ReactionDiffusionLib.Krylov.krylov_thm_4_2_6,
+      krylov_thm_4_3_8,
+      ReactionDiffusionLib.Krylov.krylov_thm_4_3_12 and
+      ReactionDiffusionLib.ParabolicEmbedding.parabolic_sobolev_embedding,
+      parabolic_sobolev_embedding_wholeSpace, parabolic_sobolev_embedding_gradient and
+      parabolic_sobolev_embedding_lp.
+  - id: "PALOMAR-2026-10-11-000001"
+    relationship: "independent"
+    note: >-
+      Kinetic Aleksandrov estimates (A. Loher): Aleksandrov–Bakelman–Pucci and Harnack type
+      estimates for kinetic and parabolic equations (Krylov–Safonov theory). That entry is not
+      L^p theory: it contains neither W^{1,2}_p solvability nor Sobolev embeddings.
+
+status:
+  scope: >-
+    Formalized: Krylov, Theorem 4.2.6 and Theorems 4.3.8 and 4.3.12 (both parts of each), with
+    Krylov's spaces
+    W^{1,2}_p(ℝ^{d+1}_T) and W^2_p(ℝ^d); Chen, Ch. 2, Theorem 2.3 (1)–(2) and Theorem 3.4 for
+    bounded C² domains; a whole-space embedding of Krylov's W^{1,2}_p(ℝ^{d+1}), p > d + 2.
+    Not formalized here: Krylov's theory with variable coefficients in x (Chapters 5–6 onward),
+    the embeddings of Chen, Ch. 2, for higher-order spaces W^{l,l/2}_p, l > 2, and LSU's
+    general Lemma 3.3 (arbitrary integral l, derivative orders r, s, exponents p ≥ q, Hölder
+    exponents λ, cone-condition domains).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+  main_results:
+    - declaration: "ParabolicLp.krylov_thm_4_2_6"
+      file: "Palomar/ParabolicLp/Challenge.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "Palomar/ParabolicLp/comparator.json"
+    - declaration: "ParabolicLp.krylov_thm_4_3_8"
+      file: "Palomar/ParabolicLp/Challenge.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "Palomar/ParabolicLp/comparator.json"
+    - declaration: "ParabolicLp.krylov_thm_4_3_12"
+      file: "Palomar/ParabolicLp/Challenge.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "Palomar/ParabolicLp/comparator.json"
+    - declaration: "ParabolicLp.parabolic_sobolev_embedding"
+      file: "Palomar/ParabolicLp/Challenge.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "Palomar/ParabolicLp/comparator.json"
+    - declaration: "ParabolicLp.parabolic_sobolev_embedding_wholeSpace"
+      file: "Palomar/ParabolicLp/Challenge.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "Palomar/ParabolicLp/comparator.json"
+    - declaration: "ParabolicLp.parabolic_sobolev_embedding_gradient"
+      file: "Palomar/ParabolicLp/Challenge.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "Palomar/ParabolicLp/comparator.json"
+    - declaration: "ParabolicLp.parabolic_sobolev_embedding_lp"
+      file: "Palomar/ParabolicLp/Challenge.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "Palomar/ParabolicLp/comparator.json"
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI-assisted: Claude agents produced the Lean proof code and the proof-only
+        infrastructure under the maintainer's supervision, with Lean, Lake, Mathlib search
+        tools and independent agent statement audits.
+      cost:
+        spend_usd: "subscription-based"
+        hardware: "local machine and GitHub-hosted CI"
+      prompting_notes: >-
+        Each statement was frozen after the maintainer's approval and before any proof was
+        attempted; agents then proved the frozen statements without changing them.
+    - method: "manual"
+      tool_setup: >-
+        The maintainer selected the results, read the sources, and chose and approved every
+        definition and theorem statement.
+  spend_usd: "subscription-based"
+  notes: >-
+    The mathematics is that of the cited authors (Krylov; Ladyzhenskaya, Solonnikov and
+    Ural'tseva; Chen). The Lean formalization was made with AI assistance (Claude, Anthropic):
+    Claude agents produced the Lean proof code under the supervision of the maintainer, who
+    approved every formal statement; Lean checks every proof.
+
+fidelity:
+  divergences: >-
+    Krylov. (1) Functions are complex-valued, as in Krylov's L_p (Preface, p. xv); the real
+    case is a special case. (2) The Sobolev classes W^{1,2}_p(Ω) (Definition 2.2.1, p. 51,
+    r = 1, k = 0) and W^2_p(ℝ^d) (Definitions 1.3.1–1.3.2, pp. 8–9, k = 2) carry their Sobolev
+    derivatives as explicit data, and "Cauchy in L_p" is replaced by "converges in L_p to the
+    given limit" (equivalent, L_p being complete); the approximants are C^{1,2}(Ω̄), resp.
+    C²(ℝ^d), functions with their classical derivatives as witnesses. (3) |u_xx| is the
+    Frobenius norm (Krylov: "any fixed norm"). (4) Measurability of the coefficients a(t)
+    (the book's standing convention) is AEMeasurable with respect to Lebesgue measure;
+    constant coefficients are a(t) ≡ A. (5) Each part of Theorem 4.3.8 has its own constant
+    N, chosen after d, κ, p and before a, λ, T and the data, as printed ("for an
+    N = N(d, κ, p)"). Equations hold almost everywhere (Preface, p. xv). Theorem 4.2.6: u is
+    complex valued and C^∞; u_t and u_{x^i x^j} are the classical partial derivatives along
+    coordinate lines; "Lu + u_t vanishes in Q_{νr}" is read almost everywhere; (u_xx)_{Q_r} is
+    the matrix of averages; N = N(d, κ) is chosen before a, ν, r, u.
+    Chen. (6) Theorem 3.4 assumes m = 2 − (n+2)/p > 0 explicitly (C^{m,m/2} is defined for
+    m > 0 only). (7) n ≥ 1 rather than n ≥ 2 (Chen, Ch. 2, p. 24 and Theorem 2.3). (8) "C
+    depends only on n, p, ∂Ω, (diam Ω)^{-1}, T^{-1}" is encoded as one constant for all
+    T ≥ T₀, for each T₀ > 0. (9) "u ∈ C^{m,m/2}(Q̄_T)" is encoded as a representative U = u
+    a.e. on Q_T, continuous on Q̄_T, with the norm (3.13): |U|₀ + [U]_m for 0 < m < 1, and for
+    1 < m < 2 the norm (3.12) with k = 1, α = m − 1 and spatial derivatives D_iU at every
+    point of Q_T; time Hölder seminorms are taken over [0, T] as in (3.10); norms are valued
+    in [0, ∞]. (10) Definition 1.1 (p. 16) does not say how derivatives in W^{l,l/2}_p are
+    understood; W^{2,1}_p uses weak derivatives on the interior of Q_T (Tau Ceti's weak line
+    derivative), functions complex-valued. (11) "∂Ω ∈ C²" for a bounded domain is encoded as
+    a bounded nonempty open set with local C² boundary-flattening diffeomorphisms;
+    connectedness is not assumed. Whole space. (12) parabolic_sobolev_embedding_wholeSpace is
+    not a printed statement: a formulation of the classical embedding on ℝ^{d+1} for Krylov's
+    class W^{1,2}_p, p > d + 2, with Chen's norms (3.12) and (1.3); the spatial variable lives in
+    Fin d → ℝ with Mathlib's sup norm, equivalent to Chen's Euclidean |x − y| in (1.1) (the
+    constant absorbs the difference).
+
+review:
+  status: "author-verified"
+  reviewers:
+    - "Adrian Lam (King-Yeung Lam)"
+  notes: >-
+    Every definition and statement was compared with the printed source by independent agent
+    statement audits (binders, quantifiers, junk values) and approved by the maintainer before
+    it was frozen; the proofs were not reviewed by a person beyond Lean's checking.
+
+alignment:
+  namespace: "ParabolicLp"
+  statements:
+    - source: "Krylov, Theorem 4.2.6 (p. 103)"
+      lean: "ParabolicLp.krylov_thm_4_2_6"
+      module: "Palomar.ParabolicLp.Challenge"
+      status: "proved"
+    - source: "Krylov, Theorem 4.3.8 (p. 109)"
+      lean: "ParabolicLp.krylov_thm_4_3_8"
+      module: "Palomar.ParabolicLp.Challenge"
+      status: "proved"
+    - source: "Krylov, Theorem 4.3.12 (p. 111)"
+      lean: "ParabolicLp.krylov_thm_4_3_12"
+      module: "Palomar.ParabolicLp.Challenge"
+      status: "proved"
+    - source: >-
+        Chen, Ch. 2, Theorem 3.4, (3.13) (p. 38); LSU, Ch. II, Lemma 3.3, second (unnumbered)
+        inequality (p. 80)
+      lean: "ParabolicLp.parabolic_sobolev_embedding"
+      module: "Palomar.ParabolicLp.Challenge"
+      status: "proved"
+    - source: "Whole-space formulation with the norms of Chen, (3.12) (p. 38) and (1.3) (p. 16)"
+      lean: "ParabolicLp.parabolic_sobolev_embedding_wholeSpace"
+      module: "Palomar.ParabolicLp.Challenge"
+      status: "proved"
+    - source: "Chen, Ch. 2, Theorem 2.3 (1), (2.21) (p. 29); LSU, Ch. II, Lemma 3.3, (3.15) (p. 80)"
+      lean: "ParabolicLp.parabolic_sobolev_embedding_gradient"
+      module: "Palomar.ParabolicLp.Challenge"
+      status: "proved"
+    - source: "Chen, Ch. 2, Theorem 2.3 (2), (2.22) (p. 29); LSU, Ch. II, Lemma 3.3, (3.15) (p. 80)"
+      lean: "ParabolicLp.parabolic_sobolev_embedding_lp"
+      module: "Palomar.ParabolicLp.Challenge"
+      status: "proved"
+
+acknowledgements: >-
+  Mathlib; Tau Ceti (weak derivatives and Sobolev infrastructure); PaperLib
+  (google-deepmind/formal-papers: C² domains and boundary geometry used by the embedding
+  proofs).

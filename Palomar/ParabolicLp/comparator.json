@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Palomar.ParabolicLp.Challenge",
+  "solution_module": "Palomar.ParabolicLp.Solution",
+  "theorem_names": [
+    "ParabolicLp.krylov_thm_4_2_6",
+    "ParabolicLp.krylov_thm_4_3_8",
+    "ParabolicLp.krylov_thm_4_3_12",
+    "ParabolicLp.parabolic_sobolev_embedding",
+    "ParabolicLp.parabolic_sobolev_embedding_wholeSpace",
+    "ParabolicLp.parabolic_sobolev_embedding_gradient",
+    "ParabolicLp.parabolic_sobolev_embedding_lp"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
