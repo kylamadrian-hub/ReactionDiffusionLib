@@ -118,6 +118,10 @@ jobs:
       - name: Palomar entries (build, comparator)
         run: |
           set -euo pipefail
+          # The toolchain ships the extra kernels (con-ron, nanoda_bin) in its bin directory.
+          tc_bin="$(lean --print-prefix)/bin"
+          ls "$tc_bin/con-ron" "$tc_bin/nanoda_bin"
+          export PATH="$tc_bin:$PATH"
           for cfg in Palomar/*/comparator.json; do
             echo "::group::$cfg"
             mods=$(python3 -c 'import json,sys; c=json.load(open(sys.argv[1])); print(c["challenge_module"], c["solution_module"])' "$cfg")
