@@ -126,6 +126,7 @@ jobs:
             python3 - "$cfg" "$ext" <<'PY'
           import json, sys
           c = json.load(open(sys.argv[1]))
+          c.pop("enable_nanoda", None)  # comparator refuses it together with external_kernels
           c["external_kernels"] = {"nanoda": ["nanoda_bin"], "con-ron": ["con-ron"]}
           json.dump(c, open(sys.argv[2], "w"), indent=1)
           PY
