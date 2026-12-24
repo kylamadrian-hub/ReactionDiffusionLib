@@ -15,9 +15,11 @@ project:
     the interior Hölder estimate (Corollary 9.24) and the Harnack inequality
     (Corollary 9.25). In the PDE estimates (Theorems 9.20 and 9.22, Corollaries 9.21, 9.24
     and 9.25, and (9.51)) the constants depend only on n, γ and νR² (and p), as printed. Lemma
-    9.23 is a measure-theoretic statement about cubes: for a nonnegative function, a density
-    threshold δ and a local bound with constant C, it bounds the measure of a superlevel set in
-    terms of δ and C, as printed. In Corollary 9.24 the forcing term ‖f − cu‖_{L^n(B₀)} is finite
+    9.23 is a logarithmic bound for a real-valued function w integrable on a cube K₀: if, for
+    a threshold 0 < δ < 1 and a constant C > 0, the essential supremum of w − k over K₀ ∩ K₃ᵣ(z)
+    is at most C whenever a subcube K_r(z) ⊂ K₀ has the fraction of its measure where w ≤ k at
+    least δ, then, for every k with |Γ_k| > 0, where Γ_k = {x ∈ K₀ : w(x) ≤ k}, the essential
+    supremum of w − k over K₀ is at most C(1 + log(|Γ_k|/|K₀|)/log δ), as printed. In Corollary 9.24 the forcing term ‖f − cu‖_{L^n(B₀)} is finite
     only when f − cu is almost everywhere measurable on B₀; the Lean statement also covers the
     nonmeasurable case, where this norm is +∞ and the inequality holds trivially.
     Special cases without lower-order terms of Theorems 9.20–9.22 and Corollary 9.24 are
