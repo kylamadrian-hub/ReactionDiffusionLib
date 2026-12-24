@@ -13,7 +13,13 @@ project:
     supersolutions and solutions (Corollary 9.21), the mean value inequality (9.51), the
     weak Harnack inequality (Theorem 9.22), the measure-theoretic cube lemma (Lemma 9.23),
     the interior Hölder estimate (Corollary 9.24) and the Harnack inequality
-    (Corollary 9.25), each with constants depending only on n, γ and νR² (and p), as printed.
+    (Corollary 9.25). In the PDE estimates (Theorems 9.20 and 9.22, Corollaries 9.21, 9.24
+    and 9.25, and (9.51)) the constants depend only on n, γ and νR² (and p), as printed. Lemma
+    9.23 is a measure-theoretic statement about cubes: for a nonnegative function, a density
+    threshold δ and a local bound with constant C, it bounds the measure of a superlevel set in
+    terms of δ and C, as printed. In Corollary 9.24 the forcing term ‖f − cu‖_{L^n(B₀)} is finite
+    only when f − cu is almost everywhere measurable on B₀; the Lean statement also covers the
+    nonmeasurable case, where this norm is +∞ and the inequality holds trivially.
     Special cases without lower-order terms of Theorems 9.20–9.22 and Corollary 9.24 are
     in the Tau Ceti library, on which the proofs build; the versions with lower-order terms,
     the mean value inequality (9.51) and the Harnack inequality (Corollary 9.25) are, to the
@@ -76,30 +82,32 @@ status:
     Theorem 9.22, Lemma 9.23, Corollary 9.24 and Corollary 9.25, for u ∈ W^{2,n}(Ω) given with
     explicit weak first and second derivatives, under the standing setting (9.47). Not
     formalized here: the other results of Chapter 9 (Aleksandrov maximum principle, W^{2,p}
-    theory), boundary estimates (§9.9 onwards).
+    theory), boundary estimates (§9.9 onwards). The Challenge module contains the seven compared
+    statements with deliberate `sorry` placeholders; their proofs are the declarations of the same
+    names in Palomar/KrylovSafonov/Solution.lean, which Comparator checks against the Challenge.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
     - declaration: "KrylovSafonov.gt_thm_9_20"
-      file: "Palomar/KrylovSafonov/Challenge.lean"
+      file: "Palomar/KrylovSafonov/Solution.lean"
       sorry_count: 0
-      axioms: []
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "Palomar/KrylovSafonov/comparator.json"
     - declaration: "KrylovSafonov.gt_thm_9_22"
-      file: "Palomar/KrylovSafonov/Challenge.lean"
+      file: "Palomar/KrylovSafonov/Solution.lean"
       sorry_count: 0
-      axioms: []
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "Palomar/KrylovSafonov/comparator.json"
     - declaration: "KrylovSafonov.gt_cor_9_24"
-      file: "Palomar/KrylovSafonov/Challenge.lean"
+      file: "Palomar/KrylovSafonov/Solution.lean"
       sorry_count: 0
-      axioms: []
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "Palomar/KrylovSafonov/comparator.json"
     - declaration: "KrylovSafonov.gt_cor_9_25"
-      file: "Palomar/KrylovSafonov/Challenge.lean"
+      file: "Palomar/KrylovSafonov/Solution.lean"
       sorry_count: 0
-      axioms: []
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "Palomar/KrylovSafonov/comparator.json"
 automation:
   methods:
@@ -138,7 +146,11 @@ fidelity:
     ones. (7) Quantities that may be infinite are compared in [0, ∞]; (u⁻)^p is read as
     ((−u)⁺)^p. (8) Corollary 9.24: k̄ is λ⁻¹‖f − cu‖_{n;B₀}. GT's proof normalises λ = 1; for general λ
     the factor λ⁻¹ is needed (the printed k̄ has none, and the bound must be invariant under
-    L → tL, f → tf, which preserves (9.47)), so this is the corrected statement; osc_{B₀} u enters through a.e. bounds m ≤ u ≤ M. (9) Lemma 9.23
+    L → tL, f → tf, which preserves (9.47)), so this is the corrected statement; osc_{B₀} u enters through a.e. bounds m ≤ u ≤ M. The
+    coefficients are not assumed measurable (see (3)), so f − cu need not have an almost
+    everywhere measurable representative; then Mathlib's ‖f − cu‖_{n;B₀} is +∞ and the estimate
+    holds trivially, giving no finite oscillation bound. The finite estimate of GT applies when
+    f − cu is almost everywhere measurable on B₀, as in GT's setting. (9) Lemma 9.23
     is stated for k with |Γ_k| > 0 (for |Γ_k| = 0 the printed bound is +∞) with open cubes as in GT (p. 248).
     (10) (9.51) is stated for u ∈ W^{2,n}(B_R(y)) continuous on B_R(y) with (9.47) in B_R(y).
     (11) The λ in the terms (R/λ)‖f‖ of (9.48), (9.50), (9.52) and in k̄ of Corollary 9.24 is a
