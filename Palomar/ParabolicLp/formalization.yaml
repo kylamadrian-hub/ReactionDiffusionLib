@@ -127,45 +127,47 @@ status:
     Not formalized here: Krylov's theory with variable coefficients in x (Chapters 5–6 onward),
     the embeddings of Chen, Ch. 2, for higher-order spaces W^{l,l/2}_p, l > 2, and LSU's
     general Lemma 3.3 (arbitrary integral l, derivative orders r, s, exponents p ≥ q, Hölder
-    exponents λ, cone-condition domains).
+    exponents λ, cone-condition domains). The Challenge module contains the seven compared
+    statements with deliberate `sorry` placeholders; their proofs are the declarations of the same
+    names in Palomar/ParabolicLp/Solution.lean, which Comparator checks against the Challenge.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
     - declaration: "ParabolicLp.krylov_thm_4_2_6"
-      file: "Palomar/ParabolicLp/Challenge.lean"
+      file: "Palomar/ParabolicLp/Solution.lean"
       sorry_count: 0
-      axioms: []
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "Palomar/ParabolicLp/comparator.json"
     - declaration: "ParabolicLp.krylov_thm_4_3_8"
-      file: "Palomar/ParabolicLp/Challenge.lean"
+      file: "Palomar/ParabolicLp/Solution.lean"
       sorry_count: 0
-      axioms: []
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "Palomar/ParabolicLp/comparator.json"
     - declaration: "ParabolicLp.krylov_thm_4_3_12"
-      file: "Palomar/ParabolicLp/Challenge.lean"
+      file: "Palomar/ParabolicLp/Solution.lean"
       sorry_count: 0
-      axioms: []
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "Palomar/ParabolicLp/comparator.json"
     - declaration: "ParabolicLp.parabolic_sobolev_embedding"
-      file: "Palomar/ParabolicLp/Challenge.lean"
+      file: "Palomar/ParabolicLp/Solution.lean"
       sorry_count: 0
-      axioms: []
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "Palomar/ParabolicLp/comparator.json"
     - declaration: "ParabolicLp.parabolic_sobolev_embedding_wholeSpace"
-      file: "Palomar/ParabolicLp/Challenge.lean"
+      file: "Palomar/ParabolicLp/Solution.lean"
       sorry_count: 0
-      axioms: []
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "Palomar/ParabolicLp/comparator.json"
     - declaration: "ParabolicLp.parabolic_sobolev_embedding_gradient"
-      file: "Palomar/ParabolicLp/Challenge.lean"
+      file: "Palomar/ParabolicLp/Solution.lean"
       sorry_count: 0
-      axioms: []
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "Palomar/ParabolicLp/comparator.json"
     - declaration: "ParabolicLp.parabolic_sobolev_embedding_lp"
-      file: "Palomar/ParabolicLp/Challenge.lean"
+      file: "Palomar/ParabolicLp/Solution.lean"
       sorry_count: 0
-      axioms: []
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "Palomar/ParabolicLp/comparator.json"
 automation:
   methods:
