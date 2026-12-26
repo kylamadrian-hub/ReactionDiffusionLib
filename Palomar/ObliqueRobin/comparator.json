@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Palomar.ObliqueRobin.Challenge",
+  "solution_module": "Palomar.ObliqueRobin.Solution",
+  "theorem_names": [
+    "ObliqueRobin.gt_thm_6_30",
+    "ObliqueRobin.gt_thm_6_31",
+    "ObliqueRobin.gt_thm_6_31_remark",
+    "ObliqueRobin.elliptic_obliqueRobin_W2p",
+    "ObliqueRobin.elliptic_obliqueRobin_W2p_of_frontier",
+    "ObliqueRobin.parabolic_obliqueRobin_W12p",
+    "ObliqueRobin.parabolic_obliqueRobin_ivp_zeroInitial",
+    "ObliqueRobin.parabolic_obliqueRobin_ivp"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

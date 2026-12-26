@@ -4073,6 +4073,208 @@
       }
     },
     {
+      "id": "rdl.IsW12pZeroInitial.v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "author",
+        "approved_at": "2026-12-17",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "N. V. Krylov, Lectures on Elliptic and Parabolic Equations in Sobolev Spaces, GSM 96 (AMS 2008)",
+        "range": "§2.5, Definition 2.5.1, p. 68, adapted from (0, T) × ℝ^d to a cylinder (0, T) × Ω (zero initial value)"
+      },
+      "contract": {
+        "id": "rdl.IsW12pZeroInitial",
+        "version": "1"
+      },
+      "path": "ReactionDiffusionLib/ParabolicOblique/IsW12pZeroInitial.lean",
+      "export": "ReactionDiffusionLib.ParabolicOblique.IsW12pZeroInitial",
+      "abi_sha256": "5bbdc57c1de5b4c6c02ee7b05c9721e977a1770672cc49d68baa7eade9058eb9",
+      "definition_closure": [
+        {
+          "path": "ReactionDiffusionLib/Krylov/Ch02_Parabolic/IsBddContExtendsToClosure.lean",
+          "sha256": "73030639be98a4a31f096d6141f27aac6fb112a041f1504189847af49a67124a"
+        },
+        {
+          "path": "ReactionDiffusionLib/Krylov/Ch02_Parabolic/IsC12BarWitness.lean",
+          "sha256": "029c459eaa6642bc2e97fea1addb707df1bd9030711457699005b2dbec6ab203"
+        },
+        {
+          "path": "ReactionDiffusionLib/Krylov/Ch02_Parabolic/IsW12pSobolev.lean",
+          "sha256": "8b7747ea3cd22972fb868528c59e558334ca738c682def86e3914019dfc9ada3"
+        },
+        {
+          "path": "ReactionDiffusionLib/Krylov/Ch02_Parabolic/ParabolicHalfSpace.lean",
+          "sha256": "6014acac5246ad53a524145dedf01ec622e59c2087c94a6bee05d6867904968e"
+        },
+        {
+          "path": "ReactionDiffusionLib/ParabolicOblique/ParabolicCyl.lean",
+          "sha256": "24d45bfbf6699c5aa0c0252e98951a251ad3898fba5b38fa6853bc2d8ba00483"
+        }
+      ],
+      "split_policy": {
+        "source_group": "rdl.IsW12pZeroInitial",
+        "mode": "NOT_SPLIT"
+      },
+      "state": "SEALED",
+      "full_file_sha256": "d8123bb5631e09f800344475f8c8fb35dc2f7d727406a895c2c91249ba204c6d"
+    },
+    {
+      "id": "rdl.parabolic_obliqueRobin_ivp_zeroInitial.v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "author",
+        "approved_at": "2026-12-17",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "ReactionDiffusionLib ParabolicOblique (author's own statement, not a book statement); model: N. V. Krylov, Lectures on Elliptic and Parabolic Equations in Sobolev Spaces, GSM 96 (AMS 2008)",
+        "range": "theorem parabolic_obliqueRobin_ivp_zeroInitial (forward oblique/Robin problem on (0, T) × Ω with zero initial value, (i) unique solvability and (ii) estimate), modelled on §2.5, Theorem 2.5.3 with v = 0 and Definition 2.5.1, pp. 67-70"
+      },
+      "contract": {
+        "id": "rdl.parabolic_obliqueRobin_ivp_zeroInitial",
+        "version": "1"
+      },
+      "path": "ReactionDiffusionLib/ParabolicOblique/ObliqueRobinIVPZeroInitial.lean",
+      "export": "ReactionDiffusionLib.ParabolicOblique.parabolic_obliqueRobin_ivp_zeroInitial",
+      "abi_sha256": "4fd6a19dfda1220ae431ae2431e801b64d847fe515d11a6f909ba62c832b9319",
+      "definition_closure": [
+        {
+          "path": "ReactionDiffusionLib/Krylov/Ch02_Parabolic/IsBddContExtendsToClosure.lean",
+          "sha256": "73030639be98a4a31f096d6141f27aac6fb112a041f1504189847af49a67124a"
+        },
+        {
+          "path": "ReactionDiffusionLib/Krylov/Ch02_Parabolic/IsC12BarWitness.lean",
+          "sha256": "029c459eaa6642bc2e97fea1addb707df1bd9030711457699005b2dbec6ab203"
+        },
+        {
+          "path": "ReactionDiffusionLib/Krylov/Ch02_Parabolic/IsW12pSobolev.lean",
+          "sha256": "8b7747ea3cd22972fb868528c59e558334ca738c682def86e3914019dfc9ada3"
+        },
+        {
+          "path": "ReactionDiffusionLib/Krylov/Ch02_Parabolic/ParabolicHalfSpace.lean",
+          "sha256": "6014acac5246ad53a524145dedf01ec622e59c2087c94a6bee05d6867904968e"
+        },
+        {
+          "path": "ReactionDiffusionLib/Krylov/Ch04_Parabolic/HessianNorm.lean",
+          "sha256": "a82b5222769ad42b5514be9c721fd7f4c0e72aed489edc49d1a95ad6eed59df5"
+        },
+        {
+          "path": "ReactionDiffusionLib/ParabolicOblique/GradNorm.lean",
+          "sha256": "9b980aafad22c3c2fd253c03f180042bd7041305e2d9d6e72df5896149eefac5"
+        },
+        {
+          "path": "ReactionDiffusionLib/ParabolicOblique/IsLiftClassG.lean",
+          "sha256": "2d48fc0a4f928f52d4c255f48f93e69f05a334410da6c44a3906ccae5199f758"
+        },
+        {
+          "path": "ReactionDiffusionLib/ParabolicOblique/IsW01pZero.lean",
+          "sha256": "f91770230ec89f207b4ab076fc46a12d54a181ad0d2ae0d591cde9a38b076d30"
+        },
+        {
+          "path": "ReactionDiffusionLib/ParabolicOblique/IsW12pZeroInitial.lean",
+          "sha256": "d8123bb5631e09f800344475f8c8fb35dc2f7d727406a895c2c91249ba204c6d"
+        },
+        {
+          "path": "ReactionDiffusionLib/ParabolicOblique/ParabolicCyl.lean",
+          "sha256": "24d45bfbf6699c5aa0c0252e98951a251ad3898fba5b38fa6853bc2d8ba00483"
+        }
+      ],
+      "split_policy": {
+        "source_group": "rdl.parabolic_obliqueRobin_ivp_zeroInitial",
+        "mode": "NOT_SPLIT"
+      },
+      "state": "SEALED",
+      "implementation": {
+        "module": "ReactionDiffusionLib.Proof.ObliqueRobinIVPZeroInitial",
+        "export": "ReactionDiffusionLib.Proof.parabolic_obliqueRobin_ivp_zeroInitial"
+      },
+      "prefix_sha256": "1c81c030109ed65baf0ad6f82ca63b26d9806d26dd2e54325ee93f14075fdd3a",
+      "suffix_sha256": "abadf5bf46f5e696eba3332343e95e237eb547660a5497f19c189b00edcd9f79",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "rdl.parabolic_obliqueRobin_ivp.v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "author",
+        "approved_at": "2026-12-17",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "ReactionDiffusionLib ParabolicOblique (author's own statement, not a book statement); model: N. V. Krylov, Lectures on Elliptic and Parabolic Equations in Sobolev Spaces, GSM 96 (AMS 2008)",
+        "range": "theorem parabolic_obliqueRobin_ivp (forward oblique/Robin problem on (0, T) × Ω with initial value in Krylov's implicit form), modelled on §2.5, Theorem 2.5.3, (1), (3), (4), and Definition 2.5.1, pp. 67-70"
+      },
+      "contract": {
+        "id": "rdl.parabolic_obliqueRobin_ivp",
+        "version": "1"
+      },
+      "path": "ReactionDiffusionLib/ParabolicOblique/ObliqueRobinIVP.lean",
+      "export": "ReactionDiffusionLib.ParabolicOblique.parabolic_obliqueRobin_ivp",
+      "abi_sha256": "89caf85f5cd32187f3ea5bec28214fdb8c80c064b1e856c14790f30e5d96aac9",
+      "definition_closure": [
+        {
+          "path": "ReactionDiffusionLib/Krylov/Ch02_Parabolic/IsBddContExtendsToClosure.lean",
+          "sha256": "73030639be98a4a31f096d6141f27aac6fb112a041f1504189847af49a67124a"
+        },
+        {
+          "path": "ReactionDiffusionLib/Krylov/Ch02_Parabolic/IsC12BarWitness.lean",
+          "sha256": "029c459eaa6642bc2e97fea1addb707df1bd9030711457699005b2dbec6ab203"
+        },
+        {
+          "path": "ReactionDiffusionLib/Krylov/Ch02_Parabolic/IsW12pSobolev.lean",
+          "sha256": "8b7747ea3cd22972fb868528c59e558334ca738c682def86e3914019dfc9ada3"
+        },
+        {
+          "path": "ReactionDiffusionLib/Krylov/Ch02_Parabolic/ParabolicHalfSpace.lean",
+          "sha256": "6014acac5246ad53a524145dedf01ec622e59c2087c94a6bee05d6867904968e"
+        },
+        {
+          "path": "ReactionDiffusionLib/Krylov/Ch04_Parabolic/HessianNorm.lean",
+          "sha256": "a82b5222769ad42b5514be9c721fd7f4c0e72aed489edc49d1a95ad6eed59df5"
+        },
+        {
+          "path": "ReactionDiffusionLib/ParabolicOblique/GradNorm.lean",
+          "sha256": "9b980aafad22c3c2fd253c03f180042bd7041305e2d9d6e72df5896149eefac5"
+        },
+        {
+          "path": "ReactionDiffusionLib/ParabolicOblique/IsLiftClassG.lean",
+          "sha256": "2d48fc0a4f928f52d4c255f48f93e69f05a334410da6c44a3906ccae5199f758"
+        },
+        {
+          "path": "ReactionDiffusionLib/ParabolicOblique/IsW01pZero.lean",
+          "sha256": "f91770230ec89f207b4ab076fc46a12d54a181ad0d2ae0d591cde9a38b076d30"
+        },
+        {
+          "path": "ReactionDiffusionLib/ParabolicOblique/IsW12pZeroInitial.lean",
+          "sha256": "d8123bb5631e09f800344475f8c8fb35dc2f7d727406a895c2c91249ba204c6d"
+        },
+        {
+          "path": "ReactionDiffusionLib/ParabolicOblique/ParabolicCyl.lean",
+          "sha256": "24d45bfbf6699c5aa0c0252e98951a251ad3898fba5b38fa6853bc2d8ba00483"
+        }
+      ],
+      "split_policy": {
+        "source_group": "rdl.parabolic_obliqueRobin_ivp",
+        "mode": "NOT_SPLIT"
+      },
+      "state": "SEALED",
+      "implementation": {
+        "module": "ReactionDiffusionLib.Proof.ObliqueRobinIVP",
+        "export": "ReactionDiffusionLib.Proof.parabolic_obliqueRobin_ivp"
+      },
+      "prefix_sha256": "cd097e52b8679b5e7b3d2f6edafa09412590c876ec768ac3a9633f98352e60bf",
+      "suffix_sha256": "abadf5bf46f5e696eba3332343e95e237eb547660a5497f19c189b00edcd9f79",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
       "id": "rdl.parabolicDist.v1",
       "kind": "definition",
       "author_approval": {

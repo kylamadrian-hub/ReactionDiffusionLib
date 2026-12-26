@@ -105,7 +105,7 @@ Count (18 counted results): ours proved 6 / ours in progress 0 / ours internal 0
 | Thm 2.4.7 | 64 | higher-order interior estimates on $Q_r\subset Q_R$ | — | — | not formalized |
 | Thm 2.4.9 | 66 | interior embedding: if $2(k-m)\gt d$, derivatives of order $\le m$ of $u$ are continuous in $Q_r$ and bounded by local norms | — | — | not formalized |
 | Thm 2.5.2 | 68 | time-reversed Theorem 2.3.1: estimate and unique solvability of $Lu-u_t-\lambda u=f$ on $(-\infty,T)\times\mathbb R^d$, $\lambda\ge\lambda_0$ | — | — | not formalized |
-| Thm 2.5.3 | 68 | Cauchy problem: for $f\in L_2$ and initial data $v$, unique $u\in W^{1,2}_2(\Omega)$ with $u-v$ vanishing at the initial time | — | — | not formalized |
+| Thm 2.5.3 | 68 | Cauchy problem: for $f\in L_2$ and initial data $v$, unique $u\in W^{1,2}_2(\Omega)$ with $u-v$ vanishing at the initial time | — | — | not formalized as printed; its oblique/Robin analogue on $(0,T)\times\Omega$ for $1\lt p\lt\infty$ is `parabolic_obliqueRobin_ivp` (zero initial value: `parabolic_obliqueRobin_ivp_zeroInitial`), own statements |
 
 ## Chapter 3. Some tools from real analysis
 

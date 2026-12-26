@@ -1,0 +1,320 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    Oblique derivative problems: Gilbarg–Trudinger's C^{2,α} theory (Theorems 6.30, 6.31) and
+    W^2_p and W^{1,2}_p theory for elliptic and parabolic oblique/Robin problems on C^{1,1}
+    domains
+  description: >-
+    A Lean 4 / Mathlib formalization of second-order elliptic and parabolic equations with an
+    oblique (Robin-type) boundary condition β·Du + γu = g, where the vector field β is uniformly
+    transversal to the boundary, |β·ν| ≥ δ > 0 for the outward unit normal ν. First, the
+    Schauder theory of D. Gilbarg and N. S. Trudinger, Elliptic Partial Differential Equations
+    of Second Order, §6.7: on a bounded C^{2,α} domain Ω ⊂ ℝⁿ (0 < α < 1), for
+    Lu = aⁱʲDᵢⱼu + bⁱDᵢu + cu strictly elliptic with C^α(Ω̄) coefficients and γ, β ∈ C^{1,α},
+    the global estimate |u|_{2,α;Ω} ≤ C(|u|_{0;Ω} + |φ|_{1,α;Ω} + |f|_{0,α;Ω}) for solutions
+    u ∈ C^{2,α}(Ω̄) of Lu = f, γu + β·Du = φ (Theorem 6.30); unique solvability in C^{2,α}(Ω̄)
+    when c ≤ 0 and γ(β·ν) > 0 on ∂Ω (Theorem 6.31); and the same when γ(β·ν) ≥ 0, β·ν ≠ 0,
+    Ω connected and c ≢ 0 or γ ≢ 0 (the remark after Theorem 6.31). Second, an L_p theory on
+    bounded C^{1,1} domains for 1 < p < ∞, in the framework of N. V. Krylov, Lectures on
+    Elliptic and Parabolic Equations in Sobolev Spaces (GSM 96): for the elliptic problem
+    aⁱʲDᵢⱼu + bⁱDᵢu + cu − λu = f in Ω, β·Du + γu = g on ∂Ω, with a symmetric, uniformly
+    elliptic on Ω and continuous on Ω̄, b, c a.e. measurable and bounded on Ω, β, γ Lipschitz
+    on Ω̄, there are λ₀ > 0 and
+    N such that for λ ≥ λ₀ the problem is uniquely solvable in W^2_p(Ω) for f ∈ L_p and
+    g ∈ W^1_p, with ‖D²u‖ + √λ‖Du‖ + λ‖u‖ ≤ N(‖Lu − λu‖ + ‖Dg‖ + √λ‖g‖) (also when β, γ are
+    only given and Lipschitz on ∂Ω); for the backward parabolic problem
+    u_t + aⁱʲDᵢⱼu + bⁱDᵢu + cu − λu = f in (T, ∞) × Ω with the oblique condition on
+    (T, ∞) × ∂Ω, a symmetric, uniformly elliptic and uniformly continuous on ℝ × Ω, b, c
+    a.e. measurable and bounded on ℝ × Ω, β, γ bounded on ℝ × Ω̄, Lipschitz in x and Hölder
+    of order θ > 1/2 in t, unique solvability in W^{1,2}_p with the estimate
+    ‖u_t‖ + ‖D²u‖ + √λ‖Du‖ + λ‖u‖ ≤ N(‖f‖ + ‖Dg‖ + √λ‖g‖ + λ^{-1/2}‖g_t‖), λ₀ and N
+    independent of T ∈ [−∞, ∞) (the oblique analogue of Krylov's Theorem 4.3.8); and, on
+    (0, T) × Ω, under the same coefficient hypotheses and with a constant N depending on T,
+    unique solvability and estimates for the forward initial-boundary value problem
+    u_t = aⁱʲDᵢⱼu + bⁱDᵢu + cu + f with zero initial value (for g whose extension by zero to
+    t ≤ 0 lies in the lift class) and with an initial value given in Krylov's implicit form
+    u − v ∈ W̊^{1,2}_p (the analogue of Krylov's Theorem 2.5.3). In the L_p statements
+    functions are complex-valued and coefficients real, equations hold almost everywhere, and
+    uniqueness is up to almost-everywhere equality; norms are Mathlib's eLpNorm values in
+    [0, ∞]; every function under a norm is in L_p, either by its Sobolev or data class or, for
+    Lu − λu, by the coefficient hypotheses, so both sides of each estimate are finite. Boundary
+    conditions in the L_p statements are encoded by membership of β·Du + γu − g in the zero-trace
+    spaces W̊^1_p(Ω), resp. W̊^{0,1}_p, and Sobolev spaces are Krylov's (closures of classical
+    functions, derivatives as explicit data). The five L_p statements are not printed in this
+    generality in the cited books, which supply the model theorems, definitions and methods; to
+    the maintainer's knowledge none of these results is formalized elsewhere (registry search
+    of 2026-12-25).
+  authors:
+    - "Adrian Lam (King-Yeung Lam)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Adrian Lam (King-Yeung Lam)"
+
+classification:
+  arxiv: ["math.AP"]
+  msc2020: ["35J25", "35K20", "35B45", "35B65", "35J15", "35K10"]
+
+sources:
+  - title: >-
+      Elliptic Partial Differential Equations of Second Order (2nd ed.), §6.7 The oblique
+      derivative problem
+    authors:
+      - "David Gilbarg"
+      - "Neil S. Trudinger"
+    type: "book"
+    id: "doi:10.1007/978-3-642-61798-0"
+    location: >-
+      Chapter 6, §6.7, pp. 120–130: Theorem 6.30 (p. 127, estimate (6.77)), Theorem 6.31
+      (p. 128, problem (6.78)) and the remark after Theorem 6.31 (p. 130); obliqueness
+      condition (6.76); C^{2,α} domains and boundary portions §6.2, p. 94; Hölder norms
+      (4.5)–(4.6), p. 53 (Classics in Mathematics, Springer 2001, reprint of the 1998 edition)
+    relationship: "formalizes"
+    note: >-
+      The three Schauder statements are the printed ones, with the encodings and recorded
+      deviations listed under fidelity.divergences.
+    author_endorsement: "not-contacted"
+  - title: >-
+      Lectures on Elliptic and Parabolic Equations in Sobolev Spaces (Graduate Studies in
+      Mathematics 96)
+    authors:
+      - "N. V. Krylov"
+    type: "book"
+    id: "doi:10.1090/gsm/096"
+    location: >-
+      Theorem 2.5.3 and Definition 2.5.1 (§2.5, pp. 67–70); Definition 2.2.1 (p. 51);
+      Definitions 1.3.1–1.3.2 (pp. 8–9); Theorem 4.3.8 (p. 109); Section 9.3, Theorem 9.3.5,
+      estimate (9.3.10), Exercises 9.3.6–9.3.7 (pp. 194–196); Definition 8.1.1 (p. 158)
+      (American Mathematical Society, 2008, ISBN 978-0-8218-4684-1)
+    relationship: "adapts"
+    note: >-
+      The five L_p statements extend Krylov's model results to bounded C^{1,1} domains with an
+      oblique/Robin condition: Theorem 4.3.8 (whole space, a = a(t)) to the backward problem on
+      (T, ∞) × Ω; Theorem 2.5.3 (p = 2, ℝ^d, no boundary) to the forward initial-boundary value
+      problem; and the elliptic oblique theory of Section 9.3 to the stated W^2_p result. The
+      function spaces are Krylov's (Definitions 1.3.1–1.3.2, 2.2.1, 2.5.1, 8.1.1), adapted to
+      cylinders and domains as described under fidelity.divergences.
+    author_endorsement: "not-contacted"
+
+
+related_formalizations:
+  - id: "https://github.com/kylamadrian-hub/ReactionDiffusionLib"
+    relationship: "other"
+    note: >-
+      This entry is a Comparator configuration inside ReactionDiffusionLib; the Solution
+      imports the library's sealed theorems ReactionDiffusionLib.GilbargTrudinger.gt_thm_6_30,
+      gt_thm_6_31, gt_thm_6_31_remark,
+      ReactionDiffusionLib.EllipticOblique.elliptic_obliqueRobin_W2p,
+      elliptic_obliqueRobin_W2p_of_frontier and
+      ReactionDiffusionLib.ParabolicOblique.parabolic_obliqueRobin_W12p,
+      parabolic_obliqueRobin_ivp_zeroInitial, parabolic_obliqueRobin_ivp.
+  - id: "PALOMAR-2026-12-25-000097"
+    relationship: "other"
+    note: >-
+      Krylov–Safonov estimates (Gilbarg–Trudinger §§9.7–9.8), same maintainer and library:
+      interior estimates for strong solutions; no boundary conditions. Listed for context; no
+      statement overlaps.
+  - id: "PALOMAR-2026-11-26-000017"
+    relationship: "independent"
+    note: >-
+      Lions' maximal regularity problem at the 1/2-Hölder endpoint (L. Niebel): a counterexample
+      for divergence-form operators with coefficients 1/2-Hölder in time in the variational L^2
+      setting. Related only in theme (time regularity of coefficients in parabolic maximal
+      regularity); the present parabolic statements are for non-divergence operators with
+      uniformly continuous principal coefficients and assume Hölder order θ > 1/2 in time for
+      the boundary coefficients β, γ only.
+
+status:
+  scope: >-
+    Formalized: Gilbarg–Trudinger, Theorem 6.30, Theorem 6.31 and the remark after Theorem
+    6.31; the elliptic oblique/Robin W^2_p theorem and its corollary with boundary
+    coefficients on ∂Ω only; the backward parabolic oblique/Robin W^{1,2}_p theorem; and the
+    forward initial-boundary value problems with zero initial value and with initial value in
+    Krylov's implicit form. The library also contains, but this entry does not compare,
+    Gilbarg–Trudinger Theorem 6.26 and Lemmas 6.27–6.29 (the half-space and local estimates
+    behind Theorem 6.30), a local Schauder estimate near a C^{2,α} boundary portion and unique
+    C^{2,α} solvability for a large shift without sign conditions. Not formalized: the oblique
+    problem for p outside (1, ∞), small λ (which would need a maximum principle), θ = 1/2,
+    nonzero initial traces in Besov spaces with compatibility conditions, and the explicit
+    dependence of λ₀ and N on the data (only their existence is stated). The Challenge module
+    Palomar/ObliqueRobin/Challenge.lean contains the eight compared statements, each with
+    one deliberate `sorry` placeholder (8 placeholders, none in definitions); their proofs are
+    the declarations of the same names in Palomar/ObliqueRobin/Solution.lean, which
+    Comparator checks against the Challenge. The Solution and its import closure contain no
+    `sorry`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "ObliqueRobin.gt_thm_6_30"
+      file: "Palomar/ObliqueRobin/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Palomar/ObliqueRobin/comparator.json"
+    - declaration: "ObliqueRobin.gt_thm_6_31"
+      file: "Palomar/ObliqueRobin/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Palomar/ObliqueRobin/comparator.json"
+    - declaration: "ObliqueRobin.gt_thm_6_31_remark"
+      file: "Palomar/ObliqueRobin/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Palomar/ObliqueRobin/comparator.json"
+    - declaration: "ObliqueRobin.elliptic_obliqueRobin_W2p"
+      file: "Palomar/ObliqueRobin/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Palomar/ObliqueRobin/comparator.json"
+    - declaration: "ObliqueRobin.elliptic_obliqueRobin_W2p_of_frontier"
+      file: "Palomar/ObliqueRobin/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Palomar/ObliqueRobin/comparator.json"
+    - declaration: "ObliqueRobin.parabolic_obliqueRobin_W12p"
+      file: "Palomar/ObliqueRobin/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Palomar/ObliqueRobin/comparator.json"
+    - declaration: "ObliqueRobin.parabolic_obliqueRobin_ivp_zeroInitial"
+      file: "Palomar/ObliqueRobin/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Palomar/ObliqueRobin/comparator.json"
+    - declaration: "ObliqueRobin.parabolic_obliqueRobin_ivp"
+      file: "Palomar/ObliqueRobin/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Palomar/ObliqueRobin/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI-assisted: Claude agents produced the Lean proof code and the proof-only
+        infrastructure under the maintainer's supervision, with Lean, Lake, Mathlib search
+        tools and independent agent statement audits.
+      cost:
+        spend_usd: "subscription-based"
+        hardware: "local machine and GitHub-hosted CI"
+      prompting_notes: >-
+        Each statement was frozen after the maintainer's approval and before any proof was
+        attempted; agents then proved the frozen statements without changing them.
+    - method: "manual"
+      tool_setup: >-
+        The maintainer selected the results, read the sources, and chose and approved every
+        definition and theorem statement.
+  spend_usd: "subscription-based"
+  notes: >-
+    The Schauder results are those of Gilbarg and Trudinger. The five L_p statements were
+    formulated by the maintainer as oblique/Robin analogues of Krylov's model theorems.
+    Their proofs follow the methods of Krylov's book (boundary flattening, freezing of
+    coefficients, half-space model problems, absorption of lower-order terms for large λ). The Lean formalization was made with AI assistance
+    (Claude, Anthropic) under the supervision of the maintainer, who approved every formal
+    statement; Lean checks every proof.
+
+fidelity:
+  divergences: >-
+    Gilbarg–Trudinger. (1) n ≥ 1 (GT: n ≥ 2, p. 9). (2) A C^{2,α} domain is a bounded
+    nonempty open set with local C^{2,α} boundary-flattening diffeomorphisms (Φ, Ψ) (charts on
+    open neighbourhoods, uniform Hölder constant per chart); connectedness is not assumed in
+    Theorems 6.30 and 6.31 and is stated explicitly (IsPreconnected Ω) in the remark.
+    (3) aⁱʲ = aʲⁱ is not assumed (weaker hypothesis). (4) Hölder norms are split into their
+    parts: M₀, Mφ, Mf bound the sup and Hölder parts of |u|_{0;Ω}, |φ|_{1,α;Ω}, |f|_{0,α;Ω}, and
+    the conclusion of Theorem 6.30 bounds each part of |u|_{2,α;Ω} separately (equivalent up to
+    a numerical factor in C); coefficient sup and Hölder seminorms are each bounded by Λ
+    (weaker than a bound on their sum). (5) u ∈ C^{2,α}(Ω̄) is encoded as u ∈ C(Ω̄) ∩ C²(Ω)
+    with D²u uniformly α-Hölder in Ω and an explicit continuous extension Du of the Fréchet
+    derivative to Ω̄, used in the boundary condition; in Theorem 6.31 and the remark u, Du, D²u
+    are bounded, and uniqueness is proved in the larger class C(Ω̄) ∩ C²(Ω) with a continuous
+    gradient extension. (6) γ, β, φ ∈ C^{1,α}(∂Ω) are given with extensions in C^{1,α}(Ω̄)
+    (equivalent on C^{2,α} domains, GT p. 94 and Lemma 6.38); in Theorem 6.30 γ, β, φ are
+    functions on ℝⁿ (GT, Remark 2 after Theorem 6.30). (7) The outward normal is
+    −inwardUnitNormal Ω, a choice of a unit vector with the inward-ray and tangent-curve
+    properties (0 where none exists; on a C^{2,α} domain one exists at every boundary point).
+    L_p statements. (8) Functions are complex-valued (Krylov, Preface, p. xv); coefficients
+    are real. (9) Sobolev classes carry their derivatives as explicit data and are Krylov's
+    closures of classical functions: W^{1,2}_p of a set Q ⊆ ℝ^{d+1} (Definition 2.2.1), W^2_p(Ω)
+    with approximants in C²(Ω̄) (Definitions 1.3.1–1.3.2), W^1_p(Ω) and the lift class G(Q) of
+    boundary data with approximants in C^∞ of the whole space, W̊^1_p(Ω) and W̊^{0,1}_p(Q) as
+    closures of C_c^∞ (spatial derivatives only for W̊^{0,1}_p), and zero initial value as in
+    Definition 2.5.1 adapted from (0, T) × ℝ^d to (0, T) × Ω. "Cauchy in L_p" is read as
+    convergence to the given limits. (10) The boundary condition β·Du + γu = g is encoded as
+    β·Du + γu − g ∈ W̊^1_p(Ω), resp. W̊^{0,1}_p(Q). (11) A C^{1,1} domain is a bounded nonempty open
+    set with local C^{1,1} boundary-flattening charts; connectedness is not assumed; ν is the
+    outward unit normal computed from a chart (chart-independent; 0 off ∂Ω). (12) Ω ⊆ ℝ^d
+    lives in EuclideanSpace ℝ (Fin d) while points of ℝ^{d+1} are (t, x) with x ∈ Fin d → ℝ;
+    parabolicCyl Ω T = (T, ∞) × Ω converts between them. (13) The constants λ₀ and N are chosen
+    after the domain, the exponent and the coefficients, and before λ, T and the data; their
+    dependence on structural quantities only is not stated. (14) The parabolic coefficient
+    hypotheses are imposed for all t ∈ ℝ, so that λ₀ and N do not depend on T; θ ∈ (1/2, 1] is
+    a theorem argument. (15) The estimates contain √λ‖Du‖ on the left, in addition to Krylov's
+    ‖D²u‖ + λ‖u‖ (implied by interpolation on C^{1,1} domains). (16) In the zero-initial-value
+    problem (A) the boundary datum g is required to have its zero extension to t ≤ 0 in the
+    lift class (a sufficient compatibility condition); the general case is (B). (17) Norms are
+    eLpNorm values in [0, ∞]; the data hypotheses (MemLp, lift classes) make the right-hand
+    sides finite, and every function on the left is a.e. strongly measurable because it belongs
+    to a Sobolev class.
+
+review:
+  status: "author-verified"
+  reviewers:
+    - "Adrian Lam (King-Yeung Lam)"
+  notes: >-
+    Every definition and statement was compared with the printed source (for the five L_p
+    statements, with the model theorems cited) by independent agent statement audits (binders,
+    quantifiers, junk values) and approved by the maintainer before it was frozen; the proofs
+    were not reviewed by a person beyond Lean's checking.
+
+alignment:
+  namespace: "ObliqueRobin"
+  statements:
+    - source: "Gilbarg–Trudinger, Theorem 6.30, (6.77) (p. 127)"
+      lean: "ObliqueRobin.gt_thm_6_30"
+      module: "Palomar.ObliqueRobin.Challenge"
+      status: "proved"
+    - source: "Gilbarg–Trudinger, Theorem 6.31, (6.78) (p. 128)"
+      lean: "ObliqueRobin.gt_thm_6_31"
+      module: "Palomar.ObliqueRobin.Challenge"
+      status: "proved"
+    - source: "Gilbarg–Trudinger, remark after Theorem 6.31 (p. 130)"
+      lean: "ObliqueRobin.gt_thm_6_31_remark"
+      module: "Palomar.ObliqueRobin.Challenge"
+      status: "proved"
+    - source: >-
+        Formulation modelled on Krylov, Theorem 9.3.5, (9.3.10), Exercises 9.3.6–9.3.7
+        (pp. 194–196); not printed in this generality
+      lean: "ObliqueRobin.elliptic_obliqueRobin_W2p"
+      module: "Palomar.ObliqueRobin.Challenge"
+      status: "proved"
+    - source: "Corollary of the preceding statement (boundary coefficients given on ∂Ω only)"
+      lean: "ObliqueRobin.elliptic_obliqueRobin_W2p_of_frontier"
+      module: "Palomar.ObliqueRobin.Challenge"
+      status: "proved"
+    - source: >-
+        Oblique/Robin analogue on (T, ∞) × Ω of Krylov, Theorem 4.3.8 (p. 109); not printed in
+        this generality
+      lean: "ObliqueRobin.parabolic_obliqueRobin_W12p"
+      module: "Palomar.ObliqueRobin.Challenge"
+      status: "proved"
+    - source: >-
+        Oblique/Robin analogue on (0, T) × Ω of Krylov, Theorem 2.5.3 with v = 0 and
+        Definition 2.5.1 (pp. 67–70)
+      lean: "ObliqueRobin.parabolic_obliqueRobin_ivp_zeroInitial"
+      module: "Palomar.ObliqueRobin.Challenge"
+      status: "proved"
+    - source: >-
+        Oblique/Robin analogue on (0, T) × Ω of Krylov, Theorem 2.5.3, (1), (3), (4)
+        (pp. 67–70)
+      lean: "ObliqueRobin.parabolic_obliqueRobin_ivp"
+      module: "Palomar.ObliqueRobin.Challenge"
+      status: "proved"
+
+acknowledgements: >-
+  Mathlib; Tau Ceti (analysis and PDE infrastructure); PaperLib
+  (google-deepmind/formal-papers: C^{1,1} and C^{2,α} domains, boundary normals, the
+  non-divergence operator and the Dirichlet Schauder theory used by the proofs), whose modules
+  are included unchanged under vendor/PaperLib (Apache-2.0).
