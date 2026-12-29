@@ -12,6 +12,9 @@ public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import ReactionDiffusionLib.Foundations.SharedDefs.IsClassicalC12
+public import ReactionDiffusionLib.LVTravelingWaves.IsLVTravelingWave
+public import ReactionDiffusionLib.LVTravelingWaves.LvUStar
+public import ReactionDiffusionLib.LVTravelingWaves.LvVStar
 
 /-!
 # Travelling waves and entire solutions of the Lotka–Volterra competition system
@@ -31,6 +34,9 @@ with `d, r > 0`, and its constant states.
   `(U, V) → (u⋆, v⋆)` at `−∞` and `(U, V) → (0, 1)` at `+∞`.
 * `IsLVEntire d r a b c u v`: `(u, v)` is a classical (`C^{1,2}`) solution of the system above
   on the whole space-time `ℝ²`.
+
+The first three are defined, one per file, in the modules `LvUStar`, `LvVStar` and
+`IsLVTravelingWave` of this folder (imported here); this module defines `IsLVEntire`.
 -/
 
 @[expose] public section
@@ -38,22 +44,6 @@ with `d, r > 0`, and its constant states.
 namespace ReactionDiffusionLib
 
 open Set Filter Topology MeasureTheory
-
-/-- First component of the state `(u⋆, v⋆)`: `1` if `b ≥ 1`, `(1 − a)/(1 − ab)` if `b < 1`. -/
-noncomputable def lvUStar (a b : ℝ) : ℝ := if 1 ≤ b then 1 else (1 - a) / (1 - a * b)
-
-/-- Second component of the state `(u⋆, v⋆)`: `0` if `b ≥ 1`, `(1 − b)/(1 − ab)` if `b < 1`. -/
-noncomputable def lvVStar (a b : ℝ) : ℝ := if 1 ≤ b then 0 else (1 - b) / (1 - a * b)
-
-/-- A `C²` travelling wave of speed `c` of the Lotka–Volterra competition system:
-`U'' + cU' + U(1 − U − aV) = 0`, `dV'' + cV' + rV(1 − V − bU) = 0`, connecting
-`(u⋆, v⋆)` at `−∞` to `(0, 1)` at `+∞`. -/
-def IsLVTravelingWave (d r a b c : ℝ) (U V : ℝ → ℝ) : Prop :=
-  ContDiff ℝ 2 U ∧ ContDiff ℝ 2 V ∧
-    (∀ ξ, deriv (deriv U) ξ + c * deriv U ξ + U ξ * (1 - U ξ - a * V ξ) = 0) ∧
-    (∀ ξ, d * deriv (deriv V) ξ + c * deriv V ξ + r * V ξ * (1 - V ξ - b * U ξ) = 0) ∧
-    Tendsto U atBot (𝓝 (lvUStar a b)) ∧ Tendsto V atBot (𝓝 (lvVStar a b)) ∧
-    Tendsto U atTop (𝓝 0) ∧ Tendsto V atTop (𝓝 1)
 
 /-- An entire classical solution of the Lotka–Volterra competition system in the moving frame:
 `u_t = u_yy + cu_y + u(1 − u − av)`, `v_t = dv_yy + cv_y + rv(1 − v − bu)` on `ℝ²`. -/

@@ -5035,6 +5035,243 @@
         "frozen_paths": [],
         "audit_paths": []
       }
+    },
+    {
+      "id": "rdl.lvUStar.v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "author",
+        "approved_at": "2026-12-28",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "ReactionDiffusionLib LVTravelingWaves/LVWaveEntireDefs.lean (same definition); L. Girardin, K.-Y. Lam, arXiv:1803.00454v5",
+        "range": "state (u*, v*) invaded by the wave, first component"
+      },
+      "contract": {
+        "id": "rdl.lvUStar",
+        "version": "1"
+      },
+      "path": "ReactionDiffusionLib/LVTravelingWaves/LvUStar.lean",
+      "export": "ReactionDiffusionLib.lvUStar",
+      "abi_sha256": "20ba7936c80c52383a7cff0cc94a08f04b4794366fd99bdbed854891cd1568c1",
+      "definition_closure": [],
+      "split_policy": {
+        "source_group": "rdl.lvUStar",
+        "mode": "NOT_SPLIT"
+      },
+      "state": "SEALED",
+      "full_file_sha256": "ad0923971934e3653ae260d32a86e3627e58b9a204ea57b96db385a69e868bb7"
+    },
+    {
+      "id": "rdl.lvVStar.v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "author",
+        "approved_at": "2026-12-28",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "ReactionDiffusionLib LVTravelingWaves/LVWaveEntireDefs.lean (same definition); L. Girardin, K.-Y. Lam, arXiv:1803.00454v5",
+        "range": "state (u*, v*), second component"
+      },
+      "contract": {
+        "id": "rdl.lvVStar",
+        "version": "1"
+      },
+      "path": "ReactionDiffusionLib/LVTravelingWaves/LvVStar.lean",
+      "export": "ReactionDiffusionLib.lvVStar",
+      "abi_sha256": "10529f0b19e71a6db6491a3a8b705965da37ab5ffcc342543a4462e92f6a2912",
+      "definition_closure": [],
+      "split_policy": {
+        "source_group": "rdl.lvVStar",
+        "mode": "NOT_SPLIT"
+      },
+      "state": "SEALED",
+      "full_file_sha256": "35c51d6ebedc41b0710c431dffd1fd1bbe378678ba61c7bbe3647d1b3f283098"
+    },
+    {
+      "id": "rdl.IsLVTravelingWave.v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "author",
+        "approved_at": "2026-12-28",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "ReactionDiffusionLib LVTravelingWaves/LVWaveEntireDefs.lean (same definition); L. Girardin, K.-Y. Lam, arXiv:1803.00454v5",
+        "range": "traveling wave of the LV competition system"
+      },
+      "contract": {
+        "id": "rdl.IsLVTravelingWave",
+        "version": "1"
+      },
+      "path": "ReactionDiffusionLib/LVTravelingWaves/IsLVTravelingWave.lean",
+      "export": "ReactionDiffusionLib.IsLVTravelingWave",
+      "abi_sha256": "eb69e8f89da4cb5ed21e1413f9a0d36afd874453508c50682ef995bc6c3ebf37",
+      "definition_closure": [
+        {
+          "path": "ReactionDiffusionLib/LVTravelingWaves/LvUStar.lean",
+          "sha256": "ad0923971934e3653ae260d32a86e3627e58b9a204ea57b96db385a69e868bb7"
+        },
+        {
+          "path": "ReactionDiffusionLib/LVTravelingWaves/LvVStar.lean",
+          "sha256": "35c51d6ebedc41b0710c431dffd1fd1bbe378678ba61c7bbe3647d1b3f283098"
+        }
+      ],
+      "split_policy": {
+        "source_group": "rdl.IsLVTravelingWave",
+        "mode": "NOT_SPLIT"
+      },
+      "state": "SEALED",
+      "full_file_sha256": "95d307b433cbb4598881718eedc8c48dc70bb0b2a97b42bcc5059c63e5945ebe"
+    },
+    {
+      "id": "rdl.cLLW_lt_two.v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "author",
+        "approved_at": "2026-12-28",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "K.-Y. Lam, note \"c_LLW < 2\" (December 2026), https://www.asc.ohio-state.edu/lam.184/paper/cLLW-less-than-2.pdf",
+        "range": "Theorem 3.4"
+      },
+      "contract": {
+        "id": "rdl.cLLW_lt_two",
+        "version": "1"
+      },
+      "path": "ReactionDiffusionLib/Competition/CLLWLtTwo.lean",
+      "export": "ReactionDiffusionLib.Competition.cLLW_lt_two",
+      "abi_sha256": "e68d1ec44a8a2e2a4c17f1e23c61b15717a5716b09eccb6d1ff8249a5267eb3a",
+      "definition_closure": [
+        {
+          "path": "ReactionDiffusionLib/LVTravelingWaves/LvUStar.lean",
+          "sha256": "ad0923971934e3653ae260d32a86e3627e58b9a204ea57b96db385a69e868bb7"
+        },
+        {
+          "path": "ReactionDiffusionLib/LVTravelingWaves/LvVStar.lean",
+          "sha256": "35c51d6ebedc41b0710c431dffd1fd1bbe378678ba61c7bbe3647d1b3f283098"
+        },
+        {
+          "path": "ReactionDiffusionLib/LVTravelingWaves/IsLVTravelingWave.lean",
+          "sha256": "95d307b433cbb4598881718eedc8c48dc70bb0b2a97b42bcc5059c63e5945ebe"
+        }
+      ],
+      "split_policy": {
+        "source_group": "rdl.cLLW_lt_two",
+        "mode": "NOT_SPLIT"
+      },
+      "state": "SEALED",
+      "implementation": {
+        "module": "ReactionDiffusionLib.Proof.Competition_CLLWLtTwo",
+        "export": "ReactionDiffusionLib.Proof.cLLW_lt_two"
+      },
+      "prefix_sha256": "409fa68009520492c1fc8cacac17e05f87e3f087db453909afb12ca3a1859804",
+      "suffix_sha256": "ca1e86d4c906c1d9025b38835c840365296400cc92df2936db17dafccb53e208",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "rdl.minimal_lvWave_fast_tail.v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "author",
+        "approved_at": "2026-12-28",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "K.-Y. Lam, note \"c_LLW < 2\" (December 2026), https://www.asc.ohio-state.edu/lam.184/paper/cLLW-less-than-2.pdf",
+        "range": "Proposition 3.2; Conjecture 1 of L. Roques, Y. Hosono, O. Bonnefon, T. Boivin, J. Math. Biol. 71 (2015)"
+      },
+      "contract": {
+        "id": "rdl.minimal_lvWave_fast_tail",
+        "version": "1"
+      },
+      "path": "ReactionDiffusionLib/Competition/MinimalLVWaveFastTail.lean",
+      "export": "ReactionDiffusionLib.Competition.minimal_lvWave_fast_tail",
+      "abi_sha256": "ae89cac3c5dc26d59d65f2e2f69856999aab99b9a78f451823486b6f087737a2",
+      "definition_closure": [
+        {
+          "path": "ReactionDiffusionLib/LVTravelingWaves/LvUStar.lean",
+          "sha256": "ad0923971934e3653ae260d32a86e3627e58b9a204ea57b96db385a69e868bb7"
+        },
+        {
+          "path": "ReactionDiffusionLib/LVTravelingWaves/LvVStar.lean",
+          "sha256": "35c51d6ebedc41b0710c431dffd1fd1bbe378678ba61c7bbe3647d1b3f283098"
+        },
+        {
+          "path": "ReactionDiffusionLib/LVTravelingWaves/IsLVTravelingWave.lean",
+          "sha256": "95d307b433cbb4598881718eedc8c48dc70bb0b2a97b42bcc5059c63e5945ebe"
+        }
+      ],
+      "split_policy": {
+        "source_group": "rdl.minimal_lvWave_fast_tail",
+        "mode": "NOT_SPLIT"
+      },
+      "state": "SEALED",
+      "implementation": {
+        "module": "ReactionDiffusionLib.Proof.Competition_MinimalLVWaveFastTail",
+        "export": "ReactionDiffusionLib.Proof.minimal_lvWave_fast_tail"
+      },
+      "prefix_sha256": "3145b7546ff40de1df839dc4db56524e55a1075dc8278bffb246c61e0c51a38f",
+      "suffix_sha256": "ca1e86d4c906c1d9025b38835c840365296400cc92df2936db17dafccb53e208",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "rdl.lvWave_not_thin_of_two_le.v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "author",
+        "approved_at": "2026-12-28",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "K.-Y. Lam, note \"c_LLW < 2\" (December 2026), https://www.asc.ohio-state.edu/lam.184/paper/cLLW-less-than-2.pdf",
+        "range": "Lemma 3.3"
+      },
+      "contract": {
+        "id": "rdl.lvWave_not_thin_of_two_le",
+        "version": "1"
+      },
+      "path": "ReactionDiffusionLib/Competition/LVWaveNotThinOfTwoLe.lean",
+      "export": "ReactionDiffusionLib.Competition.lvWave_not_thin_of_two_le",
+      "abi_sha256": "51074df9be5e61502d3befd856510df09f942c796079aba4d411d6b059bacbd3",
+      "definition_closure": [
+        {
+          "path": "ReactionDiffusionLib/LVTravelingWaves/LvUStar.lean",
+          "sha256": "ad0923971934e3653ae260d32a86e3627e58b9a204ea57b96db385a69e868bb7"
+        },
+        {
+          "path": "ReactionDiffusionLib/LVTravelingWaves/LvVStar.lean",
+          "sha256": "35c51d6ebedc41b0710c431dffd1fd1bbe378678ba61c7bbe3647d1b3f283098"
+        },
+        {
+          "path": "ReactionDiffusionLib/LVTravelingWaves/IsLVTravelingWave.lean",
+          "sha256": "95d307b433cbb4598881718eedc8c48dc70bb0b2a97b42bcc5059c63e5945ebe"
+        }
+      ],
+      "split_policy": {
+        "source_group": "rdl.lvWave_not_thin_of_two_le",
+        "mode": "NOT_SPLIT"
+      },
+      "state": "SEALED",
+      "implementation": {
+        "module": "ReactionDiffusionLib.Proof.Competition_LVWaveNotThinOfTwoLe",
+        "export": "ReactionDiffusionLib.Proof.lvWave_not_thin_of_two_le"
+      },
+      "prefix_sha256": "e7fa511303c6650465a23af2b9959b7ea13a85d6ca50b8c72bb42907ccc07987",
+      "suffix_sha256": "ca1e86d4c906c1d9025b38835c840365296400cc92df2936db17dafccb53e208",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
     }
   ]
 }

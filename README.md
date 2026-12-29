@@ -8,10 +8,11 @@ parabolic theory behind them: classical foundations (comparison principles, heat
 Duhamel calculus, the Cauchy problem, maximum principles, regularity and compactness, ODE tools),
 published results on travelling waves, forced waves, front tails and Liouville theorems, and
 formalized chapters of two textbooks, Gilbarg–Trudinger and Krylov, together with the elliptic
-and parabolic oblique/Robin problems and the parabolic Sobolev embedding. Everything here is
+and parabolic oblique/Robin problems and the parabolic Sobolev embedding, and the bound
+`c⋆ < 2` on the minimal speed of Lotka–Volterra competition waves. Everything here is
 proved in Lean from Mathlib, PaperLib and Tau Ceti; nothing is assumed.
 
-**Status:** 904 Lean files, 203,864 lines; no `sorry`, and every declaration
+**Status:** 959 Lean files, 214,751 lines; no `sorry`, and every declaration
 depends only on the standard axioms `propext`, `Classical.choice`, `Quot.sound`.
 
 **Overview pages:** [Lean formalizations](https://www.asc.ohio-state.edu/lam.184/lean.html) (all
@@ -221,6 +222,29 @@ Several headline theorems come with Lean examples showing that their hypotheses 
 `ParabolicEmbedding/Internal/Bounded/NonVacuity.lean`: a nonzero function satisfying the
 hypotheses of the bounded embedding in both regimes `0 < m < 1` and `1 < m < 2`).
 
+## 6. The minimal speed of Lotka–Volterra competition waves
+
+Folder `Competition/` (K.-Y. Lam,
+[*`c_LLW < 2`*](https://www.asc.ohio-state.edu/lam.184/paper/cLLW-less-than-2.pdf), note,
+December 2026). Lean names are in the namespace `ReactionDiffusionLib.Competition`. For $d, r \gt 0$, $0 \lt a \lt 1$ and
+$b \gt 0$, a travelling wave of speed $c$ of the Lotka–Volterra competition system
+$u_t = u_{xx} + u(1 - u - av)$, $v_t = dv_{xx} + rv(1 - v - bu)$ is a $C^2$ solution of
+$U'' + cU' + U(1 - U - aV) = 0$, $dV'' + cV' + rV(1 - V - bU) = 0$ on $\mathbb R$ with
+$(U, V)(-\infty) = (u^\ast, v^\ast)$ and $(U, V)(+\infty) = (0, 1)$, where
+$(u^\ast, v^\ast) = (1, 0)$ if $b \ge 1$ and $(u^\ast, v^\ast) = \bigl(\frac{1-a}{1-ab}, \frac{1-b}{1-ab}\bigr)$
+if $b \lt 1$ (`IsLVTravelingWave`, `lvUStar`, `lvVStar` in `LVTravelingWaves/`). A wave is
+monotone if $U$ is nonincreasing and $V$ nondecreasing, and $c^\ast$ is the infimum of the speeds
+$c \gt 0$ of monotone waves with $0 \le U \le u^\ast$, $v^\ast \le V \le 1$ (note, (1.4)).
+
+* **Theorem 3.4** (note, p. 7). $c^\ast \lt 2$. The Lean statement does not name $c^\ast$: some speed $0 \lt c \lt 2$ carries a wave with $U, V \ge 0$ and $U' \lt 0 \lt V'$.
+  `cLLW_lt_two` · [Lean](ReactionDiffusionLib/Competition/CLLWLtTwo.lean)
+* **Proposition 3.2** (note, p. 5; Conjecture 1 of Roques, Hosono, Bonnefon and Boivin, J. Math. Biol. 71 (2015), here for all $b \gt 0$). If $c^\ast \gt 2\sqrt{1-a}$, then every monotone wave of speed $c^\ast$ with $0 \le U \le u^\ast$, $v^\ast \le V \le 1$ has the fast tail
+  $$\frac{U'(\xi)}{U(\xi)} \to -\lambda_+(c^\ast)\quad(\xi \to +\infty),\qquad \lambda_+(c) = \frac{c + \sqrt{c^2 - 4(1-a)}}{2}.$$
+  In Lean, $c^\ast$ is given as a lower bound of the speeds in (1.4) that carries a wave of that class.
+  `minimal_lvWave_fast_tail` · [Lean](ReactionDiffusionLib/Competition/MinimalLVWaveFastTail.lean)
+* **Lemma 3.3** (note, p. 5). If $c \ge 2$ and $(U, V)$ is a monotone wave of speed $c$ with $0 \le U \le u^\ast$, $v^\ast \le V \le 1$, then $U(\xi)e^{\nu(c)\xi}$ does not tend to $0$ as $\xi \to \infty$, where $\nu(c) = (c - \sqrt{c^2 - 4})/2$.
+  `lvWave_not_thin_of_two_le` · [Lean](ReactionDiffusionLib/Competition/LVWaveNotThinOfTwoLe.lean)
+
 ## Layout
 
 All folders are under `ReactionDiffusionLib/`. Folders named `Internal/` hold the proofs; their
@@ -277,14 +301,15 @@ classes); see the record for the conventions.
 | `ParabolicOblique/` | the parabolic oblique/Robin problem on a bounded `C^{1,1}` cylinder: `W^{1,2}_p` estimate and unique solvability for `λ ≥ λ₀` (`parabolic_obliqueRobin_W12p`), and the initial-value problems with zero and with general initial value (`parabolic_obliqueRobin_ivp_zeroInitial`, `parabolic_obliqueRobin_ivp`) | own statement, extending Krylov, Theorem 4.3.8, and the elliptic oblique theory of Krylov §9.3 |
 | `ParabolicEmbedding/` | the parabolic Sobolev embedding `W^{2,1}_p(Q_T) ↪ C^{m,m/2}(Q̄_T)` on a bounded `C²` cylinder (`parabolic_sobolev_embedding`) on the whole space (`parabolic_sobolev_embedding_wholeSpace`), and the bounds `‖Du‖_{L^q} ≤ C‖u‖_{W^{2,1}_p}` (`parabolic_sobolev_embedding_gradient`) and `‖u‖_{L^{q₁}} ≤ C‖u‖_{W^{2,1}_p}` (`parabolic_sobolev_embedding_lp`) | Y.-Z. Chen (陈亚浙), 二阶抛物型偏微分方程 [Second Order Parabolic Partial Differential Equations] (in Chinese), Peking University Press, 2003, Ch. 2, Theorems 2.3 and 3.4 (formulation); whole space: own formulation with Chen's norms |
 | `ParabolicSobolev/` | internal: Campanato and Poincaré steps of the embedding | |
-| `Proof/` | one proof module per main theorem of the textbook folders (see "How the main statements are organised") | |
+| `Competition/` | the minimal speed of monotone Lotka–Volterra waves: `c⋆ < 2` (`cLLW_lt_two`), the fast tail of a pushed minimal wave (`minimal_lvWave_fast_tail`), waves of speed `c ≥ 2` are not thin (`lvWave_not_thin_of_two_le`) | K.-Y. Lam, [`c_LLW < 2`](https://www.asc.ohio-state.edu/lam.184/paper/cLLW-less-than-2.pdf) (note, 2026), Theorem 3.4, Proposition 3.2, Lemma 3.3 |
+| `Proof/` | one proof module per main theorem of the textbook folders and of `Competition/` (see "How the main statements are organised") | |
 
 Not in this release: the formalization of the Lam–Lou book (a separate later release).
 
 ### How the main statements are organised
 
-Each main statement of the textbook folders is in its own file, with a docstring quoting the
-printed statement and listing every encoding choice and every difference from the print. The
+Each main statement of the textbook folders and of `Competition/` is in its own file, with a
+docstring quoting the printed statement and listing every encoding choice and every difference from the print. The
 statement was fixed and reviewed against the book before its proof was written; its proof is a
 single line `by exact ReactionDiffusionLib.Proof.<name> …` that calls the proof module
 `ReactionDiffusionLib/Proof/<File>.lean`, which proves exactly the same type. The definitions
@@ -371,8 +396,8 @@ imports; this takes considerably longer than the library itself.
   replays every module with that prefix in parallel, which needs far more memory.
 * **Statement check.** Each main statement was fixed and approved before its proof was written;
   these checks confirm that the published statements are, byte for byte, the fixed ones and that
-  each proof is a one-line call to its proof module. `frozen-manifest.json` lists each main statement of the textbook folders and
-  each definition it uses (117 entries), with its source location and the sha256 hashes of its bytes
+  each proof is a one-line call to its proof module. `frozen-manifest.json` lists each main statement of the textbook folders and of
+  `Competition/` and each definition it uses (126 entries), with its source location and the sha256 hashes of its bytes
   and of its elaborated type. `python3 scripts/check_frozen_anchors.py --root . --manifest
   frozen-manifest.json` checks the bytes and that each proof is the one-line call to its proof
   module (`python3 scripts/test_guard.py` is the checker's self-test); `scripts/check.sh` adds the
@@ -435,6 +460,14 @@ The textbooks formalized in the new folders:
 * N. V. Krylov, *Lectures on Elliptic and Parabolic Equations in Sobolev Spaces*, Graduate
   Studies in Mathematics 96, American Mathematical Society, 2008;
 * Y.-Z. Chen (陈亚浙), 二阶抛物型偏微分方程 [Second Order Parabolic Partial Differential Equations] (in Chinese), Peking University Press, 2003.
+
+The results of `Competition/`:
+
+* K.-Y. Lam, *`c_LLW < 2`: a strict upper bound for the minimal speed of Lotka–Volterra
+  competition waves*, note, December 2026, https://www.asc.ohio-state.edu/lam.184/paper/cLLW-less-than-2.pdf
+  (Theorem 3.4, Proposition 3.2, Lemma 3.3);
+* L. Roques, Y. Hosono, O. Bonnefon, T. Boivin, *The effect of competition on the neutral
+  intraspecific diversity of invasive species*, J. Math. Biol. 71 (2015), 465–489 (Conjecture 1).
 
 The folder READMEs give the references for the other folders.
 

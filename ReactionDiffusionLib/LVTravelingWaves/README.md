@@ -50,7 +50,7 @@ and the corrector (`exists_lvCorrector`) hold for `0 ≤ a < 1` and any competit
 
 | Result | Declaration(s) | Module |
 | --- | --- | --- |
-| Definitions: `(u⋆, v⋆)`, LV travelling waves, entire LV solutions | `lvUStar`, `lvVStar`, `IsLVTravelingWave`, `IsLVEntire` | `LVWaveEntireDefs` |
+| Definitions: `(u⋆, v⋆)`, LV travelling waves, entire LV solutions | `lvUStar`, `lvVStar`, `IsLVTravelingWave`, `IsLVEntire` | `LvUStar`, `LvVStar`, `IsLVTravelingWave` (one definition per file), `LVWaveEntireDefs` (imports them; defines `IsLVEntire`) |
 | The wave system as a cooperative system; hypotheses (H1)–(H5) | `lvH`, `lvEMinus`, `lvDiffusion`, `lvH_equilibria` … `lvH_strictMono_near_zero` | `LVAsCoopSys` |
 | A given wave: bounds, `c₀ ≥ 2√(1 − a)`, right and left tail bounds | `lvWave_bounds`, `lvWave_two_sqrt_le_speed`, `lvWave_right_riccati_decay`, `lvWave_left_riccati` | `LVWaveSpeedTailBounds` |
 | Waves at every faster speed, for `β ∈ [b, β₀]` | `exists_fasterWave` (conclusion `HasMonotoneLVWave`) | `FasterWaveExistence` |
@@ -62,7 +62,7 @@ and the corrector (`exists_lvCorrector`) hold for `0 ≤ a < 1` and any competit
 
 | Module | Content |
 | --- | --- |
-| `LVWaveEntireDefs` | definitions |
+| `LvUStar`, `LvVStar`, `IsLVTravelingWave`, `LVWaveEntireDefs` | definitions |
 | `LVAsCoopSys` | the wave system in the cooperative variables `(U, 1 − V)` |
 | `LVWaveRiccatiDecay`, `LVWaveSpeedTailBounds` | Riccati bounds and decay of a given wave |
 | `FasterWaveSubsolution`, `FasterWaveSuperRightBlock`, `FasterWaveSuperBGtOne`, `FasterWaveSuperBGtOneConsts`, `FasterWaveSuperBLtOne`, `FasterWaveSuperBLtOneConsts` | sub- and supersolutions for the faster wave |
