@@ -16,8 +16,8 @@ public import ReactionDiffusionLib.LVTravelingWaves.LvVStar
 
 The two-species Lotka–Volterra competition system `u_t = u_xx + u(1 − u − av)`,
 `v_t = dv_xx + rv(1 − v − bu)` with `d, r > 0`. A traveling wave of speed `c` is a pair of
-profiles `(U, V)` with `(u, v)(t, x) = (U, V)(x − ct)`. Same definition as in the module
-`ReactionDiffusionLib.LVTravelingWaves.LVWaveEntireDefs` of the public library.
+profiles `(U, V)` with `(u, v)(t, x) = (U, V)(x − ct)`. The module
+`ReactionDiffusionLib.LVTravelingWaves.LVWaveEntireDefs` imports this definition.
 
 ## Main definitions
 

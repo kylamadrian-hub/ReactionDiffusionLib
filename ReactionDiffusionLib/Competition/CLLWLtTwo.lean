@@ -31,8 +31,7 @@ namespace ReactionDiffusionLib.Competition
 /-- **Theorem 3.4 of the note, `c⋆ < 2`.** "Then `c⋆ < 2`", for all `d, r > 0`,
 `0 < a < 1`, `b > 0`. Here `c⋆` is "`inf{c > 0 : (1.1)–(1.2) has a monotone solution with
 0 ≤ U ≤ u⋆, v⋆ ≤ V ≤ 1}`" (1.4); `c⋆ < 2` is expressed without naming `c⋆`: some speed `0 < c < 2`
-carries a traveling wave connecting `(u⋆, v⋆)` to `(0, 1)` with `U, V ≥ 0` and `U' < 0 < V'`,
-the wave class of the existence conjunct of `exists_minimal_lvWave_speed`. -/
+carries a traveling wave connecting `(u⋆, v⋆)` to `(0, 1)` with `U, V ≥ 0` and `U' < 0 < V'`. -/
 theorem cLLW_lt_two {d r a b : ℝ} (hd : 0 < d) (hr : 0 < r) (ha₀ : 0 < a) (ha₁ : a < 1)
     (hb₀ : 0 < b) :
     ∃ c, 0 < c ∧ c < 2 ∧ ∃ U V : ℝ → ℝ, IsLVTravelingWave d r a b c U V ∧

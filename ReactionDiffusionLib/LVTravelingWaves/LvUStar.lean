@@ -12,8 +12,8 @@ public import Mathlib.Basic.Real.Basic
 
 For the competition system `u_t = u_xx + u(1 − u − av)`, `v_t = dv_xx + rv(1 − v − bu)`, the state
 `(u⋆, v⋆)` invaded by the traveling wave is `(1, 0)` if `b ≥ 1` and the coexistence state
-`((1 − a)/(1 − ab), (1 − b)/(1 − ab))` if `b < 1`. Same definition as in the module
-`ReactionDiffusionLib.LVTravelingWaves.LVWaveEntireDefs` of the public library.
+`((1 − a)/(1 − ab), (1 − b)/(1 − ab))` if `b < 1`. The module
+`ReactionDiffusionLib.LVTravelingWaves.LVWaveEntireDefs` imports this definition.
 
 ## Main definitions
 

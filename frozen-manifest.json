@@ -5061,7 +5061,7 @@
         "mode": "NOT_SPLIT"
       },
       "state": "SEALED",
-      "full_file_sha256": "ad0923971934e3653ae260d32a86e3627e58b9a204ea57b96db385a69e868bb7"
+      "full_file_sha256": "526806387914b29f3ca7492566f5f20ee56dc7356a18e4b7500ea7d8f4786d51"
     },
     {
       "id": "rdl.lvVStar.v1",
@@ -5088,7 +5088,7 @@
         "mode": "NOT_SPLIT"
       },
       "state": "SEALED",
-      "full_file_sha256": "35c51d6ebedc41b0710c431dffd1fd1bbe378678ba61c7bbe3647d1b3f283098"
+      "full_file_sha256": "4373f7da7d9dfcf0f95e63e040a5f3df0cfffad1ff9e28b126746dfc3f062f0a"
     },
     {
       "id": "rdl.IsLVTravelingWave.v1",
@@ -5112,11 +5112,11 @@
       "definition_closure": [
         {
           "path": "ReactionDiffusionLib/LVTravelingWaves/LvUStar.lean",
-          "sha256": "ad0923971934e3653ae260d32a86e3627e58b9a204ea57b96db385a69e868bb7"
+          "sha256": "526806387914b29f3ca7492566f5f20ee56dc7356a18e4b7500ea7d8f4786d51"
         },
         {
           "path": "ReactionDiffusionLib/LVTravelingWaves/LvVStar.lean",
-          "sha256": "35c51d6ebedc41b0710c431dffd1fd1bbe378678ba61c7bbe3647d1b3f283098"
+          "sha256": "4373f7da7d9dfcf0f95e63e040a5f3df0cfffad1ff9e28b126746dfc3f062f0a"
         }
       ],
       "split_policy": {
@@ -5124,7 +5124,7 @@
         "mode": "NOT_SPLIT"
       },
       "state": "SEALED",
-      "full_file_sha256": "95d307b433cbb4598881718eedc8c48dc70bb0b2a97b42bcc5059c63e5945ebe"
+      "full_file_sha256": "d269e9e60366435628e918aa87c643c3c13f915ddb5b3ffb5ab00096e6dcf410"
     },
     {
       "id": "rdl.cLLW_lt_two.v1",
@@ -5148,15 +5148,15 @@
       "definition_closure": [
         {
           "path": "ReactionDiffusionLib/LVTravelingWaves/LvUStar.lean",
-          "sha256": "ad0923971934e3653ae260d32a86e3627e58b9a204ea57b96db385a69e868bb7"
+          "sha256": "526806387914b29f3ca7492566f5f20ee56dc7356a18e4b7500ea7d8f4786d51"
         },
         {
           "path": "ReactionDiffusionLib/LVTravelingWaves/LvVStar.lean",
-          "sha256": "35c51d6ebedc41b0710c431dffd1fd1bbe378678ba61c7bbe3647d1b3f283098"
+          "sha256": "4373f7da7d9dfcf0f95e63e040a5f3df0cfffad1ff9e28b126746dfc3f062f0a"
         },
         {
           "path": "ReactionDiffusionLib/LVTravelingWaves/IsLVTravelingWave.lean",
-          "sha256": "95d307b433cbb4598881718eedc8c48dc70bb0b2a97b42bcc5059c63e5945ebe"
+          "sha256": "d269e9e60366435628e918aa87c643c3c13f915ddb5b3ffb5ab00096e6dcf410"
         }
       ],
       "split_policy": {
@@ -5168,7 +5168,7 @@
         "module": "ReactionDiffusionLib.Proof.Competition_CLLWLtTwo",
         "export": "ReactionDiffusionLib.Proof.cLLW_lt_two"
       },
-      "prefix_sha256": "409fa68009520492c1fc8cacac17e05f87e3f087db453909afb12ca3a1859804",
+      "prefix_sha256": "c0b74d86fcc3678ddfe112b1aada1b15ddefdbb03233c9ad519b4e2f5e896965",
       "suffix_sha256": "ca1e86d4c906c1d9025b38835c840365296400cc92df2936db17dafccb53e208",
       "draft_allowlist": {
         "frozen_paths": [],
@@ -5197,15 +5197,15 @@
       "definition_closure": [
         {
           "path": "ReactionDiffusionLib/LVTravelingWaves/LvUStar.lean",
-          "sha256": "ad0923971934e3653ae260d32a86e3627e58b9a204ea57b96db385a69e868bb7"
+          "sha256": "526806387914b29f3ca7492566f5f20ee56dc7356a18e4b7500ea7d8f4786d51"
         },
         {
           "path": "ReactionDiffusionLib/LVTravelingWaves/LvVStar.lean",
-          "sha256": "35c51d6ebedc41b0710c431dffd1fd1bbe378678ba61c7bbe3647d1b3f283098"
+          "sha256": "4373f7da7d9dfcf0f95e63e040a5f3df0cfffad1ff9e28b126746dfc3f062f0a"
         },
         {
           "path": "ReactionDiffusionLib/LVTravelingWaves/IsLVTravelingWave.lean",
-          "sha256": "95d307b433cbb4598881718eedc8c48dc70bb0b2a97b42bcc5059c63e5945ebe"
+          "sha256": "d269e9e60366435628e918aa87c643c3c13f915ddb5b3ffb5ab00096e6dcf410"
         }
       ],
       "split_policy": {
@@ -5246,15 +5246,15 @@
       "definition_closure": [
         {
           "path": "ReactionDiffusionLib/LVTravelingWaves/LvUStar.lean",
-          "sha256": "ad0923971934e3653ae260d32a86e3627e58b9a204ea57b96db385a69e868bb7"
+          "sha256": "526806387914b29f3ca7492566f5f20ee56dc7356a18e4b7500ea7d8f4786d51"
         },
         {
           "path": "ReactionDiffusionLib/LVTravelingWaves/LvVStar.lean",
-          "sha256": "35c51d6ebedc41b0710c431dffd1fd1bbe378678ba61c7bbe3647d1b3f283098"
+          "sha256": "4373f7da7d9dfcf0f95e63e040a5f3df0cfffad1ff9e28b126746dfc3f062f0a"
         },
         {
           "path": "ReactionDiffusionLib/LVTravelingWaves/IsLVTravelingWave.lean",
-          "sha256": "95d307b433cbb4598881718eedc8c48dc70bb0b2a97b42bcc5059c63e5945ebe"
+          "sha256": "d269e9e60366435628e918aa87c643c3c13f915ddb5b3ffb5ab00096e6dcf410"
         }
       ],
       "split_policy": {
