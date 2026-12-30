@@ -36,9 +36,9 @@ being prepared for release.
 | --- | --- |
 | **Ch. 1** The Maximum Principle and the Principal Eigenvalues for Single Equations | Proved: all numbered results of §§1.1–1.3 (43 statements; theorems, lemmas, propositions, corollaries and remarks with mathematical content). The definitions are public here; the theorems are being prepared for release. |
 | Húska (2006), Lemmas 3.1, 3.2, 3.5, Propositions 3.6, 3.7 | Proved; used in Chapter 1. Lemma 3.2 is public here. |
-| **Ch. 2** The Principal Eigenvalue for Periodic-Parabolic Problems | §2.1 proved (Theorem 2.1.1). §§2.2–2.3 (qualitative properties; two-species competition): statements being drafted. |
-| **Ch. 3** The Maximum Principle and the Principal Eigenvalue for Systems | §§3.1–3.2 proved: Theorems 3.1.2, 3.1.4, 3.1.5, 3.2.1, 3.2.2, 3.2.4–3.2.6, 3.2.8, Lemmas 3.2.9, 3.2.10, Corollary 3.2.11, Remarks 3.1.3, 3.2.3, 3.2.7. §3.3 (competitive systems, Theorems 3.3.1–3.3.4): statements being drafted. |
-| **Ch. 4** The Principal Floquet Bundle for Parabolic Equations | Statements approved (2026-12-30); being frozen, then proved. Theorem 4.3.4 waits for parabolic Hölder spaces on $\bar\Omega\times\mathbb{R}$. |
+| **Ch. 2** The Principal Eigenvalue for Periodic-Parabolic Problems | §2.1 proved (Theorem 2.1.1). §§2.2–2.3 (qualitative properties; two-species competition): statements frozen; Remarks 2.2.4, 2.2.6 proved, 14 to go. |
+| **Ch. 3** The Maximum Principle and the Principal Eigenvalue for Systems | §§3.1–3.2 proved: Theorems 3.1.2, 3.1.4, 3.1.5, 3.2.1, 3.2.2, 3.2.4–3.2.6, 3.2.8, Lemmas 3.2.9, 3.2.10, Corollary 3.2.11, Remarks 3.1.3, 3.2.3, 3.2.7. §3.3 (competitive systems): Theorems 3.3.1, 3.3.2, 3.3.3, 3.3.4(i) proved; 3.3.4(ii) to go. |
+| **Ch. 4** The Principal Floquet Bundle for Parabolic Equations | Statements frozen; Lemma 4.3.1 and Theorem 4.2.2 (Harnack inequality, decomposition) proved, 8 to go. Theorem 4.3.4 waits for parabolic Hölder spaces on $\bar\Omega\times\mathbb{R}$. |
 | **Ch. 5** The Logistic Equation With Diffusion | Planned, after the appendices. |
 | **Ch. 6** Spreading in Homogeneous and Shifting Environments | Planned. |
 | **Ch. 7** The Lotka–Volterra Competition-Diffusion Systems for Two Species | Planned. |
