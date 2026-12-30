@@ -25,7 +25,7 @@ satisfiable and that their conclusions are informative. Each witness applies the
 concrete parameters and data, with an actual bounded classical solution
 (`ReactionDiffusionLib.Competition.Internal.exists_isLVClassicalSolution` for two species,
 `ReactionDiffusionLib.Competition.Internal.N.exists_isLVnClassicalSolution` for three), and
-derives an instance of every conjunct on a nonempty range.
+derives instances of its main conclusions (speed bounds and zone limits) on nonempty ranges.
 
 * `partI_thm1_3_nonvacuous`: I, Theorem 1.3 with `d = 2`, `r = 1`, `a = b = 1/2`.
 * `partI_thm1_4_nonvacuous`: I, Theorem 1.4 with `d = r = 1`, `a = b = 1/2`.

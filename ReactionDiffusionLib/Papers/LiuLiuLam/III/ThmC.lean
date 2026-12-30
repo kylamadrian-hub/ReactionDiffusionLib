@@ -29,12 +29,10 @@ namespace LiuLiuLam.III
 open scoped ENNReal
 
 -- FROZEN_ANCHOR_PREFIX_BEGIN
-/-- **Liu–Liu–Lam III, Theorem C** (pp. 6–7), closest true reading. Of the standing assumption
-(1.2) only the parts on the parameters of (1.9) are kept (`d₃r₃ < 1`, `a₃₁ + a₃₂ < 1`; weaker
-hypotheses). The hypothesis `σ₃(λ) < c₂` is added (Definition 1.4(i), the setting of Theorem A, in
-which Theorem C is used): with only `c₁ > c₂ > 0` the formula fails for small `c₂` (e.g.
-`d₃ = 1`, `r₃ = 0.9`, `a₃₁ = 0.05`, `a₃₂ = 0.9`, `c₁ = 10`, `c₂ = 0.5`, `λ = ∞`: first branch,
-`λ_nlp1 < 0`, and (1.17) gives a negative number, while `s_nlp ≥ 0` because `ρ(0) = 0`). The
+/-- **Liu–Liu–Lam III, Theorem C** (pp. 6–7). Of the standing assumption (1.2) only the parts on
+the parameters of (1.9) are kept (`d₃r₃ < 1`, `a₃₁ + a₃₂ < 1`; weaker hypotheses). The hypothesis
+`σ₃(λ) < c₂` of Definition 1.4(i), the setting of Theorem A in which Theorem C is used, is
+assumed; the paper uses it implicitly. The
 conclusion also asserts that a solution `ρ` of (1.9) exists (Definition 1.5 asserts it; the proof
 constructs it), and `s_nlp = sSup {s ≥ 0 | ρ(s) = 0}` for every solution `ρ`. -/
 theorem thmC {d₃ r₃ a₃₁ a₃₂ c₁ c₂ : ℝ} {lam : ℝ≥0∞}

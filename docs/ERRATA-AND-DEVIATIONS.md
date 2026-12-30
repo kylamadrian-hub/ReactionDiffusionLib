@@ -437,8 +437,8 @@ III: arXiv:1910.04217v2).
    datum `u₂(t, bt) → 1`.
 
 3. **LLL-E3. III, Proposition A.4, display (A.2), p. 37: `sup` should be `inf` (typo).** Printed:
-   "`lim_{t→∞} sup_{(c̲₂−η)t<x<(c̄₂+η)t} (a₃₁u₁(t,x) + a₃₂u₂(t,x)) ≥ min{a₃₁, a₃₂}`". Remark (i)
-   after Theorem A (p. 5) states the same limit with `inf` over `(c₂ − η)t < x < (c₂ + η)t`, the
+   "`lim_{t→∞} sup_{(c̲₂−η)t<x<(c̄₂+η)t} (a₃₁u₁(t,x) + a₃₂u₂(t,x)) ≥ min{a₃₁, a₃₂}`". Remark 1.10(i)
+   after Theorem A (p. 6) states the same limit with `inf` over `(c₂ − η)t < x < (c₂ + η)t`, the
    proof of Proposition A.4 gives this form, and it is the form used where the proposition is
    applied (the super-solution property of `w_{3,*}` at the discontinuity `s = c₂` of `𝓡`). The
    Lean proof proves the `inf` form.
@@ -455,7 +455,7 @@ LLL-E2 and LLL-E3 concern a proof and a proposition used in a proof; no theorem 
    `(H_∞)` and `(H_λ)`.
 2. **LLL-D2. Minimal wave speeds.** `c_LLW`, `c̃_LLW` (I, Theorem 1.1 and Remark 1.2; II),
    `ĉ_LLW` (III, p. 2) and `c_LLW` of III, Definition 1.8 are not introduced as numbers. Each is
-   the infimum of the speeds of nonnegative traveling waves with the stated end states (II, p. 3,
+   the infimum of the speeds of nonnegative traveling waves with the stated end states (II, p. 2,
    identifies the spreading speeds of I, Theorem 1.1 and Remark 1.2 with these minimal wave speeds,
    citing Li–Weinberger–Lewis (2005) and Liang–Zhao (2007)); every hypothesis or conclusion is
    written through this set with an exact equivalent (`c > inf W` as `∃ c' ∈ W, c' < c`,
@@ -477,7 +477,7 @@ LLL-E2 and LLL-E3 concern a proof and a proposition used in a proof; no theorem 
    point included). At `s = c₂` this gives `R_*(c₂) = r₃(1 − a₃₁ − a₃₂)`; Appendix C (p. 43)
    evaluates `R_*(c₂) = r₃(1 − max{a₃₁, a₃₂})`, the punctured value, which is larger, so the
    verification there implies the inequality for the envelope. The local boundedness of `R`
-   assumed in the paper ("we will henceforth assume that the function `R̂(s)` is bounded", p. 11)
+   assumed in the paper ("we will henceforth assume that the function `R̂(s)` is bounded", p. 12)
    is part of the definition. Test functions are `C¹` on `ℝ`; extrema are relative to `(0, ∞)`.
 6. **LLL-D6. Form of the conclusions.** "There exist `c₁, c₂, c₃`" is replaced by the printed
    values ("Precisely, …"). In I, Theorem 1.3 and II, Theorem 1.3 the printed `c₃ ∈ ℝ` is the

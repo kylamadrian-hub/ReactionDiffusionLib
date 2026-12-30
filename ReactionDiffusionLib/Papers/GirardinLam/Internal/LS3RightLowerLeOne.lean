@@ -36,7 +36,7 @@ open Set Filter Topology ReactionDiffusionLib ReactionDiffusionLib.Competition
 
 variable {d r a b : ℝ} {u₀ v₀ : ℝ → ℝ} {u v : ℝ → ℝ → ℝ}
 
-/-- **LS3 (`0 < b ≤ 1`).** If every nonnegative wave has speed `> c > 0` and
+/-- **Right lower bound (`0 < b ≤ 1`).** If every nonnegative wave has speed `> c > 0` and
 `liminf u(t, X₀) ≥ k₁`, `limsup v(t, X₀) ≤ k₂`, then `u` is bounded below by a positive constant
 on `X₀ ≤ x ≤ ct − K` for large `t`. -/
 theorem exists_right_lower_bound_le_one (hd : 0 < d) (hr : 0 < r) (ha₀ : 0 < a) (ha₁ : a < 1)
@@ -59,7 +59,7 @@ theorem exists_right_lower_bound_le_one (hd : 0 < d) (hr : 0 < r) (ha₀ : 0 < a
       (∀ ξ, 0 ≤ U ξ ∧ 0 ≤ V ξ) → c'' < c' := fun c' U V hw hn => by
     have := hmin c' U V hw hn
     rw [hc'']; linarith
-  -- LS2 at `c''`
+  -- the lower bound at `c''`
   obtain ⟨ρ, hρ, hnear⟩ := not_nn_of_params_near hd hr ha₀ ha₁ hb0 hlt''
   set ρ' := min ρ (min ((1 - a) / 2) (min (b / 2) (min (a / 2) (r / 2)))) with hρ'
   have hρ'0 : 0 < ρ' := lt_min hρ (lt_min (by linarith) (lt_min (by linarith)

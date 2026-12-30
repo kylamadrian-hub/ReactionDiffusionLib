@@ -59,7 +59,7 @@ sources:
       - "King-Yeung Lam"
     type: "paper"
     id: "doi:10.1016/j.jde.2021.09.023"
-    location: "arXiv:1908.05026v3, Theorem 1.3 (p. 6) and Theorem 1.5 (p. 7); published in J. Differential Equations 303 (2021), 407–455"
+    location: "arXiv:1908.05026v3, Theorem 1.3 (p. 6) and Theorem 1.5 (pp. 7–8); published in J. Differential Equations 303 (2021), 407–455"
     relationship: "formalizes"
     note: >-
       The compared statements are those of arXiv:1908.05026v3, with the encodings listed under
@@ -72,7 +72,7 @@ sources:
       - "King-Yeung Lam"
     type: "paper"
     id: "doi:10.1016/j.jde.2020.09.008"
-    location: "arXiv:1910.04217v2, Theorem 1.2 (pp. 3–4), Theorem A (p. 5), Theorem B (p. 6), Theorem C (pp. 6–7); published in J. Differential Equations 271 (2021), 665–718, which omits Theorem C"
+    location: "arXiv:1910.04217v2, Theorem 1.2 (pp. 3–4), Theorem A (pp. 5–6), Theorem B (p. 6), Theorem C (pp. 6–7); published in J. Differential Equations 271 (2021), 665–718, which omits Theorem C"
     relationship: "formalizes"
     note: >-
       The compared statements are those of arXiv:1910.04217v2, with the encodings listed under
@@ -240,7 +240,7 @@ alignment:
       lean: "LiuLiuLam2019.II.thm1_3"
       module: "Palomar.LiuLiuLam.Challenge"
       status: "proved"
-    - source: "II, Theorem 1.5 (p. 7)"
+    - source: "II, Theorem 1.5 (pp. 7–8)"
       lean: "LiuLiuLam2019.II.thm1_5"
       module: "Palomar.LiuLiuLam.Challenge"
       status: "proved"
@@ -248,7 +248,7 @@ alignment:
       lean: "LiuLiuLam2019.III.thm1_2"
       module: "Palomar.LiuLiuLam.Challenge"
       status: "proved"
-    - source: "III, Theorem A (p. 5)"
+    - source: "III, Theorem A (pp. 5–6)"
       lean: "LiuLiuLam2019.III.thmA"
       module: "Palomar.LiuLiuLam.Challenge"
       status: "proved"

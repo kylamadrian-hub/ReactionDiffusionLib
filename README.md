@@ -15,7 +15,7 @@ constrained Hamilton–Jacobi equation, and the spreading theorems of Liu–Liu�
 competitors with several fronts. Everything here is proved in Lean from
 Mathlib, PaperLib and Tau Ceti; nothing is assumed.
 
-**Status:** 1,422 Lean files, 303,810 lines; no `sorry`, and every declaration
+**Status:** 1,422 Lean files, 303,808 lines; no `sorry`, and every declaration
 depends only on the standard axioms `propext`, `Classical.choice`, `Quot.sound`.
 
 **Overview pages:** [Lean formalizations](https://www.asc.ohio-state.edu/lam.184/lean.html) (all
@@ -347,7 +347,7 @@ $a_{31} + a_{32} \lt 1$. Bounded classical solutions throughout.
   $-\tilde c_{\mathrm{LLW}}$, separating the states $(0,0)$, $(0,1)$, $(k_1,k_2)$, $(1,0)$; for
   $dr = 1$ two fronts, at $2$ and $-\tilde c_{\mathrm{LLW}}$.
   `I.thm1_3`, `I.thm1_4` · [Lean (1.3)](ReactionDiffusionLib/Papers/LiuLiuLam/I/Thm1_3.lean) · [Lean (1.4)](ReactionDiffusionLib/Papers/LiuLiuLam/I/Thm1_4.lean)
-* **II, Theorems 1.3 and 1.5** (II pp. 6–7). For exponentially decaying data the fronts are at
+* **II, Theorems 1.3 and 1.5** (II pp. 6–8). For exponentially decaying data the fronts are at
   $\sigma_1$, $\max\lbrace c_{\mathrm{LLW}}, \hat c_{\mathrm{nlp}}\rbrace$ and
   $-\max\lbrace \tilde c_{\mathrm{LLW}}, \sigma_3\rbrace$ if $\sigma_1 \gt \sigma_2$; if
   $\sigma_1 = \sigma_2$ the middle state $(0,1)$ disappears (the Tang–Fife invasion mode).
@@ -357,7 +357,7 @@ $a_{31} + a_{32} \lt 1$. Bounded classical solutions throughout.
   $c_1 = 2\sqrt{d_1r_1}$ and $c_2 = \hat s_{\mathrm{nlp}}(c_1)$, and $u_3$ stays behind
   $\sigma_3(\lambda)$.
   `III.thm1_2` · [Lean](ReactionDiffusionLib/Papers/LiuLiuLam/III/Thm1_2.lean)
-* **III, Theorem A** (III p. 5). Under $(\mathrm{H}_{c_1,c_2,\lambda})$, $d_1 = 1$ and
+* **III, Theorem A** (III pp. 5–6). Under $(\mathrm{H}_{c_1,c_2,\lambda})$, $d_1 = 1$ and
   $a_{31}a_{12} \le a_{32}$: the speeds of the third species satisfy
   $2\sqrt{d_3r_3(1-a_{31}-a_{32})} \le \underline{c}_3 \le \overline{c}_3 \le \max\lbrace s_{\mathrm{nlp}}, c_{\mathrm{LLW}}\rbrace \lt c_2$,
   with the limits in each zone, and $\underline{c}_3 = \overline{c}_3 = s_{\mathrm{nlp}}$ if

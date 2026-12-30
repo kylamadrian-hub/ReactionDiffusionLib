@@ -356,7 +356,7 @@ definitions they use for Comparator.
 
 The hypotheses of each theorem are satisfiable: for concrete parameters and data and the
 classical solution given by the library's existence theorems, each theorem applies and gives
-every conjunct of its conclusion on a nonempty range. The witnesses are proved in
+instances of its main conclusions (speed bounds and zone limits) on nonempty ranges. The witnesses are proved in
 [`NonVacuity.lean`](NonVacuity.lean). Those for III, Theorems 1.2 and A take as a hypothesis the
 condition $\hat c_{\mathrm{LLW}} \le 2\sqrt{1-a_{21}}$ of Theorem 1.2 at the chosen parameters (a
 case of linear determinacy, III, Remark 1.3); the library does not prove linear determinacy.
