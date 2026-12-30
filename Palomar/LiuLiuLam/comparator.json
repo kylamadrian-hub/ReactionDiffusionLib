@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Palomar.LiuLiuLam.Challenge",
+  "solution_module": "Palomar.LiuLiuLam.Solution",
+  "theorem_names": [
+    "LiuLiuLam2019.I.thm1_3",
+    "LiuLiuLam2019.I.thm1_4",
+    "LiuLiuLam2019.II.thm1_3",
+    "LiuLiuLam2019.II.thm1_5",
+    "LiuLiuLam2019.III.thm1_2",
+    "LiuLiuLam2019.III.thmA",
+    "LiuLiuLam2019.III.thmB",
+    "LiuLiuLam2019.III.thmC"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

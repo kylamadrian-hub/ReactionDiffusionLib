@@ -1,0 +1,266 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Spreading of two and three competing species with several fronts (Liu–Liu–Lam I–III)"
+  description: >-
+    A Lean 4 / Mathlib formalization of the main results of three papers by Q. Liu, S. Liu and
+    K.-Y. Lam on the asymptotic spreading of competing species. I and II concern the
+    Lotka–Volterra competition–diffusion system ∂ₜu − ∂ₓₓu = u(1 − u − av),
+    ∂ₜv − d∂ₓₓv = rv(1 − bu − v) on (0, ∞) × ℝ with d, r > 0 and 0 < a, b < 1 (weak
+    competition), with coexistence state (k₁, k₂) = ((1 − a)/(1 − ab), (1 − b)/(1 − ab)).
+    I, Theorem 1.3: for compactly supported data of the kind (H_∞) and dr > 1 the solution
+    develops three fronts, at c₁ = 2√(dr), c₂ = max{c_LLW, c_nlp} and c₃ = −c̃_LLW, with
+    (u, v) → (0, 0), (0, 1), (k₁, k₂), (1, 0) in the four zones; I, Theorem 1.4: for dr = 1, two
+    fronts at 2 and −c̃_LLW. II, Theorem 1.3: for exponentially decaying data (H_λ) and σ₁ > σ₂,
+    three fronts at σ₁, max{c_LLW, ĉ_nlp} and −max{c̃_LLW, σ₃}; II, Theorem 1.5: for σ₁ = σ₂, two
+    fronts at σ₁ and −max{c̃_LLW, σ₃}. III concerns three competing species
+    ∂ₜuᵢ − dᵢ∂ₓₓuᵢ = rᵢuᵢ(1 − Σⱼ aᵢⱼuⱼ) (aᵢᵢ = 1, d₂ = r₂ = 1) under d₃r₃ < 1 < d₁r₁,
+    a₂₁ < 1 < a₁₂, a₃₁ + a₃₂ < 1. III, Theorem 1.2: if ĉ_LLW = 2√(1 − a₂₁) and
+    σ₃(λ) < ŝ_nlp(2√(d₁r₁)), the first two species spread at c₁ = 2√(d₁r₁) and c₂ = ŝ_nlp(c₁)
+    and the maximal speed of the third is at most σ₃(λ). III, Theorem A: under these spreading
+    conditions, d₁ = 1 and a₃₁a₁₂ ≤ a₃₂, 2√(d₃r₃(1 − a₃₁ − a₃₂)) ≤ c̲₃ ≤ c̄₃ ≤
+    max{s_nlp, c_LLW} < c₂, with the limits in each zone, and c̲₃ = c̄₃ = s_nlp if
+    s_nlp ≥ c_LLW; here s_nlp is the free boundary point of the variational inequality
+    min{ρ − sρ' + d₃|ρ'|² + 𝓡(s), ρ} = 0, ρ(0) = 0, ρ(s)/s → λ, in the viscosity sense.
+    III, Theorem B: if a₁₃, a₂₃ > 1, then c̲₃ ≥ 2√(d₃r₃)√(1 − a₃₁ − a₃₂) and the third species
+    takes over behind c̲₃. III, Theorem C: an explicit formula for s_nlp. Theorem C is formalized
+    with the hypothesis σ₃(λ) < c₂ of Definition 1.4(i) of III, which the authors assumed
+    implicitly (see the errata entry LLL-E1 in docs/ERRATA-AND-DEVIATIONS.md); the other theorems
+    hold as stated.
+  authors:
+    - "Adrian Lam (King-Yeung Lam)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Adrian Lam (King-Yeung Lam)"
+
+classification:
+  arxiv: ["math.AP", "q-bio.PE"]
+  msc2020: ["35K57", "35B40", "35C07", "92D25", "35D40", "35K45"]
+
+sources:
+  - title: "Asymptotic spreading of interacting species with multiple fronts I: a geometric optics approach"
+    authors:
+      - "Qian Liu"
+      - "Shuang Liu"
+      - "King-Yeung Lam"
+    type: "paper"
+    id: "doi:10.3934/dcds.2020050"
+    location: "arXiv:1908.05025v2, Theorem 1.3 (pp. 3–4) and Theorem 1.4 (p. 5); published in Discrete Contin. Dyn. Syst. 40 (2020), no. 6, 3683–3714"
+    relationship: "formalizes"
+    note: >-
+      The compared statements are those of arXiv:1908.05025v2, with the encodings listed under
+      fidelity.divergences. The maintainer is a coauthor of the paper.
+    author_endorsement: "participated"
+  - title: "Asymptotic spreading of interacting species with multiple fronts II: Exponentially decaying initial data"
+    authors:
+      - "Shuang Liu"
+      - "Qian Liu"
+      - "King-Yeung Lam"
+    type: "paper"
+    id: "doi:10.1016/j.jde.2021.09.023"
+    location: "arXiv:1908.05026v3, Theorem 1.3 (p. 6) and Theorem 1.5 (p. 7); published in J. Differential Equations 303 (2021), 407–455"
+    relationship: "formalizes"
+    note: >-
+      The compared statements are those of arXiv:1908.05026v3, with the encodings listed under
+      fidelity.divergences. The maintainer is a coauthor of the paper.
+    author_endorsement: "participated"
+  - title: "Stacked invasion waves in a competition-diffusion model with three species"
+    authors:
+      - "Qian Liu"
+      - "Shuang Liu"
+      - "King-Yeung Lam"
+    type: "paper"
+    id: "doi:10.1016/j.jde.2020.09.008"
+    location: "arXiv:1910.04217v2, Theorem 1.2 (pp. 3–4), Theorem A (p. 5), Theorem B (p. 6), Theorem C (pp. 6–7); published in J. Differential Equations 271 (2021), 665–718, which omits Theorem C"
+    relationship: "formalizes"
+    note: >-
+      The compared statements are those of arXiv:1910.04217v2, with the encodings listed under
+      fidelity.divergences. Theorem C is formalized with the hypothesis σ₃(λ) < c₂ of
+      Definition 1.4(i); without it the formula (1.17) can be negative (errata entry LLL-E1).
+      In the proof of Lemma 3.12 the cap (1 − a₂₁)/2 should be 1 − a₂₁, and in display (A.2) of
+      Proposition A.4 sup should be inf (entries LLL-E2, LLL-E3); the formal proof of Theorem A
+      uses the corrected forms, and Theorem A holds as stated. The maintainer is a coauthor of
+      the paper.
+    author_endorsement: "participated"
+
+related_formalizations:
+  - id: "PALOMAR-2026-12-25-000097"
+    relationship: "other"
+    note: >-
+      Krylov–Safonov estimates (Gilbarg–Trudinger §§9.7–9.8): another entry from the same
+      repository, ReactionDiffusionLib; no mathematical overlap.
+  - id: "PALOMAR-2026-12-22-000111"
+    relationship: "other"
+    note: >-
+      Selection for slow dispersal in multispecies competition (Yan–Lam): competition–diffusion
+      systems in bounded domains with Neumann conditions (long-time behaviour, Lyapunov
+      functionals); this entry concerns spreading on the whole line. No shared statements.
+  - id: "https://github.com/kylamadrian-hub/ReactionDiffusionLib"
+    relationship: "other"
+    note: >-
+      This entry is a Comparator configuration inside ReactionDiffusionLib; the Solution imports
+      the library's theorems LiuLiuLam.I.thm1_3, LiuLiuLam.I.thm1_4, LiuLiuLam.II.thm1_3,
+      LiuLiuLam.II.thm1_5, LiuLiuLam.III.thm1_2, LiuLiuLam.III.thmA, LiuLiuLam.III.thmB and
+      LiuLiuLam.III.thmC, whose proofs use the library's results on Lotka–Volterra and KPP
+      traveling waves (minimal wave speed, c_LLW < 2), comparison principles, parabolic
+      estimates and parts of the proofs of the Girardin–Lam formalization of the same library
+      (Palomar/GirardinLam).
+
+status:
+  scope: >-
+    Formalized: I, Theorems 1.3 and 1.4; II, Theorems 1.3 and 1.5; III, Theorems 1.2, A, B and C,
+    for bounded classical solutions. Not formalized: I, Corollary 1; II, Theorems 6.1, 7.1 and
+    A.1 and Corollary A.3 (a variant of II, Theorem 7.1 is proved as a lemma for III,
+    Theorem 1.2); III, Corollary 1.12 and Proposition 1.13. Many intermediate results of the
+    papers are not formalized as printed: the formal proofs follow other routes. The Challenge module contains the eight compared
+    statements with deliberate `sorry` placeholders; their proofs are the declarations of the
+    same names in Palomar/LiuLiuLam/Solution.lean, which Comparator checks against the
+    Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "LiuLiuLam2019.I.thm1_3"
+      file: "Palomar/LiuLiuLam/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Palomar/LiuLiuLam/comparator.json"
+    - declaration: "LiuLiuLam2019.I.thm1_4"
+      file: "Palomar/LiuLiuLam/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Palomar/LiuLiuLam/comparator.json"
+    - declaration: "LiuLiuLam2019.II.thm1_3"
+      file: "Palomar/LiuLiuLam/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Palomar/LiuLiuLam/comparator.json"
+    - declaration: "LiuLiuLam2019.II.thm1_5"
+      file: "Palomar/LiuLiuLam/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Palomar/LiuLiuLam/comparator.json"
+    - declaration: "LiuLiuLam2019.III.thm1_2"
+      file: "Palomar/LiuLiuLam/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Palomar/LiuLiuLam/comparator.json"
+    - declaration: "LiuLiuLam2019.III.thmA"
+      file: "Palomar/LiuLiuLam/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Palomar/LiuLiuLam/comparator.json"
+    - declaration: "LiuLiuLam2019.III.thmB"
+      file: "Palomar/LiuLiuLam/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Palomar/LiuLiuLam/comparator.json"
+    - declaration: "LiuLiuLam2019.III.thmC"
+      file: "Palomar/LiuLiuLam/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Palomar/LiuLiuLam/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI-assisted: Claude agents produced the Lean proof code and the proof-only
+        infrastructure under the maintainer's supervision, with Lean, Lake, Mathlib search tools and
+        independent agent statement audits and reviews.
+      cost:
+        spend_usd: "subscription-based"
+        hardware: "local machine and GitHub-hosted CI"
+      prompting_notes: >-
+        Each statement was frozen after the maintainer's approval and before any proof was
+        attempted; agents then proved the frozen statements without changing them.
+    - method: "manual"
+      tool_setup: >-
+        The maintainer, a coauthor of the papers, chose and approved every definition and theorem
+        statement and decided every reading of the sources.
+  spend_usd: "subscription-based"
+  notes: >-
+    The mathematics is that of the papers by Q. Liu, S. Liu and K.-Y. Lam. The Lean formalization
+    was made with AI assistance (Claude, Anthropic) under the supervision of the maintainer, who
+    approved every formal statement; Lean checks every proof.
+
+fidelity:
+  divergences: >-
+    (1) Minimal wave speeds (c_LLW, c̃_LLW of I and II; ĉ_LLW and c_LLW of III) are not
+    introduced as numbers: each hypothesis or conclusion involving them is stated, equivalently,
+    through the set of speeds of nonnegative traveling waves whose infimum they are (c > inf W as
+    "some element of W is < c", c < inf W as "some c₁ > c bounds W from below"); max{…} and
+    −max{…} are rewritten componentwise. (2) The maximal and minimal spreading speeds c̄₃, c̲₃ of
+    III are not introduced as numbers; statements use the sets whose infimum, resp. supremum,
+    they are. (3) ρ_nlp is not introduced as an object: Theorem A quantifies over all viscosity
+    solutions ρ of (1.9) and uses s_nlp = sup {s ≥ 0 | ρ(s) = 0}; Theorem C also asserts that a
+    solution exists. The envelopes in Definition 2.1 of III are the upper and lower
+    semicontinuous envelopes, and the local boundedness of 𝓡 assumed in the paper is part of the
+    definition. (4) A solution is a bounded classical solution: continuous on [0, ∞) × ℝ, of
+    class C^{1,2} on (0, ∞) × ℝ, with the equations holding pointwise; existence is not part of
+    the statements. (5) In I, Theorem 1.3 and II, Theorem 1.3, "c₃ ∈ ℝ" is part of the
+    conclusion (some nonnegative traveling wave from (k₁, k₂) to (1, 0) exists), and the speeds
+    are given by their printed values. (6) III, Theorem 1.2 uses ĉ_LLW = 2√(1 − a₂₁) in the
+    weaker form ĉ_LLW ≤ 2√(1 − a₂₁), and its conclusion is σ₃(λ) ≥ c̄₃ together with
+    (H_{c₁,c₂,λ}). (7) III, Theorem C adds the hypothesis σ₃(λ) < c₂ (errata entry LLL-E1) and
+    keeps of (1.2) only the conditions on its parameters. (8) Each limit
+    lim_{t→∞} sup_{x∈A(t)} |g| = 0 is written ∀ η > 0, eventually in t, ∀ x ∈ A(t),
+    |g(t, x)| ≤ η, for every admissible boundary speed; λ ∈ (0, ∞] is an extended nonnegative
+    real; the exponential decay g ∼ e^{−λx} is written as eventual two-sided bounds.
+    (9) The definitions are restated in the namespace LiuLiuLam2019 of the Challenge with the
+    bodies of the library's definitions, which the library theorems match by unfolding.
+
+review:
+  status: "author-verified"
+  reviewers:
+    - "Adrian Lam (King-Yeung Lam)"
+  notes: >-
+    Every definition and statement was compared with the papers by independent agent statement
+    audits (binders, quantifiers, junk values) and approved by the maintainer, a coauthor of the
+    papers, before it was frozen; the proofs were checked by Lean and by independent agent seal
+    audits, not by a person. Non-vacuity of each theorem was checked in Lean with concrete
+    parameters and data (for III, Theorems 1.2 and A, relative to the linear determinacy
+    hypothesis of Theorem 1.2 at the chosen parameters).
+
+alignment:
+  namespace: "LiuLiuLam2019"
+  statements:
+    - source: "I, Theorem 1.3 (pp. 3–4)"
+      lean: "LiuLiuLam2019.I.thm1_3"
+      module: "Palomar.LiuLiuLam.Challenge"
+      status: "proved"
+    - source: "I, Theorem 1.4 (p. 5)"
+      lean: "LiuLiuLam2019.I.thm1_4"
+      module: "Palomar.LiuLiuLam.Challenge"
+      status: "proved"
+    - source: "II, Theorem 1.3 (p. 6)"
+      lean: "LiuLiuLam2019.II.thm1_3"
+      module: "Palomar.LiuLiuLam.Challenge"
+      status: "proved"
+    - source: "II, Theorem 1.5 (p. 7)"
+      lean: "LiuLiuLam2019.II.thm1_5"
+      module: "Palomar.LiuLiuLam.Challenge"
+      status: "proved"
+    - source: "III, Theorem 1.2 (pp. 3–4)"
+      lean: "LiuLiuLam2019.III.thm1_2"
+      module: "Palomar.LiuLiuLam.Challenge"
+      status: "proved"
+    - source: "III, Theorem A (p. 5)"
+      lean: "LiuLiuLam2019.III.thmA"
+      module: "Palomar.LiuLiuLam.Challenge"
+      status: "proved"
+    - source: "III, Theorem B (p. 6)"
+      lean: "LiuLiuLam2019.III.thmB"
+      module: "Palomar.LiuLiuLam.Challenge"
+      status: "proved"
+    - source: "III, Theorem C (pp. 6–7), with the hypothesis σ₃(λ) < c₂"
+      lean: "LiuLiuLam2019.III.thmC"
+      module: "Palomar.LiuLiuLam.Challenge"
+      status: "proved"
+
+acknowledgements: >-
+  Mathlib; Tau Ceti; PaperLib (google-deepmind/formal-papers), whose modules used by the
+  library are included unchanged under vendor/PaperLib; not used by this entry's proofs.

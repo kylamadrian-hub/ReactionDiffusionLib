@@ -2,13 +2,15 @@
 
 This record lists where the Lean statements of the folders `GilbargTrudinger/`, `Krylov/`,
 `ParabolicEmbedding/`, `ObliqueProblem/`, `ParabolicOblique/`, `EllipticOblique/`,
-`Papers/GirardinLam/`, `Papers/CalvezLam/` and `Viscosity/` differ from the printed sources, and why. An **erratum** is a printed
+`Papers/GirardinLam/`, `Papers/CalvezLam/`, `Papers/LiuLiuLam/` and `Viscosity/` differ from the printed sources, and why. An **erratum** is a printed
 statement that is false as written; it is listed only when the evidence is a counterexample.
 Everything else, including conventions that the source fixes elsewhere (a standing assumption, a
 normalisation stated in a proof) and different proof routes, is a **deviation**. A missing argument
 that the formalization supplies for a true step is a deviation (proof supplement), not an erratum.
-Locations are printed page numbers of the pinned editions (for Girardin–Lam, of the journal
-version; for Calvez–Lam, of arXiv:1809.05317v1):
+For Liu–Liu–Lam III the record also lists as errata a wrong constant in a proof and a misprint in
+a proposition used in a proof, which the formal proof corrects (LLL-E2, LLL-E3); they affect no
+theorem. Locations are printed page numbers of the pinned editions (for Girardin–Lam, of the
+journal version; for Calvez–Lam, of arXiv:1809.05317v1; for Liu–Liu–Lam, of the arXiv versions):
 
 * GT: D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
   reprint of the 1998 edition, Classics in Mathematics, Springer, 2001;
@@ -21,10 +23,17 @@ version; for Calvez–Lam, of arXiv:1809.05317v1):
 * Calvez–Lam: V. Calvez, K.-Y. Lam, *Uniqueness of the viscosity solution of a constrained
   Hamilton–Jacobi equation*, arXiv:1809.05317v1 (2018) (journal version: Calc. Var. Partial
   Differential Equations 59 (2020), Article 163).
+* LLL: Q. Liu, S. Liu, K.-Y. Lam, *Asymptotic spreading of interacting species with multiple
+  fronts I: a geometric optics approach*, arXiv:1908.05025v2 (Discrete Contin. Dyn. Syst. 40
+  (2020), 3683–3714); *… II: exponentially decaying initial data*, arXiv:1908.05026v3
+  (J. Differential Equations 303 (2021), 407–455); *Stacked invasion waves in a
+  competition–diffusion model with three species*, arXiv:1910.04217v2 (J. Differential Equations
+  271 (2021), 665–718; this version omits Theorem C).
 
-Entries are counted once even when they recur in several statements. No erratum affects a
-main theorem: every main theorem of these folders is proved from Mathlib, PaperLib and Tau Ceti
-with the axioms `propext`, `Classical.choice`, `Quot.sound` only.
+Entries are counted once even when they recur in several statements. Every main theorem of
+these folders is proved from Mathlib, PaperLib and Tau Ceti with the axioms `propext`,
+`Classical.choice`, `Quot.sound` only; the only erratum that affects a main theorem is LLL-E1,
+and the Lean statement includes the corrected hypothesis.
 
 | Source | Errata | Deviations |
 | --- | --- | --- |
@@ -33,8 +42,9 @@ with the axioms `propext`, `Classical.choice`, `Quot.sound` only.
 | Chen | 0 | 5 |
 | Girardin–Lam | 1 | 7 |
 | Calvez–Lam | 1 | 5 |
+| Liu–Liu–Lam | 3 | 10 |
 | Own statements (`ObliqueProblem/`, `ParabolicOblique/`, `EllipticOblique/`, whole-space embedding) | — | 4 |
-| **Total** | **3** | **36** |
+| **Total** | **6** | **46** |
 
 ## Gilbarg–Trudinger
 
@@ -384,6 +394,120 @@ The statements are unaffected.
   derived from Definition 13, and a continuation argument along Lipschitz curves (kept in a
   compact set by (L3) and `u ≥ 0`) gives the comparison; this replaces the contingent cones,
   the viability theorem and the approximation `I_k ↑ I` of Proposition 14.
+
+## Liu–Liu–Lam
+
+Folder `Papers/LiuLiuLam/`: I, Theorems 1.3 and 1.4; II, Theorems 1.3 and 1.5; III, Theorems 1.2,
+A, B and C. Every one is proved in Lean with the axioms `propext`, `Classical.choice`, `Quot.sound`
+only. Theorem C of III is proved with one added hypothesis (LLL-E1); the other theorems hold as
+stated. Locations are those of the arXiv versions (I: arXiv:1908.05025v2; II: arXiv:1908.05026v3;
+III: arXiv:1910.04217v2).
+
+### Errata
+
+1. **LLL-E1. III, Theorem C, p. 6: the hypothesis `σ₃(λ) < c₂` is needed.** Theorem C asserts
+   the formula (1.17)–(1.18) for `s_nlp(c₁, c₂, λ)` "for given `c₁ > c₂ > 0` and `λ ∈ (0,∞]`",
+   under the standing assumption (1.2). Evidence: for `d₃ = 1`, `r₃ = 0.9`, `a₃₁ = 0.05`,
+   `a₃₂ = 0.9`, `c₁ = 10`, `c₂ = 0.5`, `λ = ∞` (so that `d₃r₃ < 1`, `a₃₁ + a₃₂ < 1`), one has
+   `ζ₁ = 5 − √0.045 > c₂/(2d₃)`, `a₃₁ < a₃₂` and `λ_nlp1 = 0.25 − √0.765 < 0`, so the first
+   branch of (1.17) applies and gives `d₃λ_nlp1 + r₃(1 − a₃₂)/λ_nlp1 ≈ −0.77 < 0`; but
+   `s_nlp = sup {s : ρ_nlp(s) = 0} ≥ 0` because `ρ_nlp(0) = 0` (numerically `s_nlp ≈ 1.84`). Here
+   `σ₃(∞) = 2√(d₃r₃) ≈ 1.90 > c₂`.
+
+   *Correction.* Add the hypothesis `c₂ > σ₃(λ)`, part (i) of Definition 1.4 (p. 4). Theorem C
+   is used only in the setting of Theorem A, where `(H_{c₁,c₂,λ})`, and hence `c₁ > c₂ > σ₃(λ)`,
+   is assumed; the authors confirm that the hypothesis was assumed implicitly. The proof of
+   Proposition C.1 (Step 2, p. 43) uses `c₂ ≥ 2√(d₃r₃(1 − a₃₂))`, and the positivity of `ζ₁`,
+   `λ_nlp1`, `λ_nlp2` used in the proof holds under `σ₃(λ) < c₂`. The weaker conditions
+   `2√(d₃r₃) < c₂ ∧ ζ₁ > 0` and `c₂ ≥ 2√(d₃r₃(1 − a₃₂))` do not suffice (numerical
+   counterexamples: `d₃ = 1`, `r₃ = 0.9`, `a₃₁ = 0.05`, `a₃₂ = 0.5` with `c₁ = 5`, `c₂ = 2`,
+   `λ = 0.4`, resp. `c₁ = 10`, `c₂ = 1.5`, `λ = ∞`). The published version of III (J.
+   Differential Equations 271 (2021)) does not contain Theorem C. The Lean statement
+   `LiuLiuLam.III.thmC` has the hypothesis `σ₃(λ) < c₂`.
+
+2. **LLL-E2. III, proof of Lemma 3.12, p. 21: the cap `(1 − a₂₁)/2` should be `1 − a₂₁`.** The
+   proof compares `(u₂, u₃)` with the solution `(u̲₂, ū₃)` of an initial-boundary value problem with
+   boundary data `u̲₂ = min{u₂, (1 − a₂₁)/2}`, and then applies Lemma A.2 (p. 36) to it. Then
+   `u̲₂(t, ĉⱼt) → (1 − a₂₁)/2`, whereas hypothesis (i) of Lemma A.2 requires the limit `1 − a₂₁`,
+   and the cited proof (I, Lemma 2.4) uses the full value at the right edge. *Correction:* take
+   `u̲₂ = min{u₂, 1 − a₂₁}`. By `(H_{c₁,c₂,λ})` (third line of (1.8)), `u₂(t, ĉⱼt) → 1` for
+   `ĉⱼ ∈ (c̄₃, c₂)`, so `u̲₂(t, ĉⱼt) → 1 − a₂₁` and Lemma A.2 applies as stated; nothing else in
+   the proof changes. Lemma 3.12, Proposition 3.13 and Theorem A are unaffected. The Lean proof
+   applies the comparison to `(u₂, u₃)` directly (no auxiliary problem), with the right-edge
+   datum `u₂(t, bt) → 1`.
+
+3. **LLL-E3. III, Proposition A.4, display (A.2), p. 37: `sup` should be `inf` (typo).** Printed:
+   "`lim_{t→∞} sup_{(c̲₂−η)t<x<(c̄₂+η)t} (a₃₁u₁(t,x) + a₃₂u₂(t,x)) ≥ min{a₃₁, a₃₂}`". Remark (i)
+   after Theorem A (p. 5) states the same limit with `inf` over `(c₂ − η)t < x < (c₂ + η)t`, the
+   proof of Proposition A.4 gives this form, and it is the form used where the proposition is
+   applied (the super-solution property of `w_{3,*}` at the discontinuity `s = c₂` of `𝓡`). The
+   Lean proof proves the `inf` form.
+
+LLL-E2 and LLL-E3 concern a proof and a proposition used in a proof; no theorem is affected.
+
+### Deviations
+
+1. **LLL-D1. Solutions.** "The (any) solution" of the systems is a bounded classical solution:
+   continuous on `[0, ∞) × ℝ`, of class `C^{1,2}` on `(0, ∞) × ℝ`, bounded, with the equations
+   holding pointwise (`IsLVClassicalSolution`; for III the three-species instance of
+   `IsLVnClassicalSolution`). Existence is not part of the statements. In III, Theorem B, "any
+   solution of (1.1) with `u_{3,0} ≢ 0`" has data in `C(ℝ; [0, 1])`, the class of
+   `(H_∞)` and `(H_λ)`.
+2. **LLL-D2. Minimal wave speeds.** `c_LLW`, `c̃_LLW` (I, Theorem 1.1 and Remark 1.2; II),
+   `ĉ_LLW` (III, p. 2) and `c_LLW` of III, Definition 1.8 are not introduced as numbers. Each is
+   the infimum of the speeds of nonnegative traveling waves with the stated end states (II, p. 3,
+   identifies the spreading speeds of I, Theorem 1.1 and Remark 1.2 with these minimal wave speeds,
+   citing Li–Weinberger–Lewis (2005) and Liang–Zhao (2007)); every hypothesis or conclusion is
+   written through this set with an exact equivalent (`c > inf W` as `∃ c' ∈ W, c' < c`,
+   `c < inf W` as `∃ c₁ > c, ∀ c' ∈ W, c₁ ≤ c'`, `inf W ≤ m` as `∀ c > m, ∃ c' ∈ W, c' < c`), with
+   no attainment assumption; `max{c_LLW, ĉ_nlp}` and `−max{c̃_LLW, σ₃}` are rewritten componentwise.
+   The profiles are required to be nonnegative. In III, Definition 1.8, `(u*, v*)` "the unique
+   stable constant equilibrium such that `v* > 0`" is `(0, 1)` if `a₂₃ ≥ 1 − a₂₁` and the
+   coexistence state otherwise.
+3. **LLL-D3. Maximal and minimal spreading speeds (III, p. 3).** `c̄₃`, `c̲₃` are not introduced as
+   numbers; statements use the sets `upperSpeedSet`, `lowerSpeedSet` whose infimum, resp.
+   supremum, they are. `limsup_{t→∞} sup_{x>ct} u = 0` is written `limsup ≤ 0` (the same for
+   `u ≥ 0`).
+4. **LLL-D4. `ρ_nlp` (III, Definition 1.5).** `ρ_nlp` is not introduced as an object: Theorem A
+   quantifies over all solutions `ρ` of (1.9) and sets `s_nlp = sSup {s ≥ 0 | ρ(s) = 0}`;
+   Theorem C asserts in addition that a solution exists (the existence claimed in Definition 1.5;
+   the proof constructs it).
+5. **LLL-D5. Viscosity solutions of (1.9) (III, Definition 2.1).** `R*`, `R_*` are the upper and
+   lower semicontinuous envelopes (`limsup`, `liminf` along the neighbourhoods of the point, the
+   point included). At `s = c₂` this gives `R_*(c₂) = r₃(1 − a₃₁ − a₃₂)`; Appendix C (p. 43)
+   evaluates `R_*(c₂) = r₃(1 − max{a₃₁, a₃₂})`, the punctured value, which is larger, so the
+   verification there implies the inequality for the envelope. The local boundedness of `R`
+   assumed in the paper ("we will henceforth assume that the function `R̂(s)` is bounded", p. 11)
+   is part of the definition. Test functions are `C¹` on `ℝ`; extrema are relative to `(0, ∞)`.
+6. **LLL-D6. Form of the conclusions.** "There exist `c₁, c₂, c₃`" is replaced by the printed
+   values ("Precisely, …"). In I, Theorem 1.3 and II, Theorem 1.3 the printed `c₃ ∈ ℝ` is the
+   conclusion that some nonnegative wave from `(k₁, k₂)` to `(1, 0)` exists (stronger
+   conclusion). "For each small `η > 0`" is stated for every admissible speed and every `ε > 0`
+   (equivalent); `lim sup … = 0` of a nonnegative quantity is written `∀ η > 0, eventually … ≤ η`.
+7. **LLL-D7. III, Theorem 1.2 (pp. 3–4).** The hypothesis `ĉ_LLW = 2√(1 − a₂₁)` is used in the
+   weaker form `ĉ_LLW ≤ 2√(1 − a₂₁)` (the other inequality is the linearisation bound recalled on
+   p. 2). Cases (i) and (ii) are the cases `λ = ∞` and `λ < ∞`. The conclusion is
+   `σ₃(λ) ≥ c̄₃` together with `(H_{c₁,c₂,λ})` (the paper: "The conclusion of Theorem 1.2 can be
+   rephrased as `(H_{c₁,c₂,λ})` being satisfied").
+8. **LLL-D8. Standing assumptions.** III, Theorem C keeps of (1.2) only `d₃r₃ < 1` and
+   `a₃₁ + a₃₂ < 1`, the parts on the parameters of (1.9) (weaker hypotheses).
+9. **LLL-D9. Encodings.** `λ ∈ (0, ∞]` is an extended nonnegative real, with `σ₃(∞) = 2√(d₃r₃)`
+   and the first branch of `ζ₁` for `λ = ∞`. In `(H_λ)` of II the rates `λ_u`, `λ_v^±` are
+   parameters of the hypothesis (they enter the conclusions through `σ₁, σ₂, σ₃`), and
+   `g(x) ∼ e^{−λx}` (`0 < liminf ≤ limsup < ∞`) is written as eventual two-sided bounds
+   `0 < m ≤ e^{λx}g(x) ≤ M`. In the fourth line of (1.8) of III, `|u₃(x, t)|` is read as
+   `|u₃(t, x)|`.
+10. **LLL-D10. Proof routes and cited results.** The statements are unaffected; the routes are
+    described in the folder README ("Proof routes"). III, Theorem 1.2 is not a direct
+    application of II, Theorem 7.1 (which assumes exponentially decaying data, a stronger bound on
+    the forcing, and concludes only positivity behind the second front); the formal proof proves
+    the variant with compactly supported data, forcing `σ₃(λ) < ŝ_nlp(c₁)` and convergence to
+    `(0, 1)` behind `ŝ_nlp(c₁)`. III, Lemma A.2 is cited from I, Lemma 2.4, which is stated for
+    weak competition and with a limit at `x = 0`; the formal proof proves what Lemma 3.12 needs
+    for every `a₂₃ > 0`, including the left-edge order. In the proof of Proposition 3.13 the set
+    `𝓓_μ` is replaced by half-open intervals, whose infimum is attained (closedness of `𝓓_μ` does
+    not follow from lower semicontinuity of `w_{3,*}` alone). The geometric optics arguments of I,
+    §3 (Evans–Souganidis) are not used.
 
 ## Proof routes
 

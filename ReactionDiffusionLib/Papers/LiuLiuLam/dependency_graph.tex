@@ -1,0 +1,86 @@
+% Dependency graph of the Lean formalization of Liu--Liu--Lam I--III (eight theorems).
+% Build (plain article, no standalone class needed): pdflatex dependency_graph.tex;
+%   pdftocairo -svg dependency_graph.pdf dependency_graph.svg;
+%   pdftocairo -png -r 120 -singlefile dependency_graph.pdf dependency_graph
+\documentclass{article}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\pagestyle{empty}
+\newsavebox{\graphbox}
+\begin{document}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\begin{lrbox}{\graphbox}\sffamily
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >={Stealth[length=2mm]},
+  every edge/.style={draw,->,gray!70!black,thin},
+  base/.style={draw,rounded corners=2pt,align=center,inner sep=3pt,minimum height=8mm,
+    text width=#1},
+  base/.default=33mm,
+  thm/.style={base=21mm,fill=blue!12,draw=blue!60!black,thick},
+  route/.style={base,fill=orange!15,draw=orange!70!black},
+  fix/.style={base,fill=red!10,draw=red!60!black,thick},
+  lib/.style={base=34mm,fill=green!10,draw=green!45!black},
+]
+% Row 1: the formalized theorems
+\node[thm] (I13) at (0,0) {I, Theorem 1.3\\\scriptsize\ttfamily I.thm1\_3};
+\node[thm] (I14) at (2.9,0) {I, Theorem 1.4\\\scriptsize\ttfamily I.thm1\_4};
+\node[thm] (II13) at (5.8,0) {II, Theorem 1.3\\\scriptsize\ttfamily II.thm1\_3};
+\node[thm] (II15) at (8.7,0) {II, Theorem 1.5\\\scriptsize\ttfamily II.thm1\_5};
+\node[thm] (III12) at (11.6,0) {III, Theorem 1.2\\\scriptsize\ttfamily III.thm1\_2};
+\node[thm] (IIIA) at (14.5,0) {III, Theorem A\\\scriptsize\ttfamily III.thmA};
+\node[thm] (IIIB) at (17.4,0) {III, Theorem B\\\scriptsize\ttfamily III.thmB};
+\node[thm] (IIIC) at (20.3,0) {III, Theorem C\\\scriptsize\ttfamily III.thmC};
+% Row 2: parts of the proofs (I, II and III, Theorem 1.2)
+\node[route] (MZ) at (0.6,-2.7) {Middle zones $(0,1)$\\\scriptsize slow-tail wave, super-pair\\on a moving strip};
+\node[route] (LZ) at (4.6,-2.7) {Left zones\\\scriptsize species exchanged, enlarged\\pair from a monotone wave};
+\node[route] (CO) at (8.6,-2.7) {Coexistence zones\\\scriptsize box iteration on four bounds\\(no Liouville theorem)};
+\node[route] (T12) at (12.6,-2.7) {Compact-data variant of\\II, Theorem 7.1\\\scriptsize back and middle zones};
+% Row 2: Theorem A
+\node[fix] (L312) at (16.6,-2.7) {Lemma 3.12\\\scriptsize cap $1-a_{21}$; Lemma A.2\\for all $a_{23} > 0$};
+\node[fix] (A4) at (20.3,-2.7) {Proposition A.4\\\scriptsize the $\inf$ form};
+% Row 3
+\node[route] (RT) at (2.4,-5.4) {Rate functions $w_*, w^*$\\\scriptsize viscosity super-/sub-solutions\\of the speed inequality};
+\node[route] (BX) at (6.4,-5.4) {Box iteration\\\scriptsize comparison on bounded boxes\\(Theorem B, coexistence)};
+\node[route] (BOOT) at (10.4,-5.4) {Theorem A, conjunct (A)\\\scriptsize a shifted Theorem C barrier\\in place of Prop.\ 3.16};
+\node[route] (SV) at (14.4,-5.4) {Speed-variable viscosity\\solutions of (1.9)\\\scriptsize comparison, barriers, pieces};
+\node[fix] (TC) at (18.6,-5.4) {Explicit $\rho_{\mathrm{nlp}}$, formula (1.17)\\\scriptsize with $\sigma_3(\lambda) < c_2$};
+% Row 4: library
+\node[lib] (GL) at (2.6,-8.0) {Girardin--Lam proofs\\\scriptsize second limit, right lower bound,\\hair trigger, LV comparison};
+\node[lib] (CLLW) at (8.0,-8.0) {Minimal speed of LV waves\\\scriptsize $c_{\mathrm{LLW}} < 2$, monotone waves,\\tail bounds};
+\node[lib] (FD) at (13.4,-8.0) {Comparison and maximum\\principles\\\scriptsize scalar and cooperative systems};
+\node[lib] (MZL) at (18.6,-8.0) {Mathlib\\\scriptsize semicontinuity, $\limsup$/$\liminf$,\\calculus};
+% Edges
+\draw (I13) edge (MZ) (II13) edge (MZ);
+\draw (I13) edge (LZ) (I14) edge (LZ) (II13) edge (LZ) (II15) edge (LZ);
+\draw (I13) edge (CO) (I14) edge (CO) (II13) edge (CO) (II15) edge (CO);
+\draw (III12) edge (T12) (IIIA) edge (T12);
+\draw (IIIA) edge (L312) (IIIA) edge (A4) (IIIA) edge (BOOT) (IIIA) edge[bend left=8] (TC);
+\draw (IIIC) edge (TC);
+\draw (IIIB) edge (BX);
+\draw (MZ) edge (RT) (LZ) edge (RT) (T12) edge (RT) (L312) edge (RT);
+\draw (CO) edge (BX) (T12) edge (BX) (A4) edge (BX);
+\draw (BOOT) edge (SV) (RT) edge[bend right=10] (SV) (TC) edge (SV) (BOOT) edge[bend right=12] (TC);
+\draw (MZ) edge (GL) (LZ) edge (GL) (T12) edge (GL);
+\draw (LZ) edge (CLLW) (L312) edge (CLLW);
+\draw (BX) edge (FD) (RT) edge (FD) (CO) edge (FD);
+\draw (SV) edge (MZL);
+% legend
+\begin{scope}[shift={(0,-9.8)}]
+\node[thm,text width=20mm,minimum height=5mm] (a) at (0,0) {\scriptsize theorem formalized};
+\node[route,text width=28mm,minimum height=5mm,right=3mm of a] (c) {\scriptsize Lean route differs from paper};
+\node[fix,text width=34mm,minimum height=5mm,right=3mm of c] (d) {\scriptsize corrected step or added hypothesis};
+\node[lib,text width=28mm,minimum height=5mm,right=3mm of d] (e) {\scriptsize ReactionDiffusionLib, Mathlib};
+\node[right=3mm of e,align=left,font=\scriptsize,text width=60mm] {$A \to B$: the proof of $A$ uses $B$ (directly or through other nodes). Roman numerals: the paper (I, II or III).};
+\end{scope}
+\end{tikzpicture}
+\end{lrbox}
+\pdfpagewidth=\dimexpr\wd\graphbox+12pt\relax
+\pdfpageheight=\dimexpr\ht\graphbox+\dp\graphbox+12pt\relax
+\hoffset=-1in \voffset=-1in \topmargin=0pt \headheight=0pt \headsep=0pt
+\oddsidemargin=6pt \evensidemargin=6pt \topskip=0pt
+\textwidth=\wd\graphbox \textheight=\pdfpageheight
+\noindent\vbox to 0pt{\vskip6pt\hbox{\usebox{\graphbox}}\vss}
+\end{document}

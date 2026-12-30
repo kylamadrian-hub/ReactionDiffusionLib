@@ -9,12 +9,13 @@ Duhamel calculus, the Cauchy problem, maximum principles, regularity and compact
 published results on travelling waves, forced waves, front tails and Liouville theorems, and
 formalized chapters of two textbooks, Gilbarg–Trudinger and Krylov, together with the elliptic
 and parabolic oblique/Robin problems and the parabolic Sobolev embedding, and the bound
-`c⋆ < 2` on the minimal speed of Lotka–Volterra competition waves, and the spreading theorems of
-Girardin–Lam for two competitors invading open space, and the uniqueness theorems of Calvez–Lam
-for a constrained Hamilton–Jacobi equation. Everything here is proved in Lean from
+`c⋆ < 2` on the minimal speed of Lotka–Volterra competition waves, the spreading theorems of
+Girardin–Lam for two competitors invading open space, the uniqueness theorems of Calvez–Lam for a
+constrained Hamilton–Jacobi equation, and the spreading theorems of Liu–Liu–Lam for two and three
+competitors with several fronts. Everything here is proved in Lean from
 Mathlib, PaperLib and Tau Ceti; nothing is assumed.
 
-**Status:** 1,262 Lean files, 275,649 lines; no `sorry`, and every declaration
+**Status:** 1,422 Lean files, 303,810 lines; no `sorry`, and every declaration
 depends only on the standard axioms `propext`, `Classical.choice`, `Quot.sound`.
 
 **Overview pages:** [Lean formalizations](https://www.asc.ohio-state.edu/lam.184/lean.html) (all
@@ -316,6 +317,66 @@ formulation (9), both imposed on every time subinterval.
 A Palomar entry restating the three theorems for Comparator is in
 [`Palomar/CalvezLam`](Palomar/CalvezLam).
 
+## 9. Spreading of two and three competitors with several fronts (Liu–Liu–Lam)
+
+Folder [`Papers/LiuLiuLam/`](ReactionDiffusionLib/Papers/LiuLiuLam) — Q. Liu, S. Liu, K.-Y. Lam,
+*Asymptotic spreading of interacting species with multiple fronts I: a geometric optics approach*,
+Discrete Contin. Dyn. Syst. 40 (2020), 3683–3714
+([doi:10.3934/dcds.2020050](https://doi.org/10.3934/dcds.2020050),
+[arXiv:1908.05025](https://arxiv.org/abs/1908.05025)); S. Liu, Q. Liu, K.-Y. Lam, *… II:
+exponentially decaying initial data*, J. Differential Equations 303 (2021), 407–455
+([doi:10.1016/j.jde.2021.09.023](https://doi.org/10.1016/j.jde.2021.09.023),
+[arXiv:1908.05026](https://arxiv.org/abs/1908.05026)); Q. Liu, S. Liu, K.-Y. Lam, *Stacked
+invasion waves in a competition–diffusion model with three species*, J. Differential Equations
+271 (2021), 665–718 ([doi:10.1016/j.jde.2020.09.008](https://doi.org/10.1016/j.jde.2020.09.008),
+[arXiv:1910.04217](https://arxiv.org/abs/1910.04217)). Numbers and pages are those of the arXiv
+versions (I v2, II v3, III v2); the published version of III omits Theorem C. Lean names are in
+the namespaces `LiuLiuLam.I`, `LiuLiuLam.II`, `LiuLiuLam.III`; the
+[folder README](ReactionDiffusionLib/Papers/LiuLiuLam/README.md) quotes the Lean statements in
+full and shows the dependency graph of the proofs.
+
+Setting: I and II, the system $\partial_t u - \partial_{xx} u = u(1 - u - av)$,
+$\partial_t v - d\,\partial_{xx} v = rv(1 - bu - v)$ with $0 \lt a, b \lt 1$ (weak competition) and
+the coexistence state $(k_1, k_2)$, with compactly supported (I) or exponentially decaying (II)
+data; III, the three-species system $\partial_t u_i - d_i\partial_{xx} u_i = r_i u_i(1 - \sum_j a_{ij} u_j)$
+($a_{ii} = 1$, $d_2 = r_2 = 1$) under $d_3r_3 \lt 1 \lt d_1r_1$, $a_{21} \lt 1 \lt a_{12}$,
+$a_{31} + a_{32} \lt 1$. Bounded classical solutions throughout.
+
+* **I, Theorems 1.3 and 1.4** (I pp. 3–5). For $dr \gt 1$ the solution develops three fronts, at
+  $2\sqrt{dr}$, at $\max\lbrace c_{\mathrm{LLW}}, c_{\mathrm{nlp}}\rbrace$ and at
+  $-\tilde c_{\mathrm{LLW}}$, separating the states $(0,0)$, $(0,1)$, $(k_1,k_2)$, $(1,0)$; for
+  $dr = 1$ two fronts, at $2$ and $-\tilde c_{\mathrm{LLW}}$.
+  `I.thm1_3`, `I.thm1_4` · [Lean (1.3)](ReactionDiffusionLib/Papers/LiuLiuLam/I/Thm1_3.lean) · [Lean (1.4)](ReactionDiffusionLib/Papers/LiuLiuLam/I/Thm1_4.lean)
+* **II, Theorems 1.3 and 1.5** (II pp. 6–7). For exponentially decaying data the fronts are at
+  $\sigma_1$, $\max\lbrace c_{\mathrm{LLW}}, \hat c_{\mathrm{nlp}}\rbrace$ and
+  $-\max\lbrace \tilde c_{\mathrm{LLW}}, \sigma_3\rbrace$ if $\sigma_1 \gt \sigma_2$; if
+  $\sigma_1 = \sigma_2$ the middle state $(0,1)$ disappears (the Tang–Fife invasion mode).
+  `II.thm1_3`, `II.thm1_5` · [Lean (1.3)](ReactionDiffusionLib/Papers/LiuLiuLam/II/Thm1_3.lean) · [Lean (1.5)](ReactionDiffusionLib/Papers/LiuLiuLam/II/Thm1_5.lean)
+* **III, Theorem 1.2** (III pp. 3–4). If $\hat c_{\mathrm{LLW}} = 2\sqrt{1-a_{21}}$ and
+  $\sigma_3(\lambda) \lt \hat s_{\mathrm{nlp}}(2\sqrt{d_1r_1})$, the two faster species spread at
+  $c_1 = 2\sqrt{d_1r_1}$ and $c_2 = \hat s_{\mathrm{nlp}}(c_1)$, and $u_3$ stays behind
+  $\sigma_3(\lambda)$.
+  `III.thm1_2` · [Lean](ReactionDiffusionLib/Papers/LiuLiuLam/III/Thm1_2.lean)
+* **III, Theorem A** (III p. 5). Under $(\mathrm{H}_{c_1,c_2,\lambda})$, $d_1 = 1$ and
+  $a_{31}a_{12} \le a_{32}$: the speeds of the third species satisfy
+  $2\sqrt{d_3r_3(1-a_{31}-a_{32})} \le \underline{c}_3 \le \overline{c}_3 \le \max\lbrace s_{\mathrm{nlp}}, c_{\mathrm{LLW}}\rbrace \lt c_2$,
+  with the limits in each zone, and $\underline{c}_3 = \overline{c}_3 = s_{\mathrm{nlp}}$ if
+  $s_{\mathrm{nlp}} \ge c_{\mathrm{LLW}}$.
+  `III.thmA` · [Lean](ReactionDiffusionLib/Papers/LiuLiuLam/III/ThmA.lean)
+* **III, Theorem B** (III p. 6). If $a_{13}, a_{23} \gt 1$, then
+  $\underline{c}_3 \ge 2\sqrt{d_3r_3}\sqrt{1-a_{31}-a_{32}}$ and $u_3$ takes over behind
+  $\underline{c}_3$.
+  `III.thmB` · [Lean](ReactionDiffusionLib/Papers/LiuLiuLam/III/ThmB.lean)
+* **III, Theorem C** (III pp. 6–7). The explicit formula (1.17)–(1.18) for $s_{\mathrm{nlp}}$,
+  the free boundary point of the variational inequality (1.9), under the hypothesis
+  $\sigma_3(\lambda) \lt c_2$ (see LLL-E1 below).
+  `III.thmC` · [Lean](ReactionDiffusionLib/Papers/LiuLiuLam/III/ThmC.lean)
+
+Minimal wave speeds and the maximal and minimal spreading speeds are expressed through the sets
+of speeds whose infimum or supremum they are. Most proofs follow routes different from the
+papers' (folder README, "Proof routes"). A Palomar entry restating the eight theorems for
+Comparator is in [`Palomar/LiuLiuLam`](Palomar/LiuLiuLam).
+
 ## Layout
 
 All folders are under `ReactionDiffusionLib/`. Folders named `Internal/` hold the proofs; their
@@ -375,7 +436,9 @@ classes); see the record for the conventions.
 | `Competition/` | the minimal speed of monotone Lotka–Volterra waves: its existence and the bounds `2√(1 − a) ≤ c⋆ ≤ 2` (`exists_minimal_lvWave_speed`), `c⋆ < 2` (`cLLW_lt_two`), the fast tail of a pushed minimal wave (`minimal_lvWave_fast_tail`), waves of speed `c ≥ 2` are not thin (`lvWave_not_thin_of_two_le`) | K.-Y. Lam, [`c_LLW < 2`](https://www.asc.ohio-state.edu/lam.184/paper/cLLW-less-than-2.pdf) (note, 2026), Theorem 3.4, Proposition 3.2, Lemma 3.3; minimal speed: Volpert–Volpert–Volpert (1994), Ch. 3, Theorem 4.2 |
 | `Papers/GirardinLam/` | spreading of two competitors into open space: the three regimes of Theorem 1.1 (`thm1_1_i`, `thm1_1_ii`, `thm1_1_iii`), the necessary condition `f(c₂) ≤ c₁` (`thm1_2`) and generalized propagating terraces (`thm1_3`); a [folder README](ReactionDiffusionLib/Papers/GirardinLam/README.md) with the statements and the dependency graph | L. Girardin, K.-Y. Lam, Proc. London Math. Soc. (3) 119 (2019), 1279–1335, Theorems 1.1–1.3 |
 | `Papers/CalvezLam/` | uniqueness for the constrained Hamilton–Jacobi equation: Theorem 1 (`thm1`), Theorem 2 with uniqueness among solutions `u ≥ 0` (`thm2_v2`) and the pessimization principle, Theorem 9 (`thm5`), with the definitions they use; a [folder README](ReactionDiffusionLib/Papers/CalvezLam/README.md) with the statements and the dependency graph | V. Calvez, K.-Y. Lam, arXiv:1809.05317v1, Theorems 1, 2 and 9; Calc. Var. PDE 59 (2020), Article 163 |
-| `Viscosity/` | viscosity sub- and supersolutions of `∂ₜu + F(t, x, Dₓu) = 0` for Hamiltonians measurable in `t`, and the Legendre transform, used by `Papers/CalvezLam/` | Lions–Perthame (1987), formulation (9); Calvez–Lam, Definition 13 |
+| `Papers/LiuLiuLam/` | spreading of two and three competitors with several fronts: I, Theorems 1.3–1.4 (`I.thm1_3`, `I.thm1_4`), II, Theorems 1.3 and 1.5 (`II.thm1_3`, `II.thm1_5`), III, Theorems 1.2, A, B, C (`III.thm1_2`, `III.thmA`, `III.thmB`, `III.thmC`); a [folder README](ReactionDiffusionLib/Papers/LiuLiuLam/README.md) with the statements and the dependency graph | Q. Liu, S. Liu, K.-Y. Lam, arXiv:1908.05025v2, arXiv:1908.05026v3, arXiv:1910.04217v2 (published in Discrete Contin. Dyn. Syst. 40 (2020); J. Differential Equations 303 (2021); J. Differential Equations 271 (2021)) |
+| `Spreading/` | the maximal and minimal spreading speeds of a density, as the sets `upperSpeedSet`, `lowerSpeedSet` | Hamel–Nadin (2012), Definition 1.2, as used in Liu–Liu–Lam III |
+| `Viscosity/` | viscosity sub- and supersolutions of `∂ₜu + F(t, x, Dₓu) = 0` for Hamiltonians measurable in `t`, and the Legendre transform, used by `Papers/CalvezLam/`; and viscosity solutions of the variational inequality `min{ρ − sρ' + d(ρ')² + R(s), ρ} = 0` in the speed variable (`IsSpeedVISolution`) | Lions–Perthame (1987), formulation (9); Calvez–Lam, Definition 13; Liu–Liu–Lam III, Definition 2.1 |
 | `Proof/` | one proof module per main theorem of the textbook folders, of `Competition/` and of `Papers/` (see "How the main statements are organised") | |
 
 `LamLou/` contains the parts of the Lam–Lou book used by other projects (Chapter 1 definitions, Húska's Lemma 3.2, the Chapter 2–3 evolution and source-solution tools); the formalization of the whole book is a separate later release.
@@ -402,9 +465,9 @@ result](https://www.asc.ohio-state.edu/lam.184/gt.html).
 
 [`docs/ERRATA-AND-DEVIATIONS.md`](docs/ERRATA-AND-DEVIATIONS.md) records where the Lean
 statements of the textbook and PDE-theory folders and of `Papers/` differ from the printed
-sources: three errata (Gilbarg–Trudinger, Girardin–Lam, Calvez–Lam) and 36 deviations
-(Gilbarg–Trudinger 8, Krylov 7, Chen 5, Girardin–Lam 7, Calvez–Lam 5, own statements 4). The main
-items:
+sources: six errata (Gilbarg–Trudinger 1, Girardin–Lam 1, Calvez–Lam 1, Liu–Liu–Lam 3) and 46
+deviations (Gilbarg–Trudinger 8, Krylov 7, Chen 5, Girardin–Lam 7, Calvez–Lam 5, Liu–Liu–Lam 10,
+own statements 4). The main items:
 
 * **Dimension and domains.** Gilbarg–Trudinger's standing assumption `n ≥ 2` is replaced by
   `n ≥ 1`; domains need not be connected unless the statement needs it; symmetry of `aⁱʲ` is not
@@ -427,6 +490,11 @@ items:
   formalized with the hypothesis `u ≥ 0` accordingly ("the solution is nonnegative by definition",
   p. 5; CL-D1), without which its uniqueness clause fails (an explicit example is given in the
   record).
+* **Liu–Liu–Lam III (LLL-E1–E3).** Theorem C needs the hypothesis `σ₃(λ) < c₂` of
+  Definition 1.4(i), which the authors assumed implicitly; without it the formula (1.17) can be
+  negative. The Lean statement includes it. In the proof of Lemma 3.12 the cap `(1 − a₂₁)/2`
+  should be `1 − a₂₁`, and in Proposition A.4 the `sup` of display (A.2) should be `inf`; both
+  are corrected in the Lean proof of Theorem A, which holds as stated.
 * **Proof routes.** Some proofs follow a different route from the book (for example the
   `L_p` estimate of Krylov's Theorem 4.3.8 (i) by a dissipativity argument); the statements are
   unaffected.
@@ -566,6 +634,18 @@ The results of `Papers/CalvezLam/` (theorem numbers of arXiv:1809.05317v1):
 * V. Calvez, K.-Y. Lam, *Uniqueness of the viscosity solution of a constrained Hamilton–Jacobi
   equation*, arXiv:1809.05317v1 (2018) (Theorems 1, 2 and 9); Calc. Var. Partial Differential
   Equations 59 (2020), Article 163, doi:10.1007/s00526-020-01819-0.
+
+The results of `Papers/LiuLiuLam/`:
+
+* Q. Liu, S. Liu, K.-Y. Lam, *Asymptotic spreading of interacting species with multiple fronts I:
+  a geometric optics approach*, Discrete Contin. Dyn. Syst. 40 (2020), no. 6, 3683–3714,
+  doi:10.3934/dcds.2020050, arXiv:1908.05025 (Theorems 1.3, 1.4);
+* S. Liu, Q. Liu, K.-Y. Lam, *Asymptotic spreading of interacting species with multiple fronts II:
+  exponentially decaying initial data*, J. Differential Equations 303 (2021), 407–455,
+  doi:10.1016/j.jde.2021.09.023, arXiv:1908.05026 (Theorems 1.3, 1.5);
+* Q. Liu, S. Liu, K.-Y. Lam, *Stacked invasion waves in a competition–diffusion model with three
+  species*, J. Differential Equations 271 (2021), 665–718, doi:10.1016/j.jde.2020.09.008,
+  arXiv:1910.04217 (Theorems 1.2, A, B; Theorem C is in the arXiv version only).
 
 The folder READMEs give the references for the other folders.
 
