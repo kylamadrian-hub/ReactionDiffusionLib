@@ -160,7 +160,7 @@ theorem thm5 {d : ℕ} (H : ℝ → EuclideanSpace ℝ (Fin d) → EuclideanSpac
 
 ## Dependency graph
 
-![Dependency graph of the Calvez–Lam formalization](figures/dependency_graph.svg)
+[![Dependency graph of the Calvez–Lam formalization](figures/dependency_graph.png)](figures/dependency_graph.svg)
 
 Source: [`figures/dependency_graph.tex`](figures/dependency_graph.tex) (TikZ; a PNG copy is
 [`figures/dependency_graph.png`](figures/dependency_graph.png)). The arrows show the main

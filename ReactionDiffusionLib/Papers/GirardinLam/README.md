@@ -205,7 +205,7 @@ theorem thm1_3 {d r a b c₁ c₂ : ℝ}
 
 ## Dependency graph
 
-![Dependency graph of the formalization](dependency_graph.svg)
+[![Dependency graph of the formalization](dependency_graph.png)](dependency_graph.svg)
 
 Source: [`dependency_graph.tex`](dependency_graph.tex) (TikZ; PNG version
 [`dependency_graph.png`](dependency_graph.png)). Blue: the theorems formalized and the paper's

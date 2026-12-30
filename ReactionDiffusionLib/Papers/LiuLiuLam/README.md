@@ -274,7 +274,7 @@ theorem thmC {d₃ r₃ a₃₁ a₃₂ c₁ c₂ : ℝ} {lam : ℝ≥0∞}
 
 ## Dependency graph
 
-![Dependency graph of the formalization](dependency_graph.svg)
+[![Dependency graph of the formalization](dependency_graph.png)](dependency_graph.svg)
 
 Source: [`dependency_graph.tex`](dependency_graph.tex) (TikZ; PNG version
 [`dependency_graph.png`](dependency_graph.png)). Blue: the theorems formalized; orange: parts of
