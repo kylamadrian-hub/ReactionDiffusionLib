@@ -5,7 +5,7 @@ competition system in a moving frame,
 
     u_t = u_yy + c u_y + u(1 − u − av),   v_t = d v_yy + c v_y + r v(1 − v − bu),   (t, y) ∈ ℝ²,
 
-(`IsLVEntire`, defined in `LVTravelingWaves/LVWaveEntireDefs`), and logistic bounds for entire
+(`IsLVEntire`, defined in `LVTravelingWaves/IsLVEntire`), and logistic bounds for entire
 scalar sub- and supersolutions. Namespace `ReactionDiffusionLib.Liouville`.
 
 * **Logistic bounds.** If `0 ≤ w ≤ M` and `w_t − D w_yy − c w_y ≤ ρ w(θ − w)` on `ℝ²`, then

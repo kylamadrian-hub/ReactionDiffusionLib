@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Palomar.GirardinLam.Challenge",
+  "solution_module": "Palomar.GirardinLam.Solution",
+  "theorem_names": [
+    "GirardinLam2019.thm1_1_i",
+    "GirardinLam2019.thm1_1_ii",
+    "GirardinLam2019.thm1_1_iii",
+    "GirardinLam2019.thm1_2",
+    "GirardinLam2019.thm1_3"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

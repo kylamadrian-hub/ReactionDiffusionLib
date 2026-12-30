@@ -12,6 +12,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import ReactionDiffusionLib.Foundations.SharedDefs.IsClassicalC12
+public import ReactionDiffusionLib.LVTravelingWaves.IsLVEntire
 public import ReactionDiffusionLib.LVTravelingWaves.IsLVTravelingWave
 public import ReactionDiffusionLib.LVTravelingWaves.LvUStar
 public import ReactionDiffusionLib.LVTravelingWaves.LvVStar
@@ -35,27 +36,6 @@ with `d, r > 0`, and its constant states.
 * `IsLVEntire d r a b c u v`: `(u, v)` is a classical (`C^{1,2}`) solution of the system above
   on the whole space-time `ℝ²`.
 
-The first three are defined, one per file, in the modules `LvUStar`, `LvVStar` and
-`IsLVTravelingWave` of this folder (imported here); this module defines `IsLVEntire`.
+The four are defined, one per file, in the modules `LvUStar`, `LvVStar`, `IsLVTravelingWave`
+and `IsLVEntire` of this folder; this module imports and re-exports them.
 -/
-
-@[expose] public section
-
-namespace ReactionDiffusionLib
-
-open Set Filter Topology MeasureTheory
-
-/-- An entire classical solution of the Lotka–Volterra competition system in the moving frame:
-`u_t = u_yy + cu_y + u(1 − u − av)`, `v_t = dv_yy + cv_y + rv(1 − v − bu)` on `ℝ²`. -/
-def IsLVEntire (d r a b c : ℝ) (u v : ℝ × ℝ → ℝ) : Prop :=
-  IsClassicalC12 u ∧ IsClassicalC12 v ∧
-    (∀ t y, deriv (fun s => u (s, y)) t =
-      deriv (deriv (fun z => u (t, z))) y + c * deriv (fun z => u (t, z)) y +
-        u (t, y) * (1 - u (t, y) - a * v (t, y))) ∧
-    ∀ t y, deriv (fun s => v (s, y)) t =
-      d * deriv (deriv (fun z => v (t, z))) y + c * deriv (fun z => v (t, z)) y +
-        r * v (t, y) * (1 - v (t, y) - b * u (t, y))
-
-end ReactionDiffusionLib
-
-end

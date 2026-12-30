@@ -5272,6 +5272,55 @@
         "frozen_paths": [],
         "audit_paths": []
       }
+    },
+    {
+      "id": "rdl.exists_minimal_lvWave_speed.v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "author",
+        "approved_at": "2026-12-28",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "A. I. Volpert, V. A. Volpert, V. A. Volpert, Traveling Wave Solutions of Parabolic Systems, Transl. Math. Monogr. 140, AMS 1994; L. Girardin, K.-Y. Lam, arXiv:1803.00454v5; Q. Liu, S. Liu, K.-Y. Lam, arXiv:1908.05025v2",
+        "range": "Volpert Ch. 3, §4.2, Theorem 4.2 (pp. 178–182); Girardin–Lam p. 2; Liu–Liu–Lam I, Theorem 1.1"
+      },
+      "contract": {
+        "id": "rdl.exists_minimal_lvWave_speed",
+        "version": "1"
+      },
+      "path": "ReactionDiffusionLib/Competition/ExistsMinimalLVWaveSpeed.lean",
+      "export": "ReactionDiffusionLib.Competition.exists_minimal_lvWave_speed",
+      "abi_sha256": "773be903cfd7db220423c80c1a5cdabe364b5b467f4004867853bb63fa37880f",
+      "definition_closure": [
+        {
+          "path": "ReactionDiffusionLib/LVTravelingWaves/LvUStar.lean",
+          "sha256": "526806387914b29f3ca7492566f5f20ee56dc7356a18e4b7500ea7d8f4786d51"
+        },
+        {
+          "path": "ReactionDiffusionLib/LVTravelingWaves/LvVStar.lean",
+          "sha256": "4373f7da7d9dfcf0f95e63e040a5f3df0cfffad1ff9e28b126746dfc3f062f0a"
+        },
+        {
+          "path": "ReactionDiffusionLib/LVTravelingWaves/IsLVTravelingWave.lean",
+          "sha256": "d269e9e60366435628e918aa87c643c3c13f915ddb5b3ffb5ab00096e6dcf410"
+        }
+      ],
+      "split_policy": {
+        "source_group": "rdl.exists_minimal_lvWave_speed",
+        "mode": "NOT_SPLIT"
+      },
+      "state": "SEALED",
+      "implementation": {
+        "module": "ReactionDiffusionLib.Proof.Competition_ExistsMinimalLVWaveSpeed",
+        "export": "ReactionDiffusionLib.Proof.exists_minimal_lvWave_speed"
+      },
+      "prefix_sha256": "049024cd747f055d7786aecfaf42d1b54faa2d49989d768f731dbaeb6704a08a",
+      "suffix_sha256": "ca1e86d4c906c1d9025b38835c840365296400cc92df2936db17dafccb53e208",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
     }
   ]
 }

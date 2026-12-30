@@ -1,20 +1,23 @@
 # Errata and deviations
 
 This record lists where the Lean statements of the folders `GilbargTrudinger/`, `Krylov/`,
-`ParabolicEmbedding/`, `ObliqueProblem/`, `ParabolicOblique/` and `EllipticOblique/` differ from
-the printed sources,
-and why. An **erratum** is a printed statement that is false as written; it is listed only when
-the evidence is a counterexample. Everything else, including conventions that the source fixes
-elsewhere (a standing assumption, a normalisation stated in a proof) and different proof routes,
-is a **deviation**. A missing argument that the formalization supplies for a true step is a
-deviation (proof supplement), not an erratum. Locations are printed page numbers of the pinned
-editions:
+`ParabolicEmbedding/`, `ObliqueProblem/`, `ParabolicOblique/`, `EllipticOblique/` and
+`Papers/GirardinLam/` differ from the printed sources, and why. An **erratum** is a printed
+statement that is false as written; it is listed only when the evidence is a counterexample.
+Everything else, including conventions that the source fixes elsewhere (a standing assumption, a
+normalisation stated in a proof) and different proof routes, is a **deviation**. A missing argument
+that the formalization supplies for a true step is a deviation (proof supplement), not an erratum.
+Locations are printed page numbers of the pinned editions (for Girardin–Lam, of the journal
+version):
 
 * GT: D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
   reprint of the 1998 edition, Classics in Mathematics, Springer, 2001;
 * Krylov: N. V. Krylov, *Lectures on Elliptic and Parabolic Equations in Sobolev Spaces*, Graduate
   Studies in Mathematics 96, AMS, 2008;
-* Chen: Y.-Z. Chen (陈亚浙), 二阶抛物型偏微分方程 [Second Order Parabolic Partial Differential Equations] (in Chinese), Peking University Press, 2003.
+* Chen: Y.-Z. Chen (陈亚浙), 二阶抛物型偏微分方程 [Second Order Parabolic Partial Differential Equations] (in Chinese), Peking University Press, 2003;
+* GL: L. Girardin, K.-Y. Lam, *Invasion of open space by two competitors: spreading properties of
+  monostable two-species competition–diffusion systems*, Proc. London Math. Soc. (3) 119 (2019),
+  no. 5, 1279–1335 (arXiv:1803.00454v5; same numbering).
 
 Entries are counted once even when they recur in several statements. No erratum affects a
 main theorem: every main theorem of these folders is proved from Mathlib, PaperLib and Tau Ceti
@@ -25,8 +28,9 @@ with the axioms `propext`, `Classical.choice`, `Quot.sound` only.
 | Gilbarg–Trudinger | 1 | 8 |
 | Krylov | 0 | 7 |
 | Chen | 0 | 5 |
+| Girardin–Lam | 1 | 7 |
 | Own statements (`ObliqueProblem/`, `ParabolicOblique/`, `EllipticOblique/`, whole-space embedding) | — | 4 |
-| **Total** | **1** | **24** |
+| **Total** | **2** | **31** |
 
 ## Gilbarg–Trudinger
 
@@ -183,6 +187,99 @@ None.
      uses `C^∞(ℝ^d)` approximants, which give the same space on domains with the segment
      condition; `W̊^1_p(Ω)` is the closure of `C_c^∞(Ω)` in `W^1_p(Ω)` (Krylov, Definition 8.1.1,
      p. 158).
+
+## Girardin–Lam
+
+Folder `Papers/GirardinLam/`: Theorems 1.1(1)–(3), 1.2 and 1.3. The theorems hold as stated;
+every one is proved in Lean with the axioms `propext`, `Classical.choice`, `Quot.sound` only.
+
+### Errata
+
+1. **GL-E1. Lemma 4.18, p. 1314: the interface `x₁(t)` does not exist for large `t`.** The lemma
+   asserts, for `c > 2√(1 − a)`, `c̃ ≥ c` with `c̃ ∈ (f(c) − 4√a, f(c))`, small `δ` and
+   `ζ > χ_c^{−1}(δ/2)`, that the equation
+   `χ_c(x − ct) = (χ_c(ζ)/z(0, X_z)) z(t, x − ζ)` has for every `t ≥ 0` a solution
+   `x₁(t) ∈ (c̃t + ζ, X_z + c̃t + ζ)`. Here `χ_c` is the profile of §4.1.11 (p. 1302), the
+   traveling wave of `∂ₜu − ∂ₓₓu = u((1 − a)/2 − u)` with `χ_c(0) = (1 − a)/4`, and
+   `z = z_{c,c̃,δ}` (§4.1.15) decays in time like `e^{−λ(c)(c̃ − c)t}`,
+   `λ(c) = (c − √(c² − 4(1 − a)))/2`. The decay rate of `χ_c` is the smaller root of
+   `m² − cm + (1 − a)/2 = 0`, `λ_χ(c) = (c − √(c² − 2(1 − a)))/2`, which is strictly smaller
+   than `λ(c)`; indeed `χ_c(ξ + h) ≥ χ_c(ξ)e^{−λ_χ(c)h}` for all `ξ` and `h ≥ 0` (Riccati
+   argument for `−χ_c'/χ_c`). Evidence: let `c̃ > c`. On the interval of the lemma the right side
+   is at most `χ_c(ζ)e^{−λ(c)(c̃ − c)t}`, while
+   `χ_c(x − ct) ≥ χ_c(ζ)e^{−λ_χ(c)(X_z + (c̃ − c)t)}`; for
+   `t > λ_χ(c)X_z/((λ(c) − λ_χ(c))(c̃ − c))` the left side is strictly larger on the whole
+   interval, so no solution `x₁(t)` exists. The case `c̃ > c` is the one used in §4.5.1 (there
+   `c` is taken close to `c₂ < c₁` and `c̃ > c₁`). The asymptotics
+   `χ_c(x + ζ) ∼ e^{−λ(c)x}` used in the construction hold for the wave of `u(1 − a − u)`, not
+   for the profile of §4.1.11.
+
+   *Consequence.* Lemma 4.18 is used only in the construction of the sub-solution of §4.5.1, in
+   the proof of Proposition 1.4 (p. 1286), and Proposition 1.4 is used only in the proof of
+   Theorem 1.2 (§3.1), which in turn is used for Theorem 1.1(2) (§3.2.2). The proof of
+   Proposition 1.4 is therefore incomplete as printed. Theorems 1.1, 1.2 and 1.3 and
+   Propositions 1.5 and 1.6 are not affected.
+
+   *Formalized route.* Proposition 1.4 is not formalized; the Lean proof of Theorem 1.2
+   (`Internal/Thm12Core.lean`, `Internal/SpeedUpSub.lean`, `Internal/HatChi.lean`) builds the
+   sub-solution of §4.5.1 with `χ_c` replaced by `χ̂`, the traveling wave of
+   `∂ₜu − ∂ₓₓu = u(k − u)` at speed `c' = λ(c) + k/λ(c)`, `λ(c)² < k < 1 − a`, moved at speed
+   `c`. Its decay rate is exactly `λ(c)`, and `−χ̂' ≤ λ(c)χ̂` makes `χ̂(x − ct)` a sub-solution of
+   `∂ₜw − ∂ₓₓw = w(1 − a − w)`; the interface is obtained with a prefactor in front of `z`. The
+   construction is carried out on a moving right half-line with a scalar comparison (`v` fixed),
+   which also replaces the left part `α_L` and Lemma 4.17. With `χ̂` in place of `χ_c`, the
+   construction gives Proposition 1.4 with `(1 − a)/2` replaced by `k` in item (6) (the printed
+   item when `λ(c)² < (1 − a)/2`, i.e. `c > 3√((1 − a)/2)`), which is all that the proof of
+   Theorem 1.2 uses. An erratum by the authors, with a proof of Theorem 1.2 by comparison with a
+   scalar Fisher–KPP equation in a shifting habitat, is in preparation.
+
+### Deviations
+
+1. **GL-D1. Lemma 4.11 (p. 1308) and §4.3.2 (p. 1316): reading of `χ_c`.** In Lemma 4.11 and
+   in the sub-solution of §4.3.2, `χ_c` is read as the traveling wave of
+   `∂ₜu − ∂ₓₓu = u(1 − a − u)` connecting `1 − a` to `0` at speed `c` (decay rate `λ(c)`), not
+   the profile of §4.1.11. This is the profile used in the verification of §4.3.5 (p. 1317), in
+   item (4) of Proposition 1.6 (limit `1 − a`) and in the hypothesis `c > 2√(1 − a)` of
+   Lemma 4.11; with this reading Lemma 4.11 and its proof are correct as printed. Lean:
+   `hatChi (1 − a) λ(c₂)` (`Internal/TerraceSub.lean`).
+2. **GL-D2. The minimal speed `c_LLW` (Theorems 1.1(2)–(3), 1.2, 1.3).** `c_LLW` is not
+   introduced as an object. Each hypothesis or conclusion involving it is stated through the
+   speeds of nonnegative traveling waves (`IsLVTravelingWave` with `U, V ≥ 0`), whose infimum
+   `c_LLW` is: `c₂ > c_LLW` as "some nonnegative wave has speed `< c₂`", `c₂ ≥ c_LLW` as "for
+   every `c'' > c₂` some nonnegative wave has speed `< c''`", and in Theorem 1.1(2)–(3) the case
+   hypotheses through `f` and `f⁻¹` (equivalent since `f` is a decreasing bijection onto its
+   range). In Theorem 1.1(3) the hypothesis `2√(rd) ≥ 2`, implied by the printed one since
+   `c_LLW ≤ 2`, is stated, and the limits at `(c_LLW ∓ ε)t` are stated for every speed below,
+   resp. above, `c_LLW` in the same sense. Equivalent.
+3. **GL-D3. Solutions of (1.1).** "The solution of (1.1)" is a bounded classical solution:
+   continuous on `[0, ∞) × ℝ`, of class `C^{1,2}` on `(0, ∞) × ℝ` (the class
+   `C¹((0, ∞), C²(ℝ))` read pointwise), bounded, with the equations holding pointwise.
+   Existence of the solution is not part of the statements (Theorem 1.3 asserts the conclusion
+   for every such solution with the constructed data, which are continuous, `[0, 1]`-valued and
+   nonzero).
+4. **GL-D4. Theorem 1.1(2) (p. 1283).** The printed "`c_nlp = f⁻¹(2√(rd)) = √(rd) − √a +
+   (1 − a)/(√(rd) − √a) ∈ (c_LLW, 2)`" is part of the conclusion (closed form and `c_nlp < 2`;
+   `c_LLW < c_nlp` is the case hypothesis).
+5. **GL-D5. Theorem 1.2 (p. 1283).** The standing assumption `u₀, v₀ ≠ 0` of (1.1) is not
+   assumed (weaker hypothesis; the Discussion applies the theorem with `v₀ = 0`). The supremum
+   defining `c₂` is encoded as a least upper bound, and `c₁ ≥ inf T` in (2) as
+   `∀ c' > c₁, ∃ c ∈ T, c < c'`.
+6. **GL-D6. Proof routes (Propositions 1.4–1.6).** Propositions 1.4, 1.5 and 1.6 are not
+   formalized as printed; only what the theorems need is proved. Theorem 1.2: see GL-E1.
+   Second limit of Theorem 1.1(2)–(3): a wave of the perturbed system `F_δ` with a slow tail,
+   used as a super-pair on a moving left half-line, in place of the whole-line super-solution of
+   §4.4 (Lemmas 4.5, 4.10, 4.12, 4.14, 4.15 are not used). Theorem 1.3: the initial data are the
+   sub-solution of §4.3.2 at `t = 0`, so the super-solution of Proposition 1.6 and its items 1–3
+   are not needed. In the proof of Theorem 1.1 and in Proposition 1.5, `c⋆ =
+   max(c_LLW, f⁻¹(2√(rd)))` is used only where `f⁻¹(2√(rd))` is defined; when
+   `2√(rd) > 2(√(1 − a) + √a)` the Lean proof uses `c⋆ = c_LLW` (hypothesis `f(c) < 2√(rd)` of
+   `secondLimit`).
+7. **GL-D7. Cited results proved by other routes.** Spreading at the minimal wave speed, cited
+   from Lewis–Li–Weinberger (2002) in §3.2, and the continuity of `c_LLW` in the parameters,
+   cited from Kan-on (1997), Lemma 4.2, in §4.1.4, are proved in Lean (boundary profile on a
+   half-line, semicontinuity of the minimal speed, ratio bounds for monotone waves). Theorem 1.1(1)
+   is proved with exponential barriers, a hair-trigger cone and moving cosine bumps, without the
+   Du–Lin steady state.
 
 ## Proof routes
 

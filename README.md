@@ -9,10 +9,11 @@ Duhamel calculus, the Cauchy problem, maximum principles, regularity and compact
 published results on travelling waves, forced waves, front tails and Liouville theorems, and
 formalized chapters of two textbooks, Gilbarg–Trudinger and Krylov, together with the elliptic
 and parabolic oblique/Robin problems and the parabolic Sobolev embedding, and the bound
-`c⋆ < 2` on the minimal speed of Lotka–Volterra competition waves. Everything here is
-proved in Lean from Mathlib, PaperLib and Tau Ceti; nothing is assumed.
+`c⋆ < 2` on the minimal speed of Lotka–Volterra competition waves, and the spreading theorems of
+Girardin–Lam for two competitors invading open space. Everything here is proved in Lean from
+Mathlib, PaperLib and Tau Ceti; nothing is assumed.
 
-**Status:** 959 Lean files, 214,751 lines; no `sorry`, and every declaration
+**Status:** 1,197 Lean files, 264,677 lines; no `sorry`, and every declaration
 depends only on the standard axioms `propext`, `Classical.choice`, `Quot.sound`.
 
 **Overview pages:** [Lean formalizations](https://www.asc.ohio-state.edu/lam.184/lean.html) (all
@@ -244,6 +245,38 @@ $c \gt 0$ of monotone waves with $0 \le U \le u^\ast$, $v^\ast \le V \le 1$ (not
   `minimal_lvWave_fast_tail` · [Lean](ReactionDiffusionLib/Competition/MinimalLVWaveFastTail.lean)
 * **Lemma 3.3** (note, p. 5). If $c \ge 2$ and $(U, V)$ is a monotone wave of speed $c$ with $0 \le U \le u^\ast$, $v^\ast \le V \le 1$, then $U(\xi)e^{\nu(c)\xi}$ does not tend to $0$ as $\xi \to \infty$, where $\nu(c) = (c - \sqrt{c^2 - 4})/2$.
   `lvWave_not_thin_of_two_le` · [Lean](ReactionDiffusionLib/Competition/LVWaveNotThinOfTwoLe.lean)
+* **Minimal wave speed** (A. I. Volpert, V. A. Volpert, V. A. Volpert, *Traveling wave solutions of parabolic systems*, AMS 1994, Ch. 3, §4.2, Theorem 4.2, pp. 178–182; the bounds: Girardin–Lam (2019), p. 2, for $b \gt 1$, and Q. Liu, S. Liu, K.-Y. Lam, arXiv:1908.05025v2, Theorem 1.1, for $b \lt 1$). There is $c^\ast \in [2\sqrt{1-a}, 2]$ such that every speed $c \ge c^\ast$ carries a wave with $U, V \ge 0$ and $U' \lt 0 \lt V'$, and every wave with $U, V \ge 0$ has speed at least $c^\ast$; such a $c^\ast$ is the least speed of nonnegative waves.
+  `exists_minimal_lvWave_speed` · [Lean](ReactionDiffusionLib/Competition/ExistsMinimalLVWaveSpeed.lean)
+
+## 7. Spreading of two competitors into open space (Girardin–Lam)
+
+Folder [`Papers/GirardinLam/`](ReactionDiffusionLib/Papers/GirardinLam) — L. Girardin,
+K.-Y. Lam, *Invasion of open space by two competitors: spreading properties of monostable
+two-species competition–diffusion systems*, Proc. London Math. Soc. (3) 119 (2019), 1279–1335
+([doi:10.1112/plms.12270](https://doi.org/10.1112/plms.12270),
+[arXiv:1803.00454](https://arxiv.org/abs/1803.00454)). Lean names are in the namespace
+`GirardinLam`; the [folder README](ReactionDiffusionLib/Papers/GirardinLam/README.md) quotes the
+Lean statements in full and shows the dependency graph of the proofs.
+
+Setting: the Lotka–Volterra competition–diffusion system
+$\partial_t u - \partial_{xx} u = u(1 - u - av)$, $\partial_t v - d\,\partial_{xx} v = rv(1 - v - bu)$
+on $(0,\infty) \times \mathbb{R}$, $d, r \gt 0$, $0 \lt a \lt 1 \lt b$, bounded classical
+solutions; $c_{\mathrm{LLW}}$ is the minimal speed of the traveling waves connecting $(1,0)$ to
+$(0,1)$, $f(c) = c - \sqrt{c^2 - 4(1-a)} + 2\sqrt a$ and $c_{\mathrm{nlp}} = f^{-1}(2\sqrt{rd})$.
+
+* **Theorem 1.1** (GL pp. 1282–1283). For $u_0, v_0 \in C(\mathbb{R}, [0,1]) \setminus \lbrace 0\rbrace$, $u_0$ supported in a left half-line and $v_0$ compactly supported: (1) if $2\sqrt{rd} \lt 2$, $v$ goes extinct on $x \ge 0$ and $u$ spreads at speed $2$; (2) if $2 \lt 2\sqrt{rd} \lt f(c_{\mathrm{LLW}})$, then $c_{\mathrm{nlp}} \in (c_{\mathrm{LLW}}, 2)$ and $(u,v)$ converges to $(1,0)$, $(0,1)$, $(0,0)$ on $0 \le x \lt (c_{\mathrm{nlp}} - \varepsilon)t$, $(c_{\mathrm{nlp}} + \varepsilon)t \lt x \lt (2\sqrt{rd} - \varepsilon)t$, $x \gt (2\sqrt{rd} + \varepsilon)t$; (3) if $2\sqrt{rd} \ge f(c_{\mathrm{LLW}})$, the same with $c_{\mathrm{LLW}}$ in place of $c_{\mathrm{nlp}}$.
+  `thm1_1_i`, `thm1_1_ii`, `thm1_1_iii` · [Lean (1)](ReactionDiffusionLib/Papers/GirardinLam/Thm1_1_i.lean) · [Lean (2)](ReactionDiffusionLib/Papers/GirardinLam/Thm1_1_ii.lean) · [Lean (3)](ReactionDiffusionLib/Papers/GirardinLam/Thm1_1_iii.lean)
+* **Theorem 1.2** (GL p. 1283). If $c_1 \ge 2\sqrt{rd}$, $c_{\mathrm{LLW}} \le c_2 \le c_1$, $u$ spreads at speed $c_2$ and $v$ is not ahead of $c_1$ (initial tail $v(0,x) \lesssim e^{-\lambda_v(c_1)x}$, or spreading speed of $v$ at most $c_1$), then $f(c_2) \le c_1$.
+  `thm1_2` · [Lean](ReactionDiffusionLib/Papers/GirardinLam/Thm1_2.lean)
+* **Theorem 1.3** (GL p. 1284). For $c_1 \gt 2\sqrt{rd}$, $c_{\mathrm{LLW}} \lt c_2 \lt c_1$ and $f(c_2) \lt c_1$ there are initial data for which $u$ spreads at speed $c_2$ and $v$ at speed $c_1$.
+  `thm1_3` · [Lean](ReactionDiffusionLib/Papers/GirardinLam/Thm1_3.lean)
+
+Propositions 1.4–1.6 of the paper are not formalized as printed; the proofs prove what the
+theorems need, partly by other routes (folder README, "Proof routes"). Lemma 4.18 of the paper
+is false as printed; it enters only the proof of Proposition 1.4, and the Lean proof of
+Theorem 1.2 avoids it (see [Errata and deviations](#errata-and-deviations), GL-E1).
+A Palomar entry restating the five theorems for Comparator is in
+[`Palomar/GirardinLam`](Palomar/GirardinLam).
 
 ## Layout
 
@@ -301,16 +334,17 @@ classes); see the record for the conventions.
 | `ParabolicOblique/` | the parabolic oblique/Robin problem on a bounded `C^{1,1}` cylinder: `W^{1,2}_p` estimate and unique solvability for `λ ≥ λ₀` (`parabolic_obliqueRobin_W12p`), and the initial-value problems with zero and with general initial value (`parabolic_obliqueRobin_ivp_zeroInitial`, `parabolic_obliqueRobin_ivp`) | own statement, extending Krylov, Theorem 4.3.8, and the elliptic oblique theory of Krylov §9.3 |
 | `ParabolicEmbedding/` | the parabolic Sobolev embedding `W^{2,1}_p(Q_T) ↪ C^{m,m/2}(Q̄_T)` on a bounded `C²` cylinder (`parabolic_sobolev_embedding`) on the whole space (`parabolic_sobolev_embedding_wholeSpace`), and the bounds `‖Du‖_{L^q} ≤ C‖u‖_{W^{2,1}_p}` (`parabolic_sobolev_embedding_gradient`) and `‖u‖_{L^{q₁}} ≤ C‖u‖_{W^{2,1}_p}` (`parabolic_sobolev_embedding_lp`) | Y.-Z. Chen (陈亚浙), 二阶抛物型偏微分方程 [Second Order Parabolic Partial Differential Equations] (in Chinese), Peking University Press, 2003, Ch. 2, Theorems 2.3 and 3.4 (formulation); whole space: own formulation with Chen's norms |
 | `ParabolicSobolev/` | internal: Campanato and Poincaré steps of the embedding | |
-| `Competition/` | the minimal speed of monotone Lotka–Volterra waves: `c⋆ < 2` (`cLLW_lt_two`), the fast tail of a pushed minimal wave (`minimal_lvWave_fast_tail`), waves of speed `c ≥ 2` are not thin (`lvWave_not_thin_of_two_le`) | K.-Y. Lam, [`c_LLW < 2`](https://www.asc.ohio-state.edu/lam.184/paper/cLLW-less-than-2.pdf) (note, 2026), Theorem 3.4, Proposition 3.2, Lemma 3.3 |
-| `Proof/` | one proof module per main theorem of the textbook folders and of `Competition/` (see "How the main statements are organised") | |
+| `Competition/` | the minimal speed of monotone Lotka–Volterra waves: its existence and the bounds `2√(1 − a) ≤ c⋆ ≤ 2` (`exists_minimal_lvWave_speed`), `c⋆ < 2` (`cLLW_lt_two`), the fast tail of a pushed minimal wave (`minimal_lvWave_fast_tail`), waves of speed `c ≥ 2` are not thin (`lvWave_not_thin_of_two_le`) | K.-Y. Lam, [`c_LLW < 2`](https://www.asc.ohio-state.edu/lam.184/paper/cLLW-less-than-2.pdf) (note, 2026), Theorem 3.4, Proposition 3.2, Lemma 3.3; minimal speed: Volpert–Volpert–Volpert (1994), Ch. 3, Theorem 4.2 |
+| `Papers/GirardinLam/` | spreading of two competitors into open space: the three regimes of Theorem 1.1 (`thm1_1_i`, `thm1_1_ii`, `thm1_1_iii`), the necessary condition `f(c₂) ≤ c₁` (`thm1_2`) and generalized propagating terraces (`thm1_3`); a [folder README](ReactionDiffusionLib/Papers/GirardinLam/README.md) with the statements and the dependency graph | L. Girardin, K.-Y. Lam, Proc. London Math. Soc. (3) 119 (2019), 1279–1335, Theorems 1.1–1.3 |
+| `Proof/` | one proof module per main theorem of the textbook folders, of `Competition/` and of `Papers/GirardinLam/` (see "How the main statements are organised") | |
 
-Not in this release: the formalization of the Lam–Lou book (a separate later release).
+`LamLou/` contains the parts of the Lam–Lou book used by other projects (Chapter 1 definitions, Húska's Lemma 3.2, the Chapter 2–3 evolution and source-solution tools); the formalization of the whole book is a separate later release.
 
 ### How the main statements are organised
 
-Each main statement of the textbook folders and of `Competition/` is in its own file, with a
-docstring quoting the printed statement and listing every encoding choice and every difference from the print. The
-statement was fixed and reviewed against the book before its proof was written; its proof is a
+Each main statement of the textbook folders, of `Competition/` and of `Papers/GirardinLam/` is in
+its own file, with a docstring quoting the printed statement and listing every encoding choice and every difference from the print. The
+statement was fixed and reviewed against its source before its proof was written; its proof is a
 single line `by exact ReactionDiffusionLib.Proof.<name> …` that calls the proof module
 `ReactionDiffusionLib/Proof/<File>.lean`, which proves exactly the same type. The definitions
 the statements use are in the same folders (one definition per file).
@@ -327,9 +361,9 @@ result](https://www.asc.ohio-state.edu/lam.184/gt.html).
 ## Errata and deviations
 
 [`docs/ERRATA-AND-DEVIATIONS.md`](docs/ERRATA-AND-DEVIATIONS.md) records where the Lean
-statements of the textbook and PDE-theory folders differ from the printed sources: one erratum
-(Gilbarg–Trudinger) and 24 deviations (Gilbarg–Trudinger 8, Krylov 7, Chen 5, own statements 4).
-The main items:
+statements of the textbook and PDE-theory folders and of `Papers/GirardinLam/` differ from the
+printed sources: two errata (Gilbarg–Trudinger, Girardin–Lam) and 31 deviations
+(Gilbarg–Trudinger 8, Krylov 7, Chen 5, Girardin–Lam 7, own statements 4). The main items:
 
 * **Dimension and domains.** Gilbarg–Trudinger's standing assumption `n ≥ 2` is replaced by
   `n ≥ 1`; domains need not be connected unless the statement needs it; symmetry of `aⁱʲ` is not
@@ -341,6 +375,11 @@ The main items:
   (`|b| = 1` in Theorem 6.26), the Lean statement carries the normalisation explicitly.
 * **Constants.** In Krylov's Remark 3.2.12 the constant depends on `p`, `q` and the constant
   `N₀` of the filtration (fixed throughout the section).
+* **Girardin–Lam, Lemma 4.18 (GL-E1).** The interface asserted by Lemma 4.18 does not exist for
+  large times (the profile `χ_c` decays more slowly than the lemma uses). The lemma enters only
+  the proof of Proposition 1.4, used for Theorem 1.2; the Lean proof of Theorem 1.2 uses a
+  modified profile `χ̂` and the theorems hold as stated. An erratum by the authors is
+  in preparation.
 * **Proof routes.** Some proofs follow a different route from the book (for example the
   `L_p` estimate of Krylov's Theorem 4.3.8 (i) by a dissipativity argument); the statements are
   unaffected.
@@ -397,7 +436,7 @@ imports; this takes considerably longer than the library itself.
 * **Statement check.** Each main statement was fixed and approved before its proof was written;
   these checks confirm that the published statements are, byte for byte, the fixed ones and that
   each proof is a one-line call to its proof module. `frozen-manifest.json` lists each main statement of the textbook folders and of
-  `Competition/` and each definition it uses (126 entries), with its source location and the sha256 hashes of its bytes
+  `Competition/` and each definition it uses (127 entries), with its source location and the sha256 hashes of its bytes
   and of its elaborated type. `python3 scripts/check_frozen_anchors.py --root . --manifest
   frozen-manifest.json` checks the bytes and that each proof is the one-line call to its proof
   module (`python3 scripts/test_guard.py` is the checker's self-test); `scripts/check.sh` adds the
@@ -468,6 +507,12 @@ The results of `Competition/`:
   (Theorem 3.4, Proposition 3.2, Lemma 3.3);
 * L. Roques, Y. Hosono, O. Bonnefon, T. Boivin, *The effect of competition on the neutral
   intraspecific diversity of invasive species*, J. Math. Biol. 71 (2015), 465–489 (Conjecture 1).
+
+The results of `Papers/GirardinLam/`:
+
+* L. Girardin, K.-Y. Lam, *Invasion of open space by two competitors: spreading properties of
+  monostable two-species competition–diffusion systems*, Proc. London Math. Soc. (3) 119 (2019),
+  no. 5, 1279–1335, doi:10.1112/plms.12270, arXiv:1803.00454 (Theorems 1.1–1.3).
 
 The folder READMEs give the references for the other folders.
 

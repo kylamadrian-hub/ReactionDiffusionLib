@@ -1,0 +1,83 @@
+% Dependency graph of the Lean formalization of Girardin--Lam, Theorems 1.1--1.3.
+% Build (plain article, no standalone class needed): pdflatex dependency_graph.tex; pdftocairo -svg dependency_graph.pdf dependency_graph.svg;
+%        pdftocairo -png -r 150 -singlefile dependency_graph.pdf dependency_graph
+\documentclass{article}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\pagestyle{empty}
+\newsavebox{\graphbox}
+\begin{document}
+\begin{lrbox}{\graphbox}\sffamily
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >={Stealth[length=2mm]},
+  every edge/.style={draw,->,gray!70!black,thin},
+  base/.style={draw,rounded corners=2pt,align=center,inner sep=3pt,minimum height=8mm,
+    text width=#1},
+  base/.default=30mm,
+  thm/.style={base=24mm,fill=blue!12,draw=blue!60!black,thick},
+  paper/.style={base,fill=blue!5,draw=blue!50!black},
+  route/.style={base,fill=orange!15,draw=orange!70!black},
+  fix/.style={base,fill=red!10,draw=red!60!black,thick},
+  lib/.style={base=27mm,fill=green!10,draw=green!45!black},
+]
+% Row 1: the formalized theorems
+\node[thm] (T11) at (0,0) {Theorem 1.1(1)\\\scriptsize\ttfamily thm1\_1\_i};
+\node[thm] (T12) at (3.6,0) {Theorem 1.1(2)\\\scriptsize\ttfamily thm1\_1\_ii};
+\node[thm] (T13) at (7.2,0) {Theorem 1.1(3)\\\scriptsize\ttfamily thm1\_1\_iii};
+\node[thm] (T2) at (10.8,0) {Theorem 1.2\\\scriptsize\ttfamily thm1\_2};
+\node[thm] (T3) at (14.4,0) {Theorem 1.3\\\scriptsize\ttfamily thm1\_3};
+% Row 2: paper results and replaced propositions
+\node[route] (B) at (0,-2.5) {Barriers, hair-trigger cone,\\moving bumps\\\scriptsize (no LLW, no Du--Lin)};
+\node[paper] (P31) at (3.6,-2.5) {Proposition 3.1(1)\\\scriptsize spreading of $u$, invasion by $v$};
+\node[route] (P15) at (7.2,-2.5) {Second limit\\\scriptsize in place of Proposition 1.5};
+\node[route] (P14) at (10.8,-2.5) {Theorem 1.2, core\\\scriptsize in place of Proposition 1.4};
+\node[route] (P16) at (14.4,-2.5) {Terrace sub-solution\\\scriptsize in place of Proposition 1.6};
+% Row 3: tools
+\node[route] (S) at (1.0,-5.0) {Spreading at the\\minimal wave speed\\\scriptsize (in place of LLW 2002)};
+\node[route] (ST) at (4.6,-5.0) {Slow-tail $F_\delta$ waves,\\continuity of $c_{\mathrm{LLW}}$\\\scriptsize (in place of Kan-on)};
+\node[paper] (L46) at (8.2,-5.0) {Lemma 4.6\\\scriptsize sine bump};
+\node[fix] (L418) at (11.8,-5.0) {Profile $\hat\chi$ for\\Lemma 4.18\\\scriptsize (wave of $u(k-u)$)};
+\node[paper] (L411) at (15.4,-5.0) {Lemmas 3.2, 4.11\\\scriptsize $\chi$ read as the wave\\\scriptsize of $u(1-a-u)$};
+% Row 4: library
+\node[lib] (TA) at (0.6,-7.5) {Minimal LV wave speed\\\scriptsize\ttfamily exists\_minimal\_\\lvWave\_speed};
+\node[lib] (C2) at (4.2,-7.5) {$c_{\mathrm{LLW}} < 2$\\\scriptsize\ttfamily cLLW\_lt\_two};
+\node[lib] (KPP) at (7.8,-7.5) {KPP travelling waves\\\scriptsize existence, uniqueness, tails};
+\node[lib] (CP) at (11.4,-7.5) {Comparison principles\\\scriptsize sub/super-pairs, half-lines};
+\node[lib] (LV) at (15.0,-7.5) {Liouville theorems,\\parabolic estimates,\\compactness};
+% edges: theorems
+\draw (T11) edge (B);
+\draw (T12) edge (P31) (T12) edge (P15) (T12) edge (P14);
+\draw (T13) edge (P31) (T13) edge (P15) (T13) edge[out=-120,in=60] (C2);
+\draw (T2) edge (P14);
+\draw (T3) edge (P16) (T3) edge (L411) (T3) edge[bend right=12] (P15);
+% row 2 -> row 3/4
+\draw (P31) edge (S) (P31) edge (B);
+\draw (P15) edge (ST) (P15) edge (P31);
+\draw (P14) edge (L46) (P14) edge (L418);
+\draw (P16) edge (L411);
+
+% row 3 -> row 4
+\draw (S) edge (TA) (ST) edge (TA);
+\draw (L418) edge (KPP) (L411) edge (KPP);
+\draw (P14) edge (CP) (P16) edge (CP);
+\draw (P14) edge (LV);
+% legend
+\begin{scope}[shift={(0,-9.3)}]
+\node[thm,text width=20mm,minimum height=5mm] (a) at (0,0) {\scriptsize theorem formalized};
+\node[paper,text width=24mm,minimum height=5mm,right=3mm of a] (b) {\scriptsize paper result, as printed};
+\node[route,text width=28mm,minimum height=5mm,right=3mm of b] (c) {\scriptsize Lean route differs from paper};
+\node[fix,text width=28mm,minimum height=5mm,right=3mm of c] (d) {\scriptsize replaces Lemma 4.18 (erratum)};
+\node[lib,text width=28mm,minimum height=5mm,right=3mm of d] (e) {\scriptsize ReactionDiffusionLib result};
+\node[right=3mm of e,align=left,font=\scriptsize,text width=40mm] {$A \to B$: the proof of $A$ uses $B$. All orange nodes also use the comparison principles and the Liouville and compactness results.};
+\end{scope}
+\end{tikzpicture}\end{lrbox}
+\pdfpagewidth=\dimexpr\wd\graphbox+12pt\relax
+\pdfpageheight=\dimexpr\ht\graphbox+\dp\graphbox+12pt\relax
+\hoffset=-1in \voffset=-1in \topmargin=0pt \headheight=0pt \headsep=0pt
+\oddsidemargin=6pt \evensidemargin=6pt \topskip=0pt
+\textwidth=\wd\graphbox \textheight=\pdfpageheight
+\noindent\vbox to 0pt{\vskip6pt\hbox{\usebox{\graphbox}}\vss}
+\end{document}

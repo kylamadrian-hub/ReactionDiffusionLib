@@ -1,0 +1,201 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Invasion of open space by two competitors (Girardin–Lam, Theorems 1.1–1.3)"
+  description: >-
+    A Lean 4 / Mathlib formalization of the main results of L. Girardin and K.-Y. Lam, "Invasion
+    of open space by two competitors: spreading properties of monostable two-species
+    competition–diffusion systems", Proc. London Math. Soc. (3) 119 (2019) 1279–1335. For the
+    Lotka–Volterra competition–diffusion system ∂ₜu − ∂ₓₓu = u(1 − u − av),
+    ∂ₜv − d∂ₓₓv = rv(1 − v − bu) on (0, ∞) × ℝ with d, r > 0 and 0 < a < 1 < b, and bounded
+    classical solutions, the theorems describe how the two species spread into the empty region.
+    Notation: c_LLW is the minimal speed of the traveling waves connecting (1, 0) to (0, 1)
+    (in Lean, through the speeds of nonnegative traveling waves, whose infimum it is);
+    f(c) = c − √(c² − 4(1 − a)) + 2√a; c_nlp = f⁻¹(2√(rd)); λ_v(c) = (c − √(c² − 4rd))/(2d).
+    Theorem 1.1: let u₀, v₀ be continuous, [0, 1]-valued and nonzero, u₀ supported in a left
+    half-line and v₀ compactly supported. (1) If 2√(rd) < 2, then v → 0 uniformly on x ≥ 0,
+    u → 1 uniformly on 0 ≤ x < (2 − ε)t for each ε ∈ (0, 2), and u → 0 uniformly on
+    x > (2 + ε)t for each ε > 0. (2) If 2 < 2√(rd) < f(c_LLW), then
+    c_nlp = √(rd) − √a + (1 − a)/(√(rd) − √a) lies in (c_LLW, 2), and (u, v) → (1, 0) uniformly
+    on 0 ≤ x < (c_nlp − ε)t, (u, v) → (0, 1) uniformly on (c_nlp + ε)t < x < (2√(rd) − ε)t and
+    (u, v) → (0, 0) uniformly on x > (2√(rd) + ε)t, for each admissible ε > 0. (3) If
+    2√(rd) ≥ f(c_LLW), the same three limits hold with c_LLW in place of c_nlp. Theorem 1.2:
+    let c₁ ≥ 2√(rd) and c_LLW ≤ c₂ ≤ c₁, and let (u, v) be a solution with continuous
+    [0, 1]-valued data such that c₂ is the supremum of the speeds c > 0 with
+    sup_{0 ≤ x ≤ ct} (|u − 1| + |v|) → 0, and such that either x ↦ v(0, x)e^{λ_v(c₁)x} is
+    bounded or c₁ is at least the infimum of the speeds c > 0 with sup_{x ≥ ct} |v| → 0; then
+    f(c₂) ≤ c₁. Theorem 1.3: for c₁ > 2√(rd) and c_LLW < c₂ < c₁ with f(c₂) < c₁ there are
+    continuous, [0, 1]-valued, nonzero data such that every solution with these data satisfies
+    (u, v) → (1, 0) uniformly on x < (c₂ − ε)t, (u, v) → (0, 1) uniformly on
+    (c₂ + ε)t < x < (c₁ − ε)t and (u, v) → (0, 0) uniformly on x > (c₁ + ε)t. The formal proof of
+    Theorem 1.2 follows a route that avoids Lemma 4.18 of the paper, which is false as printed
+    (see the errata entry GL-E1 in docs/ERRATA-AND-DEVIATIONS.md); the theorems hold as stated.
+  authors:
+    - "Adrian Lam (King-Yeung Lam)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Adrian Lam (King-Yeung Lam)"
+
+classification:
+  arxiv: ["math.AP", "q-bio.PE"]
+  msc2020: ["35K57", "35B40", "35C07", "92D25", "35K45"]
+
+sources:
+  - title: "Invasion of open space by two competitors: spreading properties of monostable two-species competition–diffusion systems"
+    authors:
+      - "Léo Girardin"
+      - "King-Yeung Lam"
+    type: "paper"
+    id: "doi:10.1112/plms.12270"
+    location: "Proc. London Math. Soc. (3) 119 (2019), no. 5, 1279–1335, §1.1: Theorem 1.1 (pp. 1282–1283), Theorem 1.2 (p. 1283), Theorem 1.3 (p. 1284); arXiv:1803.00454v5 (same numbering)"
+    relationship: "formalizes"
+    note: >-
+      Every compared theorem is the published statement, with the encodings listed under
+      fidelity.divergences. The maintainer is a coauthor of the paper. Lemma 4.18 of the paper is
+      false as printed and enters only the proof of Proposition 1.4, which is used for
+      Theorem 1.2; the formal proof of Theorem 1.2 does not use it (docs/ERRATA-AND-DEVIATIONS.md,
+      GL-E1). An erratum by the authors is in preparation.
+    author_endorsement: "participated"
+
+related_formalizations:
+  - id: "PALOMAR-2026-12-25-000097"
+    relationship: "other"
+    note: >-
+      Krylov–Safonov estimates (Gilbarg–Trudinger §§9.7–9.8): another entry from the same
+      repository, ReactionDiffusionLib; no mathematical overlap.
+  - id: "PALOMAR-2026-12-22-000111"
+    relationship: "other"
+    note: >-
+      Selection for slow dispersal in multispecies competition (Yan–Lam): competition–diffusion
+      systems in bounded domains with Neumann conditions (long-time behaviour, Lyapunov
+      functionals); this entry concerns spreading on the whole line. No shared statements.
+  - id: "https://github.com/kylamadrian-hub/ReactionDiffusionLib"
+    relationship: "other"
+    note: >-
+      This entry is a Comparator configuration inside ReactionDiffusionLib; the Solution imports
+      the library's theorems GirardinLam.thm1_1_i, thm1_1_ii, thm1_1_iii, thm1_2 and thm1_3, whose
+      proofs use the library's results on Lotka–Volterra and KPP traveling waves (minimal wave
+      speed, c_LLW < 2), comparison principles, Liouville theorems and parabolic estimates.
+
+status:
+  scope: >-
+    Formalized: Theorems 1.1(1)–(3), 1.2 and 1.3 of the paper, for bounded classical solutions.
+    Not formalized as printed: Propositions 1.4–1.6 (the formal proofs prove only what the
+    theorems need, by other routes), Section 2 (the comparison theory is taken from the library)
+    and the Appendix on traveling waves (replaced by the library's results). The Challenge module
+    contains the five compared statements with deliberate `sorry` placeholders; their proofs are
+    the declarations of the same names in Palomar/GirardinLam/Solution.lean, which Comparator
+    checks against the Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "GirardinLam2019.thm1_1_i"
+      file: "Palomar/GirardinLam/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Palomar/GirardinLam/comparator.json"
+    - declaration: "GirardinLam2019.thm1_1_ii"
+      file: "Palomar/GirardinLam/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Palomar/GirardinLam/comparator.json"
+    - declaration: "GirardinLam2019.thm1_1_iii"
+      file: "Palomar/GirardinLam/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Palomar/GirardinLam/comparator.json"
+    - declaration: "GirardinLam2019.thm1_2"
+      file: "Palomar/GirardinLam/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Palomar/GirardinLam/comparator.json"
+    - declaration: "GirardinLam2019.thm1_3"
+      file: "Palomar/GirardinLam/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Palomar/GirardinLam/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI-assisted: Claude agents produced the Lean proof code and the proof-only
+        infrastructure under the maintainer's supervision, with Lean, Lake, Mathlib search tools and
+        independent agent statement audits and reviews.
+      cost:
+        spend_usd: "subscription-based"
+        hardware: "local machine and GitHub-hosted CI"
+      prompting_notes: >-
+        Each statement was frozen after the maintainer's approval and before any proof was
+        attempted; agents then proved the frozen statements without changing them.
+    - method: "manual"
+      tool_setup: >-
+        The maintainer, a coauthor of the paper, chose and approved every definition and theorem
+        statement and decided every reading of the source.
+  spend_usd: "subscription-based"
+  notes: >-
+    The mathematics is that of the paper by L. Girardin and K.-Y. Lam. The Lean formalization was
+    made with AI assistance (Claude, Anthropic) under the supervision of the maintainer, who
+    approved every formal statement; Lean checks every proof.
+
+fidelity:
+  divergences: >-
+    (1) c_LLW is not introduced as an object: c₂ > c_LLW is "some nonnegative traveling wave has
+    speed < c₂", c₂ ≥ c_LLW is "for every c'' > c₂ some nonnegative traveling wave has speed
+    < c''", and the case hypotheses of Theorem 1.1(2)–(3) are expressed through f and f⁻¹
+    (equivalent, as c_LLW is the infimum of these speeds and f is a decreasing bijection onto its
+    range); in Theorem 1.1(3) the limits at (c_LLW ∓ ε)t are stated for every speed below, resp.
+    above, c_LLW in this sense, and the hypothesis 2√(rd) ≥ 2 (implied by the printed one, since
+    c_LLW ≤ 2) is stated. (2) A solution of (1.1) is a bounded classical solution: continuous on
+    [0, ∞) × ℝ, of class C^{1,2} on (0, ∞) × ℝ, with the equations holding pointwise; existence
+    is not part of the statements, and Theorem 1.3 asserts its conclusion for every such solution
+    with the constructed data. (3) Theorem 1.1(2): the printed "c_nlp = … ∈ (c_LLW, 2)" is part
+    of the conclusion (closed form and c_nlp < 2). (4) Theorem 1.2 does not assume u₀, v₀ ≠ 0
+    (weaker hypothesis); the supremum defining c₂ is a least upper bound in ℝ, and "c₁ ≥ inf T"
+    is written ∀ c' > c₁, ∃ c ∈ T, c < c'. (5) Theorem 1.3: the data are also asserted to be
+    nonzero (the standing assumption of (1.1)). (6) Each limit lim_{t→∞} sup_{x∈A(t)} |g| = 0 is
+    written ∀ η > 0, eventually in t, ∀ x ∈ A(t), |g(t, x)| ≤ η. (7) f, f⁻¹ and λ_v are total
+    functions given by the printed formulas; they are only evaluated in their domains.
+
+review:
+  status: "author-verified"
+  reviewers:
+    - "Adrian Lam (King-Yeung Lam)"
+  notes: >-
+    Every definition and statement was compared with the paper by independent agent statement
+    audits (binders, quantifiers, junk values) and approved by the maintainer, a coauthor of the
+    paper, before it was frozen; the proofs were checked by Lean and by independent agent seal
+    audits, not by a person. Non-vacuity of each theorem was checked in Lean with concrete
+    parameters and data.
+
+alignment:
+  namespace: "GirardinLam2019"
+  statements:
+    - source: "Theorem 1.1(1) (p. 1282)"
+      lean: "GirardinLam2019.thm1_1_i"
+      module: "Palomar.GirardinLam.Challenge"
+      status: "proved"
+    - source: "Theorem 1.1(2) (p. 1283)"
+      lean: "GirardinLam2019.thm1_1_ii"
+      module: "Palomar.GirardinLam.Challenge"
+      status: "proved"
+    - source: "Theorem 1.1(3) (p. 1283)"
+      lean: "GirardinLam2019.thm1_1_iii"
+      module: "Palomar.GirardinLam.Challenge"
+      status: "proved"
+    - source: "Theorem 1.2 (p. 1283)"
+      lean: "GirardinLam2019.thm1_2"
+      module: "Palomar.GirardinLam.Challenge"
+      status: "proved"
+    - source: "Theorem 1.3 (p. 1284)"
+      lean: "GirardinLam2019.thm1_3"
+      module: "Palomar.GirardinLam.Challenge"
+      status: "proved"
+
+acknowledgements: >-
+  Mathlib; Tau Ceti; PaperLib (google-deepmind/formal-papers), whose modules used by the
+  library are included unchanged under vendor/PaperLib; not used by this entry's proofs.
