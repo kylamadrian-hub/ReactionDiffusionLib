@@ -452,7 +452,7 @@ classes); see the record for the conventions.
 | `Viscosity/` | viscosity sub- and supersolutions of `∂ₜu + F(t, x, Dₓu) = 0` for Hamiltonians measurable in `t`, and the Legendre transform, used by `Papers/CalvezLam/`; and viscosity solutions of the variational inequality `min{ρ − sρ' + d(ρ')² + R(s), ρ} = 0` in the speed variable (`IsSpeedVISolution`) | Lions–Perthame (1987), formulation (9); Calvez–Lam, Definition 13; Liu–Liu–Lam III, Definition 2.1 |
 | `Proof/` | one proof module per main theorem of the textbook folders, of `Competition/` and of `Papers/` (see "How the main statements are organised") | |
 
-`LamLou/` contains the parts of the Lam–Lou book used by other projects (Chapter 1 definitions, Húska's Lemma 3.2, the Chapter 2–3 evolution and source-solution tools); the formalization of the whole book is a separate later release.
+`LamLou/` contains the parts of the Lam–Lou book used by other projects (Chapter 1 definitions, Húska's Lemma 3.2, the Chapter 2–3 evolution and source-solution tools); the formalization of the whole book is a separate later release ([status and roadmap](ReactionDiffusionLib/LamLou/README.md)).
 
 ### How the main statements are organised
 
