@@ -27,28 +27,29 @@ The oblique-derivative problem has its own Palomar entry; see `Palomar/ObliqueRo
 
 ## Roadmap
 
-Status on 30 December 2026. "Proved" means that every numbered result of that part is a theorem
-in Lean, checked by the kernel, with no `sorry`. Proved parts that are not yet in this folder are
+Status on 30 December 2026. "Proved" means that every numbered result of the named section is a
+theorem in Lean, checked by the kernel, with no `sorry`. Order: Chapters 2–4, then the appendices,
+then Chapters 5–10. Proved parts that are not yet in this folder are
 being prepared for release.
 
 | Part of the book | Status |
 | --- | --- |
 | **Ch. 1** The Maximum Principle and the Principal Eigenvalues for Single Equations | Proved: all numbered results of §§1.1–1.3 (43 statements; theorems, lemmas, propositions, corollaries and remarks with mathematical content). The definitions are public here; the theorems are being prepared for release. |
 | Húska (2006), Lemmas 3.1, 3.2, 3.5, Propositions 3.6, 3.7 | Proved; used in Chapter 1. Lemma 3.2 is public here. |
-| **Ch. 2** The Principal Eigenvalue for Periodic-Parabolic Problems | Theorem 2.1.1 proved. |
-| **Ch. 3** The Maximum Principle and the Principal Eigenvalue for Systems | Proved: Theorems 3.1.2, 3.1.4, 3.1.5, 3.2.1, 3.2.2, 3.2.4–3.2.6, 3.2.8, Lemmas 3.2.9, 3.2.10, Corollary 3.2.11, Remarks 3.1.3, 3.2.3, 3.2.7. |
-| **Ch. 4** The Principal Floquet Bundle for Parabolic Equations | Next: statements being drafted. |
-| **Ch. 5** The Logistic Equation With Diffusion | Planned. |
+| **Ch. 2** The Principal Eigenvalue for Periodic-Parabolic Problems | §2.1 proved (Theorem 2.1.1). §§2.2–2.3 (qualitative properties; two-species competition): statements being drafted. |
+| **Ch. 3** The Maximum Principle and the Principal Eigenvalue for Systems | §§3.1–3.2 proved: Theorems 3.1.2, 3.1.4, 3.1.5, 3.2.1, 3.2.2, 3.2.4–3.2.6, 3.2.8, Lemmas 3.2.9, 3.2.10, Corollary 3.2.11, Remarks 3.1.3, 3.2.3, 3.2.7. §3.3 (competitive systems, Theorems 3.3.1–3.3.4): statements being drafted. |
+| **Ch. 4** The Principal Floquet Bundle for Parabolic Equations | Statements approved (2026-12-30); being frozen, then proved. Theorem 4.3.4 waits for parabolic Hölder spaces on $\bar\Omega\times\mathbb{R}$. |
+| **Ch. 5** The Logistic Equation With Diffusion | Planned, after the appendices. |
 | **Ch. 6** Spreading in Homogeneous and Shifting Environments | Planned. |
 | **Ch. 7** The Lotka–Volterra Competition-Diffusion Systems for Two Species | Planned. |
 | **Ch. 8** Dynamics of Phytoplankton Populations | Planned. |
 | **Ch. 9** Elements of Adaptive Dynamics | Planned. |
 | **Ch. 10** Selection-Mutation Models | Planned. |
-| **App. A** The Fixed Point Index | Planned. |
-| **App. B** The Krein–Rutman Theorem | Proved: Theorems B.3.1, B.3.2, B.3.4. |
-| **App. C** Subhomogeneous Dynamics | Proved: Lemma C.1.2, Theorems C.1.3, C.2.1, Corollaries C.1.4, C.1.5, C.2.2, C.2.3. |
-| **App. D** Existence of Connecting Orbits | Planned. |
-| **App. E** Abstract Competition Systems in Ordered Banach Spaces | Proved: §E.1 (Lemmas E.1.4, E.1.5, E.1.11, E.1.14, Theorems E.1.7, E.1.15–E.1.17, Proposition E.1.9, Corollaries E.1.8, E.1.10, E.1.18). |
+| **App. A** The Fixed Point Index | Next after Ch. 2–4. |
+| **App. B** The Krein–Rutman Theorem | §B.3 proved (Theorems B.3.1, B.3.2, B.3.4). §B.4 (Theorem B.4.1 and its lemmas and corollaries): next after Ch. 2–4. |
+| **App. C** Subhomogeneous Dynamics | Proved (all of App. C): Lemma C.1.2, Theorems C.1.3, C.2.1, Corollaries C.1.4, C.1.5, C.2.2, C.2.3. |
+| **App. D** Existence of Connecting Orbits | Next after Ch. 2–4. |
+| **App. E** Abstract Competition Systems in Ordered Banach Spaces | §E.1 proved (Lemmas E.1.4, E.1.5, E.1.11, E.1.14, Theorems E.1.7, E.1.15–E.1.17, Proposition E.1.9, Corollaries E.1.8, E.1.10, E.1.18). §E.2 (continuous-time systems): next after Ch. 2–4. |
 
 ## Corrections
 
