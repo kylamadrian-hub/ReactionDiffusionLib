@@ -34,7 +34,16 @@ leanOptions = { linter.flexible = true, linter.mathlibStandardSet = true, linter
 # Palomar registry entries (Challenge/Solution pairs). Not a default target.
 [[lean_lib]]
 name = "Palomar"
-globs = ["Palomar.+"]
+# Only this repository's own entries: packages that require ReactionDiffusionLib may have
+# their own `Palomar.<Entry>` modules, which a bare `Palomar.+` glob would claim.
+globs = [
+  "Palomar.CalvezLam.+",
+  "Palomar.GirardinLam.+",
+  "Palomar.KrylovSafonov.+",
+  "Palomar.LiuLiuLam.+",
+  "Palomar.ObliqueRobin.+",
+  "Palomar.ParabolicLp.+",
+]
 leanOptions = { linter.flexible = true, linter.mathlibStandardSet = true, linter.style.longFile = 1500 }
 
 # Vendored PaperLib modules (copied unchanged; Apache-2.0, see vendor/PaperLib/LICENSE), built
