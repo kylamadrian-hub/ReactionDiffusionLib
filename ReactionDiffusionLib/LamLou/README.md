@@ -52,5 +52,6 @@ being prepared for release.
 
 ## Corrections
 
-Corrections to the book found during the formalization are collected in the book's errata. Any
+Corrections to the book, including those found during the formalization, are collected in the
+errata: [lamlou_errata.pdf](lamlou_errata.pdf) (December 2026). Any
 correction a Lean statement depends on is recorded in `docs/ERRATA-AND-DEVIATIONS.md`.

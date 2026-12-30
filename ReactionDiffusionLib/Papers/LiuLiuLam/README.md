@@ -17,6 +17,10 @@ Eight theorems of three papers by Q. Liu, S. Liu and K.-Y. Lam:
 > [doi:10.1016/j.jde.2020.09.008](https://doi.org/10.1016/j.jde.2020.09.008);
 > [arXiv:1910.04217v2](https://arxiv.org/abs/1910.04217v2). Theorems 1.2, A, B and C.
 
+Interactive figure: [the optimal trajectory behind the nonlocally pulled speed of Paper I](https://www.asc.ohio-state.edu/lam.184/paper/lll-spreading-interactive/optimal-trajectory.html). The path that sets the speed of the slower front rides the faster front for a while and only then turns back, so that speed depends on the habitat far ahead of the slower front.
+
+[![The optimal trajectory as the dispersal of the faster species increases](optimal-trajectory.gif)](https://www.asc.ohio-state.edu/lam.184/paper/lll-spreading-interactive/optimal-trajectory.html)
+
 The statements were checked against the arXiv versions listed above; theorem, equation and page
 numbers are theirs. The published version of III omits Theorem C (the explicit formula for the
 speed $s_{\mathrm{nlp}}$), which the arXiv version contains. Everything is proved in Lean from
