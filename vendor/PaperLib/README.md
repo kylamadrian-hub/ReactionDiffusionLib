@@ -18,8 +18,8 @@ cslib-frontier) became part of this package's dependency closure; only the modul
 
 ## Contents
 
-The 166 modules below are the import closure, inside PaperLib, of the
-32 PaperLib modules imported by `ReactionDiffusionLib/`, plus `LICENSE`.
+The 174 modules below contain the import closure, inside PaperLib, of the
+31 PaperLib modules imported directly by `ReactionDiffusionLib/` (marked below), plus `LICENSE`.
 
 - `PaperLib.AlgebraicGeometry.Surface.ZariskiDecomposition`
 - `PaperLib.Analysis.Calculus.FullSpaceDivergence`
@@ -65,16 +65,19 @@ The 166 modules below are the import closure, inside PaperLib, of the
 - `PaperLib.Analysis.Holder.TwoBoundaryGluing`
 - `PaperLib.Analysis.LipschitzMaxwellRegularity.DomainGeometry.BoundaryChart`
 - `PaperLib.Analysis.LipschitzMaxwellRegularity.DomainGeometry.GaussGreen`
+- `PaperLib.Analysis.NonlinearParabolicRegularity.EvansKrylov.ParabolicABP` (imported directly by ReactionDiffusionLib)
+- `PaperLib.Analysis.NonlinearParabolicRegularity.EvansKrylov.ParabolicCovering` (imported directly by ReactionDiffusionLib)
 - `PaperLib.Analysis.NonlinearParabolicRegularity.FullyNonlinear.Pucci`
 - `PaperLib.Analysis.NonlinearParabolicRegularity.FullyNonlinear.Viscosity`
+- `PaperLib.Analysis.NonlinearParabolicRegularity.ParabolicInkSpots` (imported directly by ReactionDiffusionLib)
 - `PaperLib.Analysis.NonlinearParabolicRegularity.SmoothDomain` (imported directly by ReactionDiffusionLib)
-- `PaperLib.Analysis.NonlinearParabolicRegularity.SmoothDomainCharts`
+- `PaperLib.Analysis.NonlinearParabolicRegularity.SmoothDomainCharts` (imported directly by ReactionDiffusionLib)
 - `PaperLib.Analysis.Normed.BanachLattice.ConeSpan`
 - `PaperLib.Analysis.Normed.BanachLattice.OrderedCone`
 - `PaperLib.Analysis.Normed.ComplexificationSpectrum`
 - `PaperLib.Analysis.Normed.KreinRutman.Basic`
-- `PaperLib.Analysis.Normed.KreinRutman.ResolventPositivity` (imported directly by ReactionDiffusionLib)
-- `PaperLib.Analysis.Normed.KreinRutman.Theorem` (imported directly by ReactionDiffusionLib)
+- `PaperLib.Analysis.Normed.KreinRutman.ResolventPositivity`
+- `PaperLib.Analysis.Normed.KreinRutman.Theorem`
 - `PaperLib.Analysis.PDE.HalfSpaceLaplacian`
 - `PaperLib.Analysis.PDE.HalfSpaceLift`
 - `PaperLib.Analysis.PDE.HarmonicLayerPotential.Defs`
@@ -135,10 +138,14 @@ The 166 modules below are the import closure, inside PaperLib, of the
 - `PaperLib.Analysis.ParabolicEllipticSchauder.UnitBallWitness`
 - `PaperLib.Analysis.ParabolicEllipticSchauder.VerticalAntiderivative`
 - `PaperLib.Analysis.ParabolicEllipticSchauder.WholeSpaceUniqueness`
+- `PaperLib.Analysis.Viscosity.HamiltonJacobi`
+- `PaperLib.Analysis.Viscosity.NonautonomousHamiltonJacobi` (imported directly by ReactionDiffusionLib)
+- `PaperLib.Analysis.Viscosity.Semijet`
 - `PaperLib.Combinatorics.Digraph.Basic`
 - `PaperLib.Combinatorics.Digraph.Connectivity`
 - `PaperLib.Combinatorics.Digraph.WeightedLaplacian`
-- `PaperLib.Dynamics.FixedPoints.ANRIndex` (imported directly by ReactionDiffusionLib)
+- `PaperLib.Dynamics.AubryMather.Legendre` (imported directly by ReactionDiffusionLib)
+- `PaperLib.Dynamics.FixedPoints.ANRIndex`
 - `PaperLib.Dynamics.FixedPoints.Defs`
 - `PaperLib.Dynamics.FixedPoints.DyadicIndex`
 - `PaperLib.Dynamics.FixedPoints.EuclideanDegree`
@@ -149,11 +156,12 @@ The 166 modules below are the import closure, inside PaperLib, of the
 - `PaperLib.Dynamics.FixedPoints.LeraySchauderIndex`
 - `PaperLib.Dynamics.FixedPoints.Linearization`
 - `PaperLib.Dynamics.FixedPoints.NeighborhoodRetract`
-- `PaperLib.Dynamics.FixedPoints.OstrowskiStability` (imported directly by ReactionDiffusionLib)
+- `PaperLib.Dynamics.FixedPoints.OstrowskiStability`
 - `PaperLib.Dynamics.FixedPoints.ProductDegree`
 - `PaperLib.Dynamics.FixedPoints.ProductDomain`
 - `PaperLib.Dynamics.FixedPoints.ProductSperner`
 - `PaperLib.Dynamics.FixedPoints.RealDegree`
+- `PaperLib.Dynamics.Hamiltonian.LaxOleinik.Basic`
 - `PaperLib.Dynamics.PeriodicPts.HomotopyPeriodicTrace`
 - `PaperLib.LinearAlgebra.Charpoly.FaddeevLeVerrier`
 - `PaperLib.LinearAlgebra.Charpoly.PrincipalMinor`
@@ -164,8 +172,8 @@ The 166 modules below are the import closure, inside PaperLib, of the
 - `PaperLib.LinearAlgebra.Matrix.DiagDominant`
 - `PaperLib.LinearAlgebra.Matrix.MMatrix`
 - `PaperLib.LinearAlgebra.Matrix.Metzler`
-- `PaperLib.LinearAlgebra.Matrix.MetzlerPerron` (imported directly by ReactionDiffusionLib)
-- `PaperLib.LinearAlgebra.Matrix.MetzlerSpectral` (imported directly by ReactionDiffusionLib)
+- `PaperLib.LinearAlgebra.Matrix.MetzlerPerron`
+- `PaperLib.LinearAlgebra.Matrix.MetzlerSpectral`
 - `PaperLib.LinearAlgebra.Matrix.NonnegCyclic`
 - `PaperLib.LinearAlgebra.Matrix.PMatrix`
 - `PaperLib.LinearAlgebra.Matrix.PerronFrobeniusLimit`
@@ -180,7 +188,7 @@ The 166 modules below are the import closure, inside PaperLib, of the
 - `PaperLib.Topology.Covering.FiberProduct`
 - `PaperLib.Topology.Covering.Section`
 - `PaperLib.Topology.FixedPoint.FanGlicksberg`
-- `PaperLib.Topology.FixedPoint.Himmelberg` (imported directly by ReactionDiffusionLib)
+- `PaperLib.Topology.FixedPoint.Himmelberg`
 - `PaperLib.Topology.FixedPoint.Kakutani`
 - `PaperLib.Topology.FixedPoint.KyFanEquilibrium`
 - `PaperLib.Topology.InfiniteDimensionalManifolds.AbsoluteRetract`

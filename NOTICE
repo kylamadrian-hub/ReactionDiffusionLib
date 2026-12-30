@@ -35,7 +35,7 @@ Adapted from Tau Ceti:
 
 Included unchanged from PaperLib:
 
-* vendor/PaperLib/PaperLib/** (166 modules), copied byte-for-byte from
+* vendor/PaperLib/PaperLib/** (174 modules), copied byte-for-byte from
   google-deepmind/formal-papers at commit 73c76b4ba5589d4214cc55baeacc7d3984d29c86, with
   original headers; licence in vendor/PaperLib/LICENSE, list of files and re-sync procedure in
   vendor/PaperLib/README.md. They replace the former Lake dependency on formal-papers.

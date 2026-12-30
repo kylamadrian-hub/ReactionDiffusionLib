@@ -1,14 +1,14 @@
 # Errata and deviations
 
 This record lists where the Lean statements of the folders `GilbargTrudinger/`, `Krylov/`,
-`ParabolicEmbedding/`, `ObliqueProblem/`, `ParabolicOblique/`, `EllipticOblique/` and
-`Papers/GirardinLam/` differ from the printed sources, and why. An **erratum** is a printed
+`ParabolicEmbedding/`, `ObliqueProblem/`, `ParabolicOblique/`, `EllipticOblique/`,
+`Papers/GirardinLam/`, `Papers/CalvezLam/` and `Viscosity/` differ from the printed sources, and why. An **erratum** is a printed
 statement that is false as written; it is listed only when the evidence is a counterexample.
 Everything else, including conventions that the source fixes elsewhere (a standing assumption, a
 normalisation stated in a proof) and different proof routes, is a **deviation**. A missing argument
 that the formalization supplies for a true step is a deviation (proof supplement), not an erratum.
 Locations are printed page numbers of the pinned editions (for Girardin–Lam, of the journal
-version):
+version; for Calvez–Lam, of arXiv:1809.05317v1):
 
 * GT: D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
   reprint of the 1998 edition, Classics in Mathematics, Springer, 2001;
@@ -17,7 +17,10 @@ version):
 * Chen: Y.-Z. Chen (陈亚浙), 二阶抛物型偏微分方程 [Second Order Parabolic Partial Differential Equations] (in Chinese), Peking University Press, 2003;
 * GL: L. Girardin, K.-Y. Lam, *Invasion of open space by two competitors: spreading properties of
   monostable two-species competition–diffusion systems*, Proc. London Math. Soc. (3) 119 (2019),
-  no. 5, 1279–1335 (arXiv:1803.00454v5; same numbering).
+  no. 5, 1279–1335 (arXiv:1803.00454v5; same numbering);
+* Calvez–Lam: V. Calvez, K.-Y. Lam, *Uniqueness of the viscosity solution of a constrained
+  Hamilton–Jacobi equation*, arXiv:1809.05317v1 (2018) (journal version: Calc. Var. Partial
+  Differential Equations 59 (2020), Article 163).
 
 Entries are counted once even when they recur in several statements. No erratum affects a
 main theorem: every main theorem of these folders is proved from Mathlib, PaperLib and Tau Ceti
@@ -29,8 +32,9 @@ with the axioms `propext`, `Classical.choice`, `Quot.sound` only.
 | Krylov | 0 | 7 |
 | Chen | 0 | 5 |
 | Girardin–Lam | 1 | 7 |
+| Calvez–Lam | 1 | 5 |
 | Own statements (`ObliqueProblem/`, `ParabolicOblique/`, `EllipticOblique/`, whole-space embedding) | — | 4 |
-| **Total** | **2** | **31** |
+| **Total** | **3** | **36** |
 
 ## Gilbarg–Trudinger
 
@@ -280,6 +284,106 @@ every one is proved in Lean with the axioms `propext`, `Classical.choice`, `Quot
    half-line, semicontinuity of the minimal speed, ratio bounds for monotone waves). Theorem 1.1(1)
    is proved with exponential barriers, a hair-trigger cone and moving cosine bumps, without the
    Du–Lin steady state.
+
+## Calvez–Lam
+
+Folder `Papers/CalvezLam/` and the two viscosity notions in `Viscosity/`. Theorem 9 of
+arXiv:1809.05317v1 is Theorem 5 in the journal version (Lean name `thm5`).
+
+### Errata
+
+1. **CL-E1 (typo). Proposition 14, p. 15 (l. 34–35): the hypothesis that `u` is bounded below is
+   not written.** The hypothesis `u ≥ 0` (or `u` bounded below) is implicit throughout the paper
+   ("the solution is nonnegative by definition", p. 5) and is missing from the printed statement
+   of Proposition 14; Theorem 2 is formalized with `u ≥ 0` accordingly (CL-D1). Printed: "Assume
+   that `u` is a locally Lipschitz viscosity super-solution, in the sense of Definition 13, and
+   that `u(0, x) ≥ g(x)` for all `x`. Then, `u ≥ V`." Correction: add that `u` is bounded below
+   on `[0, T′] × ℝᵈ` for every `T′ < T` (for instance `u ≥ 0`, as for the solutions of (1.1)).
+   Evidence: `d = 1`, `H(I, x, p) = p²/2 − x⁴ − I`, so `L(I, x, v) = v²/2 + x⁴ + I`, `I ≡ 0`,
+   `g(x) = (√2/3)|x|³`. These satisfy (H1), (L1)–(L4) (`Θ(r) = r²/2`, `C_Θ = J`; `α = 4K³ + J`,
+   `β = 1`) and (G), and `V = g` (`g′²/2 = x⁴`). Let `U` solve
+   `U′ = −ξ − √(ξ² + 6U + 2ξ⁴)`, `U(0) = 10` (global on `[0, ∞)`, `U(ξ) → −∞`), and
+   `u(t, x) = t⁻³ min(G, U)(|x| t)` for `t > 0`, `u(0, ·) = g`, where `G(ξ) = (√2/3) ξ³`. Then
+   `u = g` near `t = 0` on every compact set, `u` is locally Lipschitz on `[0, T) × ℝ`, solves the
+   equation classically off the curve `|x| t = ξ*` (`ξ* ≈ 1.3715`), where it is the minimum of two
+   `C¹` solutions, and is a viscosity supersolution in the sense of Definition 13 (and a
+   subsolution); but `u(t, x) < V(t, x)` for `|x| t > ξ*` (where the two branches meet), and
+   `u(t, x) < 0 ≤ V(t, x)` for `|x| t > ξ₀` (`ξ₀ ≈ 1.595`), so `u ≠ V` and `u ≥ 0` fails. The
+   argument that fails is Step #6 (p. 19): the extraction of a convergent sequence of backward curves needs the curves to stay in
+   a compact set, which follows when `u` is bounded below (the backward characteristics of
+   `ẍ = 4x³` reach infinity in finite time). The example was checked by hand and numerically, and
+   its algebraic identities in Lean; it is not a Lean theorem. Proposition 14 is not used by the
+   formalization (route CL-R3), and the main theorems are unaffected: Theorems 1 and 9 concern
+   functions `≥ 0`, and Theorem 2 is formalized with `u ≥ 0` (CL-D1).
+
+### Deviations
+
+1. **CL-D1. Theorem 2, p. 5 (l. 1–3): uniqueness among solutions `u ≥ 0`.** Printed: "the
+   variational solution `V(t, x)` given by (1.4) is the unique locally Lipschitz viscosity
+   solution of (1.1) over `[0, T) × ℝᵈ`." For a given `I`, "(1.1)" is read as the equation with
+   the initial condition (the constraint `min u(t, ·) = 0` fails for an arbitrary `I`), with
+   solutions `u ≥ 0`: "the solution is nonnegative by definition" (p. 5, l. 9). The hypothesis
+   `u ≥ 0` is stated in the uniqueness clause. Without it the clause is false: the function `u`
+   of CL-E1 is a second locally Lipschitz viscosity solution with `u(0, ·) = g`. The existence
+   half ("`V` is a locally Lipschitz viscosity solution", with `V(0, ·) = g`) is stated as printed
+   and proved (route CL-R3); `V ≥ 0` is not asserted, since it fails for an arbitrary `I`.
+2. **CL-D2. Theorem 1, p. 4 (l. 38–42).** Printed: "`I₁` and `I₂` are two non-negative BV
+   functions associated with two variational solutions `V₁` and `V₂` of (1.4) with the same
+   initial data `g` satisfying (G)." "Associated" is read as the constraint
+   `min_x Vⱼ(t, x) = 0` for `t ∈ (0, T)` (p. 4, l. 7: "the problem (1.1) becomes the
+   determination of `I(t)` so that the value function `V(t, x)` satisfies the constraint"), with
+   the minimum attained. The non-negativity of `I₁, I₂` is not assumed (weaker hypothesis). The
+   conclusion `V₁ = V₂` holds at every point of `(0, T) × ℝᵈ`. Bounded variation is finite
+   pointwise variation on `(0, T)`.
+3. **CL-D3. Theorem 9, p. 13 (l. 18–21).** "The unique solution pair `(u, I)` to (1.1)" is read
+   as: any solution pair in the class in which it is unique, `u` a locally Lipschitz viscosity
+   solution and `I` of bounded variation (Corollaries 3–4, p. 5 l. 20 and p. 6 l. 10: "unique,
+   in the class of locally Lipschitz viscosity solutions `u`, and BV functions `I`"); existence is
+   not part of the claim. (G) is assumed (standing assumption, p. 4). "`I` is non-decreasing" is
+   read up to a.e. equality on `(0, T)` (the proof chooses the right-continuous representative,
+   p. 13); pointwise, the claim fails, since changing `I` at one time gives another solution pair.
+4. **CL-D4. Viscosity solutions (Definition 13, p. 15; subsolutions).** Definition 13 is imposed
+   on every subinterval `(a, b)` of `(0, T)` separately (the localisation of Lions–Perthame
+   (1987), Remarks after Theorem 1). Read literally on `[0, T]` ("for all `t ∈ [0, T]`", in
+   `𝒟′(0, T)`), the condition on the test functions cannot hold for functions on `[0, T)` that
+   are unbounded as `t → T⁻` (for example `u = (x − c(t))²`, `c(t) = 1/(T − t) − 1/T`), so that
+   every such function would count as a supersolution; the localised form excludes this and
+   contains the printed one (`(a, b) = (0, T)`). The paper does not print a definition of subsolution; the
+   formalization uses Lions–Perthame (1987), formulation (9), localised in the same way. In both
+   notions "in `𝒟′`" includes the local integrability of `m` and of the inf/sup term.
+5. **CL-D5. Encodings of the assumptions.** (L3), p. 4: "a constant `C_Θ`" is taken positive
+   (no restriction); `Θ` is a real function, nonnegative on `[0, ∞)`. (L4), p. 4: `B(0, K)` is the
+   open ball `{|x| < K}`. (G), p. 4: `W^{1,∞}_loc` as local Lipschitz continuity. (1.4),
+   pp. 3–4: `AC(0, t)` is read as the curves absolutely continuous on `[0, t]` (extension to the
+   endpoints), the infimum is taken in `EReal` over curves with integrable action. (1.5): the
+   Legendre transform is the real supremum, finite under (H1). The standing assumptions of p. 3
+   (`H ∈ C²`, (H1)) are hypotheses of every statement, and all printed hypotheses are kept,
+   including those that the proofs do not use.
+
+### Proof routes
+
+The statements are unaffected.
+
+* **CL-R1 (Section 2).** Minimising curves of (1.4), used throughout Section 2 ("any minimizing
+  curve `γ` in (1.4)", p. 7), are constructed: minimisers among `R`-Lipschitz curves exist
+  (Arzelà–Ascoli and convexity), have a velocity bound independent of `R` (dynamic programming
+  with the Lipschitz bound of the value function and (L3)), and agree with the infimum (1.4)
+  after truncating velocities (with (L4)). Lemma 6 is proved for one minimising curve at each
+  point, which is what the proof of Theorem 1 uses.
+* **CL-R2 (Theorem 9, pp. 13–14).** Steps #1 and #2 are derived from the two viscosity
+  inequalities of the solution pair (Definition 13 with the test function `−|y − xᵗ|²`, and
+  Lions–Perthame (9) with `κ|y − x|² + χ`, `κ → ∞`), without the identification `u = V` and
+  without minimising curves. Step #3 is a lemma on the right-continuous representative of a BV
+  function, proved by a level-set argument; it also covers the case `t₀ = t₁` of the choice
+  of `t₀` on p. 14.
+* **CL-R3 (Theorem 2, Appendix A).** Existence half: `V` satisfies the two viscosity notions, by
+  dynamic programming along segments and along a minimising curve; the integrability of the
+  inf/sup term comes from its semicontinuity off the countable set of discontinuities of `I`.
+  `u ≤ V`: as in Proposition 12, integrating along translates of a minimising curve. `V ≤ u`
+  for `u ≥ 0`: the spatial inf-convolution of `u` satisfies a one-step backward inequality
+  derived from Definition 13, and a continuation argument along Lipschitz curves (kept in a
+  compact set by (L3) and `u ≥ 0`) gives the comparison; this replaces the contingent cones,
+  the viability theorem and the approximation `I_k ↑ I` of Proposition 14.
 
 ## Proof routes
 

@@ -1,0 +1,204 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Uniqueness for a constrained Hamilton–Jacobi equation (Calvez–Lam, Theorems 1, 2 and 9)"
+  description: >-
+    A Lean 4 / Mathlib formalization of the main results of V. Calvez and K.-Y. Lam,
+    "Uniqueness of the viscosity solution of a constrained Hamilton–Jacobi equation"
+    (arXiv:1809.05317v1), for the problem ∂ₜu + H(I(t), x, dₓu) = 0, min_x u(t, x) = 0,
+    u(0, ·) = g on (0, T) × ℝᵈ, where the scalar function I(t) is the unknown attached to the
+    constraint. H is C², strictly convex and superlinear in p (H1), its Lagrangian L satisfies
+    (L1)–(L4), g satisfies (G), and V is the variational solution (1.4) for a given I. Theorem 1:
+    if I₁, I₂ have bounded variation and their variational solutions satisfy the constraint, then
+    I₁ = I₂ almost everywhere and V₁ = V₂. Theorem 2: for I of bounded variation, V is a locally
+    Lipschitz viscosity solution with V(0, ·) = g, and every locally Lipschitz viscosity solution
+    u ≥ 0 with u(0, ·) = g equals V. Theorem 9 (the pessimization principle; Theorem 5 in the
+    journal version): under (L5), for every solution pair (u, I), I agrees almost everywhere with
+    a non-decreasing function. Viscosity solutions are taken for the measurable time dependence
+    t ↦ H(I(t), x, p): supersolutions as in Definition 13 of the paper, subsolutions as in
+    Lions–Perthame (1987), formulation (9), both imposed on every time subinterval. Theorem 2 is
+    formalized with the hypothesis u ≥ 0, the paper's convention ("the solution is nonnegative by
+    definition", p. 5); without it the uniqueness clause fails, by an explicit example (H = p²/2 −
+    x⁴ − I, I ≡ 0, g = (√2/3)|x|³). This hypothesis (u ≥ 0, or u bounded below) is implicit
+    throughout the paper and is missing from the printed statement of Proposition 14 (a typo;
+    erratum CL-E1 in docs/ERRATA-AND-DEVIATIONS.md). The formalization does not use Proposition 14; its comparison argument uses a
+    spatial inf-convolution and a continuation argument instead.
+  authors:
+    - "Adrian Lam (King-Yeung Lam)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Adrian Lam (King-Yeung Lam)"
+
+classification:
+  arxiv: ["math.AP"]
+  msc2020: ["35F21", "35D40", "49L25", "35Q92", "92D15"]
+
+sources:
+  - title: "Uniqueness of the viscosity solution of a constrained Hamilton-Jacobi equation"
+    authors:
+      - "Vincent Calvez"
+      - "King-Yeung Lam"
+    type: "paper"
+    id: "arXiv:1809.05317v1"
+    location: "§1.2, Theorem 1 (p. 4) and Theorem 2 (p. 5); §4, Theorem 9 (p. 13); Definition 13 (p. 15)"
+    relationship: "formalizes"
+    note: >-
+      Every compared theorem is the statement of arXiv:1809.05317v1 under the standing
+      assumptions of pp. 3–4, with the readings listed under fidelity.divergences. The journal
+      version (Calc. Var. Partial Differential Equations 59 (2020), Article 163,
+      doi:10.1007/s00526-020-01819-0) is a later version; it numbers the pessimization principle
+      (Theorem 9 here) Theorem 5, hence the Lean name thm5 (numbering table in
+      ReactionDiffusionLib/Papers/CalvezLam/README.md). The maintainer is a coauthor of the paper.
+    author_endorsement: "participated"
+  - title: "Remarks on Hamilton-Jacobi equations with measurable time-dependent Hamiltonians"
+    authors:
+      - "Pierre-Louis Lions"
+      - "Benoît Perthame"
+    type: "paper"
+    id: "doi:10.1016/0362-546X(87)90076-9"
+    location: "§2, formulation (9) and the Remarks after Theorem 1 (Nonlinear Anal. 11 (1987), 613–621)"
+    relationship: "background"
+    note: >-
+      The definition of viscosity subsolution for measurable time dependence (not printed in the
+      Calvez–Lam paper) and the localisation in time used for both viscosity notions.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers/tree/73c76b4ba5589d4214cc55baeacc7d3984d29c86"
+    relationship: "builds-on"
+    note: >-
+      PaperLib modules Dynamics.AubryMather.Legendre (Legendre transform of a convex superlinear
+      function, its C² regularity) and Analysis.Viscosity.NonautonomousHamiltonJacobi (viscosity
+      solutions for continuous Hamiltonians) are included unchanged under vendor/PaperLib and used
+      by the proofs.
+  - id: "https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+    relationship: "builds-on"
+    note: >-
+      Absolutely continuous functions (gluing, reparametrisation, the fundamental theorem of
+      calculus), the du Bois-Reymond lemma and the Arzelà–Ascoli theorem are used by the proofs.
+  - id: "https://github.com/kylamadrian-hub/ReactionDiffusionLib"
+    relationship: "other"
+    note: >-
+      This entry is a Comparator configuration inside ReactionDiffusionLib; the Solution imports
+      the library's theorems CalvezLam.thm1, CalvezLam.thm2_v2 and CalvezLam.thm5 (folder
+      ReactionDiffusionLib/Papers/CalvezLam).
+  - id: "PALOMAR-2026-12-25-000097"
+    relationship: "other"
+    note: >-
+      Krylov–Safonov estimates (Gilbarg–Trudinger §§9.7–9.8): another entry of the same library and
+      maintainer, on a different subject (elliptic estimates); listed for provenance only.
+
+status:
+  scope: >-
+    Formalized: Theorems 1, 2 and 9 of arXiv:1809.05317v1, with the definitions they use ((H1),
+    (L1)–(L5), (G), the Lagrangian (1.5), the variational solution (1.4), solution pairs, and the
+    two viscosity notions). Not formalized: Corollaries 3, 4, 10, 11 (the examples of §1.3 and
+    §4) and the existence of solution pairs (not claimed in the paper). Proposition 14 is not formalized
+    (its printed statement omits the lower bound on u assumed throughout the paper; the
+    formalization proves the comparison for u ≥ 0 by a different argument). The Challenge module contains the three compared statements with
+    deliberate `sorry` placeholders; their proofs are the declarations of the same names in
+    Palomar/CalvezLam/Solution.lean, which Comparator checks against the Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "CalvezLamHJ.thm1"
+      file: "Palomar/CalvezLam/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Palomar/CalvezLam/comparator.json"
+    - declaration: "CalvezLamHJ.thm2_v2"
+      file: "Palomar/CalvezLam/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Palomar/CalvezLam/comparator.json"
+    - declaration: "CalvezLamHJ.thm5"
+      file: "Palomar/CalvezLam/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Palomar/CalvezLam/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI-assisted: Claude agents produced the Lean proof code and the proof-only
+        infrastructure under the maintainer's supervision, with Lean, Lake, Mathlib search tools and
+        independent agent statement audits.
+      cost:
+        spend_usd: "subscription-based"
+        hardware: "local machine and GitHub-hosted CI"
+      prompting_notes: >-
+        Each statement was frozen after the maintainer's approval and before any proof was
+        attempted; agents then proved the frozen statements without changing them. The statement of
+        Theorem 2 was replaced, by a recorded decision of the maintainer, by the version with u ≥ 0
+        after the example showing that the version without it is false.
+    - method: "manual"
+      tool_setup: >-
+        The maintainer, a coauthor of the paper, chose and approved every definition and theorem
+        statement and decided every reading of the source.
+  spend_usd: "subscription-based"
+  notes: >-
+    The mathematics is that of the paper by V. Calvez and K.-Y. Lam (and of Lions–Perthame for
+    the subsolution notion). The Lean formalization was made with AI assistance (Claude,
+    Anthropic) under the supervision of the maintainer, who approved every formal statement; Lean
+    checks every proof.
+
+fidelity:
+  divergences: >-
+    (1) Theorem 2: the uniqueness clause is stated for solutions u ≥ 0 on [0, T) × ℝᵈ ("the
+    solution is nonnegative by definition", p. 5); "(1.1)" is read as the equation with the initial
+    condition, since for an arbitrary I the constraint min u(t, ·) = 0 fails; the existence half
+    (V is a locally Lipschitz viscosity solution with V(0, ·) = g) is stated as printed, and the
+    paper proves only the comparison part. Without u ≥ 0 the uniqueness clause is false (example
+    in the description). (2) Theorem 1: "I₁ and I₂ are two non-negative BV functions associated
+    with two variational solutions" is read as: Vⱼ satisfies the constraint min_x Vⱼ(t, x) = 0
+    (attained) for t ∈ (0, T) (p. 4: "the problem (1.1) becomes the determination of I(t) so that
+    the value function V(t, x) satisfies the constraint"); the non-negativity of I₁, I₂ is not
+    assumed; V₁ = V₂ is stated at every point of (0, T) × ℝᵈ. (3) Theorem 9: "the unique
+    solution pair (u, I)" is read as any solution pair in the class in which it is unique (u a
+    locally Lipschitz viscosity solution, I of bounded variation; Corollaries 3–4); (G) is
+    assumed (standing assumption); "I is non-decreasing" is read up to almost-everywhere equality
+    on (0, T) (pointwise it fails: changing I at one time gives another solution pair). (4)
+    Viscosity notions: Definition 13 (supersolutions) and Lions–Perthame (9) (subsolutions; not
+    printed in the paper) are imposed on every subinterval (a, b) of (0, T), and "in 𝒟′" includes
+    the local integrability of the extremal value m and of the inf/sup term; read literally on
+    [0, T], Definition 13 would accept every function unbounded as t → T⁻. (5) Bounded
+    variation is finite pointwise variation on (0, T); W^{1,∞}_loc in (G) is local Lipschitz
+    continuity; AC(0, t) in (1.4) is absolute continuity on [0, t]; the infimum (1.4) is taken in
+    EReal over curves with integrable action; the Legendre transform is a real supremum (finite
+    under (H1)); (L3) has C_Θ > 0 (no restriction); B(0, K) in (L4) is the open ball. (6) The
+    standing assumptions (H ∈ C², (H1)) and all printed hypotheses are kept, including (L1)–(L2)
+    in Theorem 2 and (L1), (L3), (L4), (G) in Theorem 9, which the proofs do not use.
+
+review:
+  status: "author-verified"
+  reviewers:
+    - "Adrian Lam (King-Yeung Lam)"
+  notes: >-
+    Every definition and statement was compared with the source by independent agent statement
+    audits (binders, quantifiers, junk values) and approved by the maintainer, a coauthor of the
+    paper, before it was frozen; the proofs were not reviewed by a person beyond Lean's checking.
+
+alignment:
+  namespace: "CalvezLamHJ"
+  statements:
+    - source: "Calvez–Lam, arXiv:1809.05317v1, Theorem 1 (p. 4)"
+      lean: "CalvezLamHJ.thm1"
+      module: "Palomar.CalvezLam.Challenge"
+      status: "proved"
+    - source: "Calvez–Lam, arXiv:1809.05317v1, Theorem 2 (p. 5), with u ≥ 0"
+      lean: "CalvezLamHJ.thm2_v2"
+      module: "Palomar.CalvezLam.Challenge"
+      status: "proved"
+    - source: "Calvez–Lam, arXiv:1809.05317v1, Theorem 9 (p. 13)"
+      lean: "CalvezLamHJ.thm5"
+      module: "Palomar.CalvezLam.Challenge"
+      status: "proved"
+
+acknowledgements: >-
+  Mathlib; Tau Ceti (absolutely continuous functions, du Bois-Reymond lemma, Arzelà–Ascoli);
+  PaperLib (google-deepmind/formal-papers), whose modules used by the library are included
+  unchanged under vendor/PaperLib.

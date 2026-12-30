@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Palomar.CalvezLam.Challenge",
+  "solution_module": "Palomar.CalvezLam.Solution",
+  "theorem_names": [
+    "CalvezLamHJ.thm1",
+    "CalvezLamHJ.thm2_v2",
+    "CalvezLamHJ.thm5"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

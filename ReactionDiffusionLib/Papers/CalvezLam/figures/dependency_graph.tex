@@ -1,0 +1,124 @@
+% Dependency graph of the Calvez--Lam formalization (ReactionDiffusionLib/Papers/CalvezLam).
+% Build: pdflatex dependency_graph.tex; pdftocairo -svg dependency_graph.pdf dependency_graph.svg;
+%        pdftocairo -png -r 120 -singlefile dependency_graph.pdf dependency_graph
+\documentclass{article}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\pagestyle{empty}
+\newsavebox\gbox
+\begin{document}
+\sbox\gbox{%
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  every node/.style={align=center},
+  main/.style={draw=blue!60!black, fill=blue!10, thick, rounded corners, minimum height=9mm,
+    text width=40mm},
+  prf/.style={draw=black!70, fill=white, rounded corners, text width=40mm, inner sep=3pt},
+  unused/.style={draw=black!45, dashed, text=black!55, rounded corners, text width=34mm,
+    inner sep=3pt},
+  lib/.style={draw=green!40!black, fill=green!8, rounded corners, text width=40mm, inner sep=3pt},
+  dfn/.style={draw=orange!70!black, fill=orange!8, rounded corners, text width=40mm,
+    inner sep=3pt},
+  mod/.style={font=\ttfamily\tiny, text=black!65},
+  use/.style={-{Stealth[length=2mm]}, black!70},
+  libuse/.style={-{Stealth[length=1.6mm]}, green!40!black, densely dotted},
+]
+% Row 0: main statements
+\node[main] (T1) at (0,0) {\textbf{Theorem 1} (uniqueness of the\\ constrained variational solution)\\
+  \texttt{CalvezLam.thm1}};
+\node[main] (T2) at (6.2,0) {\textbf{Theorem 2}, uniqueness among\\ solutions $u \ge 0$\\
+  \texttt{CalvezLam.thm2\_v2}};
+\node[main] (T9) at (12.4,0) {\textbf{Theorem 9} (pessimization;\\ Theorem 5 in the journal version)\\
+  \texttt{CalvezLam.thm5}};
+% Row 1: proofs of the main statements
+\node[prf] (P1) at (0,-2.1) {Proof of Theorem 1: weights (3.2)--(3.6), Lemma 8, (3.10)--(3.12),
+  re-labelling of the initial time\\[1pt]
+  \textcolor{black!60}{\ttfamily\tiny Thm1Final, Thm1Core, Thm1Weights, WeightPhi, TimeShift}};
+\node[prf, text width=28mm] (E2) at (4.05,-2.1) {$V$ is a viscosity solution (existence half)\\[1pt]
+  \textcolor{black!60}{\ttfamily\tiny Thm2ExistSub, Thm2ExistSuper, Thm2ExistCommon, Thm2Measurable}};
+\node[prf, text width=24mm] (S2) at (6.95,-2.1) {$u \le V$\\ (Proposition 12)\\[1pt]
+  \textcolor{black!60}{\ttfamily\tiny Thm2Sub, SubsolutionAE}};
+\node[prf, text width=30mm] (R3) at (9.85,-2.1) {$V \le u$ for $u \ge 0$: inf-convolution and
+  continuation (route CL-R3)\\[1pt]
+  \textcolor{black!60}{\ttfamily\tiny Thm2InfConv, Thm2Step, Thm2Continuation}};
+\node[prf, text width=24mm] (A9) at (12.75,-2.1) {Steps \#1--\#2 from the viscosity
+  inequalities (route CL-R2)\\[1pt]
+  \textcolor{black!60}{\ttfamily\tiny Thm5Super, Thm5Sub}};
+\node[prf, text width=20mm] (B9) at (15.1,-2.1) {Step \#3: monotone representative of $I$\\[1pt]
+  \textcolor{black!60}{\ttfamily\tiny MonotoneRepBV, MonotoneRep}};
+\node[unused, text width=30mm] (P14) at (12.6,-4.3) {Proposition 14 (viability, contingent cones,
+  approximation $I_k \uparrow I$): not used};
+% Row 2
+\node[prf] (L6) at (0,-4.3) {Lemma 6: a minimising curve with $W^{1,\infty}$ and BV bounds;
+  Euler--Lagrange equation (2.4)\\[1pt]
+  \textcolor{black!60}{\ttfamily\tiny Lemma9, VelocityBV, EulerLagrange, DuBoisReymond, BVCalculus}};
+\node[prf] (VT) at (7.3,-4.3) {Test-function tools for the time-measurable viscosity
+  inequalities\\[1pt]
+  \textcolor{black!60}{\ttfamily\tiny DistributionalIntegrated, DominatingFunction, Remark4,
+  TouchingLocal}};
+% Row 3
+\node[prf] (ME) at (0,-6.5) {Existence of minimising curves via Lipschitz-constrained
+  problems (route CL-R1)\\[1pt]
+  \textcolor{black!60}{\ttfamily\tiny MinimizerExistence, ConstrainedMin, ConstrainedValue,
+  ConstrainedDPP, VelocityBound, Truncation, DerivWeakLimit}};
+\node[prf] (VF) at (5.3,-6.5) {Value function $V$ (1.4): dynamic programming, Lemma 7,
+  Lipschitz bounds\\[1pt]
+  \textcolor{black!60}{\ttfamily\tiny ValueBasic, DPP, Confinement, XShift, ValueLipschitz}};
+\node[prf] (LG) at (10.6,-6.5) {Lagrangian (1.5) under (H1): $C^2$, Fenchel--Young,
+  derivatives\\[1pt]
+  \textcolor{black!60}{\ttfamily\tiny Lagrangian, ParametricLegendre, LagrangianVariation}};
+\node[dfn] (DF) at (15.6,-6.5) {Definitions: (H1), (L1)--(L5), (G), $L$ (1.5), $V$ (1.4),
+  solution pairs\\[1pt]
+  \textcolor{black!60}{\ttfamily\tiny SatisfiesH1, SatisfiesL1--L5, SatisfiesG, Lagrangian,
+  VariationalSolution, IsSolutionPair}};
+% Row 4: shared libraries
+\node[lib] (RV) at (0,-8.6) {\textbf{ReactionDiffusionLib.Viscosity}: sub-/supersolutions for
+  measurable time dependence (Lions--Perthame (9), Definition 13); Legendre transform};
+\node[lib, text width=46mm] (PL) at (5.3,-8.6) {\textbf{PaperLib}:\\ \texttt{Dynamics.AubryMather.Legendre},\\
+  \texttt{Analysis.Viscosity.}\\\texttt{NonautonomousHamiltonJacobi}};
+\node[lib] (TC) at (10.6,-8.6) {\textbf{Tau Ceti}: absolutely continuous functions,
+  du Bois-Reymond lemma, Arzel\`a--Ascoli};
+\node[lib] (ML) at (15.6,-8.6) {\textbf{Mathlib} (v4.36.0)};
+% Edges: an arrow A -> B means "B uses A"
+\draw[use] (P1) -- (T1);
+\draw[use] (E2) -- (T2); \draw[use] (S2) -- (T2); \draw[use] (R3) -- (T2);
+\draw[use] (A9) -- (T9); \draw[use] (B9) -- (T9);
+\draw[use] (L6) -- (P1);
+\draw[use] (VF.north west) to[out=120,in=-50] (P1.south east);
+\draw[use] (ME) -- (L6);
+\draw[use] (VF) -- (ME);
+\draw[use] (VT) -- (E2); \draw[use] (VT) -- (S2); \draw[use] (VT.north east) -- (R3.south);
+\draw[use] (VT.east) to[out=10,in=-100] (A9.south);
+\draw[use] (VF.north) -- (E2.south);
+\draw[use] (ME.north east) to[out=40,in=-120] (S2.south west);
+\draw[use] (LG.north) -- (R3.south east);
+\draw[use] (LG.west) .. controls (8.2,-5.4) and (3.5,-5.4) .. (L6.south east);
+\draw[use] (DF.north) -- node[right, font=\sffamily\tiny, text=black!55, text width=14mm]{used by all three statements} (B9.south);
+\draw[black!45, dashed, -{Stealth[length=2mm]}] (P14) -- node[right, text width=20mm,
+  font=\sffamily\tiny, text=black!55] {replaced by} (R3);
+\draw[libuse] (RV.north) to[out=80,in=-150] (VT.west);
+\draw[libuse] (PL.north) -- (VT.south west);
+\draw[libuse] (PL.north east) to[out=40,in=-130] (LG.south west);
+\draw[libuse] (TC.north west) to[out=140,in=-20] (VF.south east);
+\draw[libuse] (TC.north west) to[out=150,in=-10] (ME.south east);
+% Legend
+\node[draw=black!30, rounded corners, anchor=north, text width=170mm, align=left,
+  inner sep=4pt, font=\sffamily\scriptsize] (LEG) at (7.8,-9.75) {%
+  \textbf{Legend.}\quad
+  \tikz\node[main, text width=5mm, minimum height=3mm]{};~Lean statement (theorem numbers of
+  arXiv:1809.05317v1)\quad
+  \tikz\node[prf, text width=5mm, minimum height=3mm]{};~proof modules (\texttt{Internal/})\quad
+  \tikz\node[dfn, text width=5mm, minimum height=3mm]{};~definitions\quad
+  \tikz\node[lib, text width=5mm, minimum height=3mm]{};~shared libraries\quad
+  \tikz\node[unused, text width=5mm, minimum height=3mm]{};~argument of the paper not used\\[2pt]
+  \tikz\draw[use] (0,0) -- (6mm,0);~$A \to B$: $B$ uses $A$ (main dependencies; the complete
+  graph is the import graph of the modules)\quad
+  \tikz\draw[libuse] (0,0) -- (6mm,0);~library use\quad
+  CL-R1--R3: proof routes (\texttt{docs/ERRATA-AND-DEVIATIONS.md}).};
+\end{tikzpicture}}%
+\pdfpagewidth=\dimexpr\wd\gbox+8mm\relax
+\pdfpageheight=\dimexpr\ht\gbox+\dp\gbox+8mm\relax
+\hoffset=-1in \voffset=-1in \oddsidemargin=4mm \topmargin=4mm \headheight=0pt \headsep=0pt
+\parindent=0pt \topskip=0pt
+\noindent\usebox\gbox
+\end{document}
