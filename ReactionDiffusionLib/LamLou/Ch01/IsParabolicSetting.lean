@@ -12,12 +12,11 @@ public import PaperLib.Analysis.NonlinearParabolicRegularity.SmoothDomain
 # The standing setting of Lam–Lou, §1.1, for parabolic operators
 
 K.-Y. Lam and Y. Lou, *Introduction to Reaction-Diffusion Equations*, Springer 2022, §1.1
-(pp. 3–4): "Let `Ω` be a bounded domain in `ℝ^N` with smooth boundary `∂Ω` [...]. For `T > 0`,
-define `Ω_T = Ω × (0, T]`, `Ω̄_T = Ω̄ × [0, T]`, `SΩ_T = ∂Ω × (0, T]`, `PΩ_T = Ω̄_T \ Ω_T`.
-Consider the linear parabolic operator in non-divergence form with continuous coefficients
-(1.1) [...] In this chapter, we assume `a^{ij}, b^i, c ∈ C^0(Ω̄_T)` and the uniform ellipticity
-condition; i.e. there exists some constant `λ_0 > 0` such that (1.3)
-`λ_0 |ξ|² ≤ a^{ij}(x, t) ξ_i ξ_j` for all `ξ ∈ ℝ^N`, `(x, t) ∈ Ω_T`."
+(pp. 3–4): `Ω` is a bounded domain in `ℝ^N` with smooth boundary `∂Ω`; for `T > 0`,
+`Ω_T = Ω × (0, T]`, `Ω̄_T = Ω̄ × [0, T]`, `SΩ_T = ∂Ω × (0, T]`, `PΩ_T = Ω̄_T \ Ω_T`. The
+operator (1.1) is linear, parabolic, in non-divergence form; throughout Chapter 1 its
+coefficients satisfy `a^{ij}, b^i, c ∈ C^0(Ω̄_T)` and the uniform ellipticity condition (1.3):
+for some constant `λ_0 > 0`, `λ_0 |ξ|² ≤ a^{ij}(x, t) ξ_i ξ_j` for all `ξ ∈ ℝ^N`, `(x, t) ∈ Ω_T`.
 
 ## Main definitions
 

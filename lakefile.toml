@@ -12,7 +12,8 @@ weak.linter.mathlibStandardSet = true
 maxSynthPendingDepth = 3
 
 # PaperLib (google-deepmind/formal-papers) is not a dependency: the modules we use are vendored,
-# unchanged, under vendor/PaperLib (see vendor/PaperLib/README.md). Tau Ceti is required directly,
+# unchanged except a documented rename in three files, under vendor/PaperLib (see
+# vendor/PaperLib/README.md). Tau Ceti is required directly,
 # at the revision PaperLib 73c76b4ba5589d4214cc55baeacc7d3984d29c86 pinned.
 [[require]]
 name = "mathlib"
@@ -46,7 +47,8 @@ globs = [
 ]
 leanOptions = { linter.flexible = true, linter.mathlibStandardSet = true, linter.style.longFile = 1500 }
 
-# Vendored PaperLib modules (copied unchanged; Apache-2.0, see vendor/PaperLib/LICENSE), built
+# Vendored PaperLib modules (copied unchanged except a documented rename in three files;
+# Apache-2.0, see vendor/PaperLib/LICENSE), built
 # with the Lean options of PaperLib's own lakefile at 73c76b4ba5589d4214cc55baeacc7d3984d29c86.
 [[lean_lib]]
 name = "PaperLib"

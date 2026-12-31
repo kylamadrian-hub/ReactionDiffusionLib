@@ -11,9 +11,9 @@ public import ReactionDiffusionLib.ParabolicEmbedding.Defs.IsW21pSobolev
 # Strong subsolutions of `u_t + L u ≤ f` with `u ∈ W^{2,1}_p` (Lam–Lou, §1.2)
 
 K.-Y. Lam and Y. Lou, *Introduction to Reaction-Diffusion Equations*, Springer 2022, Theorem 1.2.7
-(p. 13): "If `u ∈ W^{2,1}_{N+1}(Q(X_0, R))` satisfies `u_t + L u ≤ f` in `Q(X_0, R)` in the strong
-sense"; Corollary 1.2.8: "Suppose `u ∈ W^{2,1}_{N+1}(Ω_T)` satisfies `u_t − Δu + b^i D_i u + c u ≤
-f` in `Ω_T` in the strong sense".
+(p. 13) assumes `u ∈ W^{2,1}_{N+1}(Q(X_0, R))` with `u_t + L u ≤ f` in `Q(X_0, R)` in the strong
+sense; Corollary 1.2.8 assumes `u ∈ W^{2,1}_{N+1}(Ω_T)` with `u_t − Δu + b^i D_i u + c u ≤ f` in
+`Ω_T` in the strong sense.
 
 ## Main definitions
 

@@ -12,9 +12,9 @@ public import PaperLib.Analysis.ParabolicEllipticSchauder.DefiningBoundary
 # The standing setting of Lam–Lou, §1.1, with the oblique boundary operator
 
 K.-Y. Lam and Y. Lou, *Introduction to Reaction-Diffusion Equations*, Springer 2022, §1.1
-(p. 3): "let `n = (n_i)_{i=1}^N` be the unit outward normal vector on `∂Ω`" and the operator is
-"endowed with the oblique boundary condition (1.2) `B u ≡ p^i D_i u + p^0 u = g` on `SΩ_T` [...].
-For each `i`, `p^i` satisfies `p^i(x, t) n_i(x) > 0` and `p^0 ≥ 0` on `∂Ω × [0, T]`."
+(p. 3): `n = (n_i)_{i=1}^N` is the unit outward normal on `∂Ω`, and the operator comes with the
+oblique boundary condition (1.2) `B u ≡ p^i D_i u + p^0 u = g` on `SΩ_T`, where
+`p^i(x, t) n_i(x) > 0` and `p^0 ≥ 0` on `∂Ω × [0, T]`.
 
 ## Main definitions
 

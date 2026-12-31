@@ -12,9 +12,9 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 # Classical boundary inequality `B u ≤ g` on `SΩ_T` (Lam–Lou, Definition 1.1.1(2))
 
 K.-Y. Lam and Y. Lou, *Introduction to Reaction-Diffusion Equations*, Springer 2022, §1.1,
-Definition 1.1.1(2) (p. 4): "We say that `u ∈ C^{1,0}(Ω̄_T)` satisfies
-`B u(x, t) ≤ g(x, t)` (resp. `B u ≥ g(x, t)`) on `SΩ_T`, in the classical sense if the
-inequality is satisfied everywhere on `SΩ_T`." Here `B u = p^i D_i u + p^0 u` (1.2).
+Definition 1.1.1(2) (p. 4): `u ∈ C^{1,0}(Ω̄_T)` satisfies `B u(x, t) ≤ g(x, t)`
+(resp. `B u ≥ g(x, t)`) on `SΩ_T` in the classical sense when the inequality holds at every
+point of `SΩ_T`. Here `B u = p^i D_i u + p^0 u` (1.2).
 
 ## Main definitions
 

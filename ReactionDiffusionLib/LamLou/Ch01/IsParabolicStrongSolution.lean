@@ -10,10 +10,10 @@ public import ReactionDiffusionLib.ParabolicEmbedding.Defs.IsW21pSobolev
 /-!
 # Strong solutions of `u_t + L u = f` with `u ∈ W^{2,1}_p` (Lam–Lou, §1.2)
 
-K.-Y. Lam and Y. Lou, *Introduction to Reaction-Diffusion Equations*, Springer 2022, Theorem 1.2.5
-(p. 11): "Let `u ∈ W^{2,1}_{N+1,loc}(Ω × (0, T)) ∩ C(Ω̄_T)` be a strong solution of `u_t + L u = 0`
-in `Ω × (0, T)`"; Theorem 1.2.6 (p. 12): "every nonnegative strong solution `u ∈
-W^{2,1}_{N+1,loc}(Ω × (0, T)) ∩ C^{0,1}(Ω̄_T)` of `u_t + L u = 0`".
+K.-Y. Lam and Y. Lou, *Introduction to Reaction-Diffusion Equations*, Springer 2022: Theorem
+1.2.5 (p. 11) concerns strong solutions `u ∈ W^{2,1}_{N+1,loc}(Ω × (0, T)) ∩ C(Ω̄_T)` of
+`u_t + L u = 0` in `Ω × (0, T)`; Theorem 1.2.6 (p. 12) concerns nonnegative strong solutions
+`u ∈ W^{2,1}_{N+1,loc}(Ω × (0, T)) ∩ C^{0,1}(Ω̄_T)` of `u_t + L u = 0`.
 
 ## Main definitions
 

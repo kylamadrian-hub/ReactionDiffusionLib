@@ -16,10 +16,10 @@ import ReactionDiffusionLib.LamLou.Internal.StrongMax.SmoothW2p
 /-!
 # The bounds (1.49) for the Neumann principal eigenvalue, relative to Green's identity
 
-Lam–Lou, proof of Proposition 1.3.19 (p. 26): "First, we integrate (1.52)
-`−dΔφ_1 − cφ_1 = μ_1 φ_1` in `Ω`, `n · ∇φ_1 = 0` on `∂Ω` over `Ω` to obtain (1.53)
-`−∫_Ω cφ_1 = μ_1 ∫_Ω φ_1`. [...] Next, divide (1.52) by `φ_1` (note that `φ_1 > 0` in `Ω`) and
-integrate by parts, (1.55) `|Ω|μ_1 = −d ∫_Ω |∇φ_1|²/|φ_1|² − ∫_Ω c ≤ −∫_Ω c`."
+Lam–Lou, proof of Proposition 1.3.19 (p. 26), in outline: integrating (1.52)
+`−dΔφ_1 − cφ_1 = μ_1 φ_1` in `Ω`, `n · ∇φ_1 = 0` on `∂Ω` over `Ω` gives (1.53)
+`−∫_Ω cφ_1 = μ_1 ∫_Ω φ_1`; dividing (1.52) by `φ_1 > 0` and integrating by parts gives (1.55)
+`|Ω|μ_1 = −d ∫_Ω |∇φ_1|²/|φ_1|² − ∫_Ω c ≤ −∫_Ω c`.
 
 Both integrations use Green's first identity for the Neumann problem,
 `∫_Ω g Δu = −∫_Ω ∇g · ∇u` when `n · ∇u = 0` on `∂Ω` (`NeumannGreen`), with `g = 1` and

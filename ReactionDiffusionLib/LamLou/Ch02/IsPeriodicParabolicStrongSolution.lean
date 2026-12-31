@@ -13,9 +13,9 @@ public import ReactionDiffusionLib.LamLou.Ch01.IsParabolicClassicalBoundarySuper
 # Strong `T`-periodic solutions of `u_t + L u = f`, `B u = 0` (Lam–Lou, §2.1)
 
 K.-Y. Lam and Y. Lou, *Introduction to Reaction-Diffusion Equations*, Springer 2022, §2.1
-(p. 33): "In the following section, we will choose to work with eigenfunctions that satisfy the
-PDE in the strong sense. [...] In such a case, the eigenfunctions for the parabolic problem
-[...] belong to `∩_{p>1} W^{2,1}_p(Ω_T)`." The problem is (2.1): `φ_t + L φ = λ φ` in `Ω_T`,
+(p. 33): the book works with eigenfunctions that satisfy the PDE in the strong sense, so that
+the eigenfunctions of the parabolic problem lie in `∩_{p>1} W^{2,1}_p(Ω_T)`. The problem is
+(2.1): `φ_t + L φ = λ φ` in `Ω_T`,
 `B φ = 0` on `SΩ_T`, `φ(x, 0) = φ(x, T)` for `x ∈ Ω`.
 
 ## Main definitions

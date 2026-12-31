@@ -13,11 +13,11 @@ public import ReactionDiffusionLib.LamLou.Ch01.ParabolicOp
 # Generalized subsolutions of `u_t + L u ≤ f(x, t, u, Du)` (Lam–Lou)
 
 K.-Y. Lam and Y. Lou, *Introduction to Reaction-Diffusion Equations*, Springer 2022, §1.1,
-Definition 1.1.1 (3) (p. 4): "We say that `u ∈ C(Ω̄_T)` satisfies (1.5) in the generalized sense
-if, for each `(x_0, t_0) ∈ Ω_T`, there exist a neighborhood `U` of `(x_0, t_0)` in `Ω_T`, and `ũ ∈
-C^{2,1}(Ū)` such that `ũ ≤ u` in `U`, `ũ(x_0, t_0) = u(x_0, t_0)` and (1.6) `ũ_t(x_0, t_0) + L
-ũ(x_0, t_0) ≤ f(x_0, t_0, ũ(x_0, t_0), Dũ(x_0, t_0))`. In such a case, we say that `u` is a
-generalized subsolution of `u_t + L u = f` in `Ω_T`."
+Definition 1.1.1 (3) (p. 4): `u ∈ C(Ω̄_T)` satisfies (1.5) in the generalized sense, and is then
+called a generalized subsolution of `u_t + L u = f` in `Ω_T`, when every `(x_0, t_0) ∈ Ω_T` has
+a neighborhood `U` in `Ω_T` and a function `ũ ∈ C^{2,1}(Ū)` with `ũ ≤ u` in `U`,
+`ũ(x_0, t_0) = u(x_0, t_0)` and (1.6):
+`ũ_t(x_0, t_0) + L ũ(x_0, t_0) ≤ f(x_0, t_0, ũ(x_0, t_0), Dũ(x_0, t_0))`.
 
 ## Main definitions
 

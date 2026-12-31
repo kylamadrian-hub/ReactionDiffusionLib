@@ -17,10 +17,9 @@ import Mathlib.Algebra.Order.Chebyshev
 /-!
 # Interior strong positivity of nonnegative strong supersolutions
 
-The first step of the proof of Lam–Lou, Lemma 1.3.5: "By the interior Harnack's inequality for
-nonnegative strong supersolutions [16, Theorem 9.22] … It follows that the set
-`A = {x ∈ Ω : w(x) = 0}` is open in `Ω`. Since `w ∈ C(Ω̄)`, we see that `A` is also closed.
-Hence `A = Ω` or `A` is empty."
+The first step of the proof of Lam–Lou, Lemma 1.3.5: by the interior Harnack inequality for
+nonnegative strong supersolutions [16, Theorem 9.22], the set `A = {x ∈ Ω : w(x) = 0}` is open
+in `Ω`; it is closed since `w ∈ C(Ω̄)`; hence `A = Ω` or `A = ∅`.
 
 Here `L = aⁱʲDᵢⱼ + bⁱDᵢ + c` in the sign convention of Gilbarg–Trudinger (`strongOp`), so a
 supersolution satisfies `Lw ≤ 0`. The book's operator `𝓛 = -aⁱʲDᵢⱼ - bⁱDᵢ - c` (Lam–Lou, (1.1))

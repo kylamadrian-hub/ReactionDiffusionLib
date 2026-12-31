@@ -11,12 +11,11 @@ public import ReactionDiffusionLib.GilbargTrudinger.Ch09_StrongSolutions.StrongO
 /-!
 # Strong solutions of `L u = f` in `Ω`, `B u = 0` on `∂Ω` (Lam–Lou, §1.3)
 
-K.-Y. Lam and Y. Lou, *Introduction to Reaction-Diffusion Equations*, Springer 2022, p. 14:
-"In the following section, we will choose to work with eigenfunctions in the strong sense. [...]
-Precisely, the eigenfunctions for the elliptic problem thus belong to `∩_{p>1} W^{2,p}(Ω)`."
-p. 15: "Note that by Sobolev imbedding, `w` satisfies `B w ≥ 0` in the classical sense on `∂Ω`."
-p. 16: "Given `f ∈ C(Ω̄)`, it is well-known that (1.25) has a unique solution
-`v ∈ ∩_{p>1} W^{2,p}(Ω)`", (1.25): `L v = f` in `Ω`, `B v = 0` on `∂Ω`.
+K.-Y. Lam and Y. Lou, *Introduction to Reaction-Diffusion Equations*, Springer 2022. On p. 14
+the book works with eigenfunctions in the strong sense, so that the eigenfunctions of the
+elliptic problem lie in `∩_{p>1} W^{2,p}(Ω)`. On p. 15 it notes that, by Sobolev imbedding,
+`w` satisfies `B w ≥ 0` classically on `∂Ω`. On p. 16 it recalls that for `f ∈ C(Ω̄)` problem
+(1.25), `L v = f` in `Ω`, `B v = 0` on `∂Ω`, has a unique solution `v ∈ ∩_{p>1} W^{2,p}(Ω)`.
 
 ## Main definitions
 

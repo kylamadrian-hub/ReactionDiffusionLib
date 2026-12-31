@@ -11,14 +11,13 @@ public import ReactionDiffusionLib.LamLou.Ch01.IsC21On
 # Generalized boundary inequality `B u ≤ g` on `SΩ_T` (Lam–Lou, Definition 1.1.1(5))
 
 K.-Y. Lam and Y. Lou, *Introduction to Reaction-Diffusion Equations*, Springer 2022, §1.1,
-Definition 1.1.1(5) (pp. 4–5): "We say that `u ∈ C(Ω̄_T)` satisfies
-(1.8) `u_t + L u ≤ f(x, t, u, Du)` in `Ω_T` and `B u ≤ g(x, t)` on `SΩ_T`
-in the generalized sense if for each `(x_0, t_0) ∈ Ω̄ × (0, T]`, there exist a neighborhood `U`
-of `(x_0, t_0)` in `Ω̄_T` and a function `ũ ∈ C^{2,1}(Ū)` such that `ũ ≤ u` in `U`,
-`ũ(x_0, t_0) = u(x_0, t_0)`, and `ũ` satisfies (1.6) if `(x_0, t_0) ∈ Ω_T`, or
-`B ũ(x_0, t_0) ≤ g(x_0, t_0)` if `(x_0, t_0) ∈ SΩ_T`." This module encodes the boundary half; the
-interior half is `IsParabolicGenSubsolution` on `Ω_T` (a neighbourhood of a point of
-`Ω_T` in `Ω̄_T` is, near the point, a neighbourhood in `Ω_T`).
+Definition 1.1.1(5) (pp. 4–5): `u ∈ C(Ω̄_T)` satisfies (1.8), `u_t + L u ≤ f(x, t, u, Du)` in
+`Ω_T` and `B u ≤ g(x, t)` on `SΩ_T`, in the generalized sense when every
+`(x_0, t_0) ∈ Ω̄ × (0, T]` has a neighborhood `U` in `Ω̄_T` and a function `ũ ∈ C^{2,1}(Ū)`
+with `ũ ≤ u` in `U`, `ũ(x_0, t_0) = u(x_0, t_0)`, and with (1.6) at `(x_0, t_0)` if
+`(x_0, t_0) ∈ Ω_T`, or `B ũ(x_0, t_0) ≤ g(x_0, t_0)` if `(x_0, t_0) ∈ SΩ_T`. This module
+encodes the boundary half; the interior half is `IsParabolicGenSubsolution` on `Ω_T` (a
+neighbourhood of a point of `Ω_T` in `Ω̄_T` is, near the point, a neighbourhood in `Ω_T`).
 
 ## Main definitions
 

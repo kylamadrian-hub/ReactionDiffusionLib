@@ -12,12 +12,11 @@ public import PaperLib.Analysis.EllipticPDE.NonDivergence
 # Generalized superequilibria of (1.13) (Lam–Lou, Definition 1.2.2)
 
 K.-Y. Lam and Y. Lou, *Introduction to Reaction-Diffusion Equations*, Springer 2022, Definition
-1.2.2 (p. 10): "And we say that `θ ∈ C(Ω̄)` is a subequilibrium of (1.13) in the generalized
-sense if for each `x_0 ∈ Ω̄`, there exist a neighborhood `U` of `x_0` in `Ω̄` and a function
-`θ̃ ∈ C^{2,1}(Ω̄)` such that `θ ≥ θ̃` in `U`, `θ(x_0) = θ̃(x_0)`, and `θ̃` satisfies
-`L θ̃(x_0) ≤ f(x_0, θ̃(x_0), Dθ̃(x_0))` if `x_0 ∈ Ω`, or `B θ̃(x_0) ≤ 0` if `x_0 ∈ ∂Ω`.
-Analogously, we define the notion of superequilibrium in the classical and generalized sense by
-reversing the above inequalities."
+1.2.2 (p. 10). In the book, `θ ∈ C(Ω̄)` is a generalized subequilibrium of (1.13) when every
+`x_0 ∈ Ω̄` has a neighbourhood `U` in `Ω̄` and a function `θ̃ ∈ C^{2,1}(Ω̄)` with `θ ≥ θ̃` in `U`,
+`θ(x_0) = θ̃(x_0)`, and `L θ̃(x_0) ≤ f(x_0, θ̃(x_0), Dθ̃(x_0))` if `x_0 ∈ Ω`, resp.
+`B θ̃(x_0) ≤ 0` if `x_0 ∈ ∂Ω`. Superequilibria (classical and generalized) are defined in the
+same way with all these inequalities reversed.
 
 ## Main definitions
 

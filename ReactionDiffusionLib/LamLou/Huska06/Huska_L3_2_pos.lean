@@ -19,9 +19,10 @@ import ReactionDiffusionLib.Proof.LamLou_Huska_L3_2_pos
 Our own statement modelled on J. Húska, *Harnack inequality and exponential separation for
 oblique derivative problems on Lipschitz domains*, J. Differential Equations 226 (2006) 541–557,
 Lemma 3.2 (p. 548; "an immediate consequence of the strong maximum principle [7, Corollary
-7.3]", [7] = G. M. Lieberman, J. Differential Equations 173 (2001)): "Let `u` be a solution of
-(1.1) on `Ω × (0, T)` such that `u(x, 0) ≥ 0` for `x ∈ Ω`. Then `u(x, t) ≥ 0` for
-`(x, t) ∈ Ω̄ × [0, T]`. Moreover, if `u(·, 0) ≢ 0`, then `u(x, t) > 0` for `(x, t) ∈ Ω̄ × (0, T]`."
+7.3]", [7] = G. M. Lieberman, J. Differential Equations 173 (2001)). In the paper: a solution `u` of
+(1.1) on `Ω × (0, T)` with `u(x, 0) ≥ 0` for `x ∈ Ω` satisfies `u(x, t) ≥ 0` for
+`(x, t) ∈ Ω̄ × [0, T]`; if moreover "`u(·, 0) ≢ 0`", then `u(x, t) > 0` for
+`(x, t) ∈ Ω̄ × (0, T]`.
 A solution of (1.1) on `Ω × (0, T)` (p. 543): `u ∈ W^{2,1}_{N+1,loc}(Ω × (0, T)) ∩ C(Ω̄ × [0, T])`,
 `−u_t + L u = 0` a.e. in `Ω × (0, T)` and `M u = 0` everywhere on `∂Ω × (0, T]`.
 
@@ -50,7 +51,7 @@ second sentence, p. 548). Conventions of Lam–Lou:
 Differences from the printed statement:
 1. `Ω` is a smooth bounded connected domain (`IsSmoothConnectedDomain`, as in §1.1) instead of
    Lipschitz.
-2. Obliqueness on `∂Ω × (0, T]` in the form of the frozen Lam–Lou Theorem 1.2.6
+2. Obliqueness on `∂Ω × (0, T]` in the form of Lam–Lou Theorem 1.2.6
    (`κ |p| ≤ p · n`, `κ ≤ |p|`, `0 ≤ p^0 ≤ Λ p · n`, modulus `ω` of `p`, `p^0`).
 3. `B u = 0` in the classical sense of Lam–Lou Definition 1.1.1(2) on `∂Ω × (0, T]` with
    `u ∈ C^{1,0}(Ω̄ × (0, T])` (the set of Lam–Lou Corollary 1.2.4), instead of Húska's one-sided

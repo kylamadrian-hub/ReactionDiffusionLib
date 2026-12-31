@@ -43,7 +43,8 @@ man = {c["name"]: {"type_sha256": c["type_sha256"], "value_sha256": c["value_sha
 missing = sorted(set(now) - set(man))
 extra = sorted(set(man) - set(now))
 drift = sorted(n for n in set(now) & set(man) if now[n] != man[n])
-# PaperLib is vendored (vendor/PaperLib, copied unchanged): its README records the upstream commit.
+# PaperLib is vendored (vendor/PaperLib, copied unchanged except a documented rename): its README
+# records the upstream commit.
 readme = os.path.join("vendor", pins["library"], "README.md")
 head = next((line.split(":", 1)[1].strip() for line in open(readme, encoding="utf-8")
              if line.startswith("Upstream commit:")), "") if os.path.isfile(readme) else ""

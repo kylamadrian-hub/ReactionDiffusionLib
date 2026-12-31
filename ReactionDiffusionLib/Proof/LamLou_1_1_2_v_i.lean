@@ -1,0 +1,63 @@
+/-
+Copyright (c) 2026 Adrian Lam. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Adrian Lam
+-/
+module
+
+public import ReactionDiffusionLib.LamLou.Ch01.IsParabolicGenSubsolution
+import ReactionDiffusionLib.LamLou.Internal.Ch01Gen.Glue
+
+/-!
+# Provider of Lam–Lou, Remark 1.1.2(5), interior gluing of subsolutions
+
+Provider of the theorem `ReactionDiffusionLib.LamLou.lamlou_rem_1_1_2_v_i`. Exports
+`ReactionDiffusionLib.Proof.lamlou_rem_1_1_2_v_i` with exactly the type of that statement.
+
+Proof: write `A_i = O_i ∩ (Ω̄ × [0, T])`. Continuity on `Ω_T` follows from the strict
+inequalities on the seams (`Internal.Ch01Gen.continuousOn_glue`); the touching property needs only
+`u ≷ u_i` on `A_i` (`Internal.Ch01Gen.isTouchedBelow_glue`).
+
+## References
+
+* K.-Y. Lam and Y. Lou, *Introduction to Reaction-Diffusion Equations*, Springer 2022,
+  Remark 1.1.2(5), interior gluing of subsolutions, p. 5.
+-/
+
+public section
+
+namespace ReactionDiffusionLib.Proof
+
+open Set ReactionDiffusionLib.LamLou ReactionDiffusionLib.LamLou.Internal.Ch01Gen
+
+/-- **Lam–Lou, Remark 1.1.2(5), interior gluing of subsolutions** (provider). -/
+theorem lamlou_rem_1_1_2_v_i {N : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin N))} {T : ℝ}
+    {a : EuclideanSpace ℝ (Fin N) × ℝ → Matrix (Fin N) (Fin N) ℝ}
+    {b : EuclideanSpace ℝ (Fin N) × ℝ → EuclideanSpace ℝ (Fin N)}
+    {c : EuclideanSpace ℝ (Fin N) × ℝ → ℝ}
+    {f : EuclideanSpace ℝ (Fin N) × ℝ → ℝ → EuclideanSpace ℝ (Fin N) → ℝ}
+    {A₁ A₂ : Set (EuclideanSpace ℝ (Fin N) × ℝ)}
+    (hA₁ : ∃ O : Set (EuclideanSpace ℝ (Fin N) × ℝ), IsOpen O ∧ A₁ = O ∩ (closure Ω ×ˢ Icc 0 T))
+    (hA₂ : ∃ O : Set (EuclideanSpace ℝ (Fin N) × ℝ), IsOpen O ∧ A₂ = O ∩ (closure Ω ×ˢ Icc 0 T))
+    (hcover : (closure Ω ×ˢ Icc 0 T) ⊆ A₁ ∪ A₂) {u₁ u₂ : EuclideanSpace ℝ (Fin N) × ℝ → ℝ}
+    (hu₁_cont : ContinuousOn u₁ (closure A₁ ∩ (Ω ×ˢ Ioc 0 T)))
+    (hu₂_cont : ContinuousOn u₂ (closure A₂ ∩ (Ω ×ˢ Ioc 0 T)))
+    (hu₁ : IsParabolicGenSubsolution (A₁ ∩ (Ω ×ˢ Ioc 0 T)) a b c f u₁)
+    (hu₂ : IsParabolicGenSubsolution (A₂ ∩ (Ω ×ˢ Ioc 0 T)) a b c f u₂)
+    (hb₁ : ∀ X ∈ (closure A₁ \ A₁) ∩ A₂ ∩ (Ω ×ˢ Ioc 0 T),
+      u₁ X < u₂ X)
+    (hb₂ : ∀ X ∈ A₁ ∩ (closure A₂ \ A₂) ∩ (Ω ×ˢ Ioc 0 T),
+      u₂ X < u₁ X)
+    {u : EuclideanSpace ℝ (Fin N) × ℝ → ℝ} (hu₁₂ : ∀ X ∈ A₁ ∩ A₂, u X = max (u₁ X) (u₂ X))
+    (hu₁' : ∀ X ∈ A₁ \ A₂, u X = u₁ X) (hu₂' : ∀ X ∈ A₂ \ A₁, u X = u₂ X) :
+    ContinuousOn u (Ω ×ˢ Ioc 0 T) ∧
+      IsParabolicGenSubsolution (Ω ×ˢ Ioc 0 T) a b c f u := by
+  obtain ⟨O₁, hO₁, rfl⟩ := hA₁
+  obtain ⟨O₂, hO₂, rfl⟩ := hA₂
+  have hSK : Ω ×ˢ Ioc 0 T ⊆ closure Ω ×ˢ Icc 0 T := prod_mono subset_closure Ioc_subset_Icc_self
+  exact ⟨continuousOn_glue hO₁ hO₂ hcover hSK hu₁_cont hu₂_cont hb₁ hb₂ hu₁₂ hu₁' hu₂',
+    isTouchedBelow_glue hO₁ hO₂ hcover hSK hSK hu₁ hu₂ hu₁₂ hu₁' hu₂'⟩
+
+end ReactionDiffusionLib.Proof
+
+end

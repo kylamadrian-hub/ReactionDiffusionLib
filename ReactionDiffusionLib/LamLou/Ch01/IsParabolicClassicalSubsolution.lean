@@ -13,9 +13,9 @@ public import ReactionDiffusionLib.LamLou.Ch01.ParabolicOp
 # Classical subsolutions of `u_t + L u ≤ f(x, t, u, Du)` (Lam–Lou)
 
 K.-Y. Lam and Y. Lou, *Introduction to Reaction-Diffusion Equations*, Springer 2022, §1.1,
-Definition 1.1.1(1) (p. 4): "We say that `u ∈ C^{2,1}(Ω_T)` satisfies (1.5) `u_t + L u ≤ f(x, t, u,
-Du)` in `Ω_T` in the classical sense if the inequality is satisfied everywhere in `Ω_T`. In this
-case, we call `u` a classical subsolution of `u_t + L u = f` in `Ω_T`."
+Definition 1.1.1(1) (p. 4). In the book, `u ∈ C^{2,1}(Ω_T)` satisfies (1.5)
+`u_t + L u ≤ f(x, t, u, Du)` in `Ω_T` in the classical sense when the inequality holds at every
+point of `Ω_T`; such a `u` is called a classical subsolution of `u_t + L u = f` in `Ω_T`.
 
 ## Main definitions
 

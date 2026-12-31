@@ -11,11 +11,14 @@ formalized chapters of two textbooks, Gilbarg–Trudinger and Krylov, together w
 and parabolic oblique/Robin problems and the parabolic Sobolev embedding, and the bound
 `c⋆ < 2` on the minimal speed of Lotka–Volterra competition waves, the spreading theorems of
 Girardin–Lam for two competitors invading open space, the uniqueness theorems of Calvez–Lam for a
-constrained Hamilton–Jacobi equation, and the spreading theorems of Liu–Liu–Lam for two and three
-competitors with several fronts. Everything here is proved in Lean from
+constrained Hamilton–Jacobi equation, the spreading theorems of Liu–Liu–Lam for two and three
+competitors with several fronts, and the proved parts of the Lam–Lou book on reaction–diffusion
+equations (Chapters 1–3, parts of Chapters 4 and 5, Appendices B, C and E: maximum principles,
+principal eigenvalues, competition systems, the logistic equation).
+Everything here is proved in Lean from
 Mathlib, PaperLib and Tau Ceti; nothing is assumed.
 
-**Status:** 1,422 Lean files, 303,808 lines; no `sorry`, and every declaration
+**Status:** 2,222 Lean files, 438,439 lines; no `sorry`, and every declaration
 depends only on the standard axioms `propext`, `Classical.choice`, `Quot.sound`.
 
 **Overview pages:** [Lean formalizations](https://www.asc.ohio-state.edu/lam.184/lean.html) (all
@@ -34,6 +37,7 @@ dependencies and PDFs).
 7. [Spreading of two competitors into open space (Girardin–Lam)](#7-spreading-of-two-competitors-into-open-space-girardinlam)
 8. [Uniqueness for a constrained Hamilton–Jacobi equation (Calvez–Lam)](#8-uniqueness-for-a-constrained-hamiltonjacobi-equation-calvezlam)
 9. [Spreading of two and three competitors with several fronts (Liu–Liu–Lam)](#9-spreading-of-two-and-three-competitors-with-several-fronts-liuliulam)
+10. [The Lam–Lou book: maximum principles, principal eigenvalues and the logistic equation](#10-the-lamlou-book-maximum-principles-principal-eigenvalues-and-the-logistic-equation)
 
 ## How to read the main results
 
@@ -388,6 +392,47 @@ of speeds whose infimum or supremum they are. Most proofs follow routes differen
 papers' (folder README, "Proof routes"). A Palomar entry restating the eight theorems for
 Comparator is in [`Palomar/LiuLiuLam`](Palomar/LiuLiuLam).
 
+## 10. The Lam–Lou book: maximum principles, principal eigenvalues and the logistic equation
+
+Folder [`LamLou/`](ReactionDiffusionLib/LamLou) — K.-Y. Lam, Y. Lou, *Introduction to
+Reaction-Diffusion Equations: Theory and Applications to Spatial Ecology and Evolutionary
+Biology*, Springer, Cham, 2022 ([doi:10.1007/978-3-031-20422-7](https://doi.org/10.1007/978-3-031-20422-7)).
+The formalization of the book is a growing part of this library: each numbered result is a Lean
+statement, or several for results with several parts (hypotheses only weakened or encoded
+equivalently) in the namespace
+`ReactionDiffusionLib.LamLou`, and results are added as their proofs are finished. The
+[folder README](ReactionDiffusionLib/LamLou/README.md) lists all 129 statements with their Lean
+names and gives the status of the whole book.
+
+* **Chapter 1** (all numbered results of §§1.1–1.3): the maximum principle, comparison and Hopf
+  lemma for parabolic equations with oblique boundary conditions, generalized sub- and
+  supersolutions, the Harnack inequality (Theorem 1.2.6, in the uniform form of Húska (2006)),
+  Krylov–Safonov estimates, the Krein–Rutman theorem, and the principal eigenvalue of elliptic
+  oblique problems with its dependence on the diffusion rate.
+* **Chapter 2** (all of §§2.1–2.3): the principal eigenvalue of periodic-parabolic problems
+  (Theorem 2.1.1), its bounds, limits and monotonicity in the diffusion rate and the frequency
+  (§2.2), and two periodic competition systems in which the diffusion rates or the time scale
+  decide which species persists (Theorems 2.3.1, 2.3.2).
+* **Chapter 3** (all of §§3.1–3.3): maximum and comparison principles and the principal
+  eigenvalue for cooperative and competitive systems.
+* **Chapter 4** (in part): the Harnack inequality, decomposition and exponential separation of
+  Theorem 4.2.2, Remarks 4.2.3, 4.3.2, Lemma 4.3.1, Corollary 4.3.3.
+* **Chapter 5** (eleven statements): the dichotomy for the diffusive logistic equation
+  (Proposition 5.2.1, Theorem 5.2.2, Remark 5.2.3), persistence and extinction for a nonconstant
+  growth rate (Theorem 5.2.4), the limits of the positive equilibrium in the diffusion rate
+  (Theorem 5.2.5), total population versus total resource (Corollary 5.2.6), and Remark 5.1.3,
+  Propositions 5.1.6 (first part), 5.1.12, Corollary 5.1.9.
+* **Appendices**: §B.3 (Krein–Rutman, Theorems B.3.1, B.3.2, B.3.4), all of Appendix C
+  (subhomogeneous dynamics), §E.1 (abstract competition systems, discrete time); and statements
+  modelled on Húska (2006), Lemmas 3.1, 3.2, 3.5 and Propositions 3.6, 3.7.
+
+The proofs include interior parabolic Schauder estimates with constant and variable Hölder
+coefficients (`LamLou/Internal/ParabolicSchauder/`). Statements whose proofs are not finished
+(Theorems 4.1.2, 4.1.4, 4.3.4, the existence and uniqueness part of 4.2.2, Theorem 5.1.2, Propositions 5.1.6
+(second part), 5.1.8, 5.1.13) are not published. Corrections to the book are collected in the
+[errata](ReactionDiffusionLib/LamLou/lamlou_errata.pdf); those the Lean statements depend on are
+LL-E1–LL-E14 below.
+
 ## Layout
 
 All folders are under `ReactionDiffusionLib/`. Folders named `Internal/` hold the proofs; their
@@ -450,14 +495,15 @@ classes); see the record for the conventions.
 | `Papers/LiuLiuLam/` | spreading of two and three competitors with several fronts: I, Theorems 1.3–1.4 (`I.thm1_3`, `I.thm1_4`), II, Theorems 1.3 and 1.5 (`II.thm1_3`, `II.thm1_5`), III, Theorems 1.2, A, B, C (`III.thm1_2`, `III.thmA`, `III.thmB`, `III.thmC`); a [folder README](ReactionDiffusionLib/Papers/LiuLiuLam/README.md) with the statements and the dependency graph | Q. Liu, S. Liu, K.-Y. Lam, arXiv:1908.05025v2, arXiv:1908.05026v3, arXiv:1910.04217v2 (published in Discrete Contin. Dyn. Syst. 40 (2020); J. Differential Equations 303 (2021); J. Differential Equations 271 (2021)) |
 | `Spreading/` | the maximal and minimal spreading speeds of a density, as the sets `upperSpeedSet`, `lowerSpeedSet` | Hamel–Nadin (2012), Definition 1.2, as used in Liu–Liu–Lam III |
 | `Viscosity/` | viscosity sub- and supersolutions of `∂ₜu + F(t, x, Dₓu) = 0` for Hamiltonians measurable in `t`, and the Legendre transform, used by `Papers/CalvezLam/`; and viscosity solutions of the variational inequality `min{ρ − sρ' + d(ρ')² + R(s), ρ} = 0` in the speed variable (`IsSpeedVISolution`) | Lions–Perthame (1987), formulation (9); Calvez–Lam, Definition 13; Liu–Liu–Lam III, Definition 2.1 |
-| `Proof/` | one proof module per main theorem of the textbook folders, of `Competition/` and of `Papers/` (see "How the main statements are organised") | |
+| `Proof/` | one proof module per main theorem of the textbook folders, of `Competition/`, of `Papers/` and of `LamLou/` (see "How the main statements are organised") | |
 
-`LamLou/` contains the parts of the Lam–Lou book used by other projects (Chapter 1 definitions, Húska's Lemma 3.2, the Chapter 2–3 evolution and source-solution tools); the formalization of the whole book is a separate later release ([status and roadmap](ReactionDiffusionLib/LamLou/README.md)).
+`LamLou/` contains the proved parts of the Lam–Lou book (Chapters 1–3, parts of Chapters 4 and 5, Appendices B, C, E §E.1), statements modelled on Húska (2006), and the internal tools of their proofs; statements whose proofs are not finished are added later ([results, status and roadmap](ReactionDiffusionLib/LamLou/README.md)).
 
 ### How the main statements are organised
 
-Each main statement of the textbook folders, of `Competition/` and of `Papers/` is in
-its own file, with a docstring quoting the printed statement and listing every encoding choice and every difference from the print. The
+Each main statement of the textbook folders, of `Competition/`, of `Papers/` and of `LamLou/` is in
+its own file, with a docstring quoting the printed statement (for the Lam–Lou book, restating it,
+with short quotations) and listing every encoding choice and every difference from the print. The
 statement was fixed and reviewed against its source before its proof was written; its proof is a
 single line `by exact ReactionDiffusionLib.Proof.<name> …` that calls the proof module
 `ReactionDiffusionLib/Proof/<File>.lean`, which proves exactly the same type. The definitions
@@ -475,10 +521,10 @@ result](https://www.asc.ohio-state.edu/lam.184/gt.html).
 ## Errata and deviations
 
 [`docs/ERRATA-AND-DEVIATIONS.md`](docs/ERRATA-AND-DEVIATIONS.md) records where the Lean
-statements of the textbook and PDE-theory folders and of `Papers/` differ from the printed
-sources: six errata (Gilbarg–Trudinger 1, Girardin–Lam 1, Calvez–Lam 1, Liu–Liu–Lam 3) and 46
-deviations (Gilbarg–Trudinger 8, Krylov 7, Chen 5, Girardin–Lam 7, Calvez–Lam 5, Liu–Liu–Lam 10,
-own statements 4). The main items:
+statements of the textbook and PDE-theory folders, of `Papers/` and of `LamLou/` differ from the printed
+sources: 20 errata (Gilbarg–Trudinger 1, Girardin–Lam 1, Calvez–Lam 1, Liu–Liu–Lam 3,
+Lam–Lou 14) and 72 deviations (Gilbarg–Trudinger 8, Krylov 7, Chen 5, Girardin–Lam 7, Calvez–Lam 5,
+Liu–Liu–Lam 10, Lam–Lou 26, own statements 4). The main items:
 
 * **Dimension and domains.** Gilbarg–Trudinger's standing assumption `n ≥ 2` is replaced by
   `n ≥ 1`; domains need not be connected unless the statement needs it; symmetry of `aⁱʲ` is not
@@ -506,6 +552,14 @@ own statements 4). The main items:
   negative. The Lean statement includes it. In the proof of Lemma 3.12 the cap `(1 − a₂₁)/2`
   should be `1 − a₂₁`, and in Proposition A.4 the `sup` of display (A.2) should be `inf`; both
   are corrected in the Lean proof of Theorem A, which holds as stated.
+* **Lam–Lou (LL-E1–E14).** The corrections of the book's errata that the Lean statements depend
+  on, among them: regularity of the boundary coefficients in Theorem 1.3.6 and Corollary 1.2.4;
+  the spectral gap of Theorems 2.1.1 and 3.2.2 holds for the eigenvalues outside
+  `λ_1 + (2πi/T)ℤ`; the range of `ε` in Lemma 1.1.8 and the dependence of the constant in
+  Theorem 1.2.7; irreducibility on every time slice in Remark 3.1.3; added sign and regularity
+  conditions in Theorems 3.1.5, 3.3.1, 3.3.4 and Corollaries C.1.4, C.2.2; the boundary points in
+  Lemma C.1.2(3); `m` nonconstant in Corollary 5.2.6.
+  The full errata of the book are in `LamLou/lamlou_errata.pdf`.
 * **Proof routes.** Some proofs follow a different route from the book (for example the
   `L_p` estimate of Krylov's Theorem 4.3.8 (i) by a dissipativity argument); the statements are
   unaffected.
@@ -657,6 +711,16 @@ The results of `Papers/LiuLiuLam/`:
 * Q. Liu, S. Liu, K.-Y. Lam, *Stacked invasion waves in a competition–diffusion model with three
   species*, J. Differential Equations 271 (2021), 665–718, doi:10.1016/j.jde.2020.09.008,
   arXiv:1910.04217 (Theorems 1.2, A, B; Theorem C is in the arXiv version only).
+
+The results of `LamLou/`:
+
+* K.-Y. Lam, Y. Lou, *Introduction to Reaction-Diffusion Equations: Theory and Applications to
+  Spatial Ecology and Evolutionary Biology*, Lecture Notes on Mathematical Modelling in the Life
+  Sciences, Springer, Cham, 2022, doi:10.1007/978-3-031-20422-7 (Chapters 1–3; Chapter 4 in
+  part; Chapter 5, eleven statements; Appendices B §B.3, C, E §E.1);
+* J. Húska, *Harnack inequality and exponential separation for oblique derivative problems on
+  Lipschitz domains*, J. Differential Equations 226 (2006), 541–557 (Lemmas 3.1, 3.2, 3.5,
+  Propositions 3.6, 3.7, our statements modelled on them).
 
 The folder READMEs give the references for the other folders.
 

@@ -11,13 +11,12 @@ public import ReactionDiffusionLib.LamLou.Ch01.IsObliqueEigenvalue
 # The principal eigenvalue of (1.23) (Lam–Lou, Theorem 1.3.6)
 
 K.-Y. Lam and Y. Lou, *Introduction to Reaction-Diffusion Equations*, Springer 2022, Theorem
-1.3.6 (p. 15): "the elliptic eigenvalue problem (1.23) `L φ = μ φ` in `Ω`, `B φ = 0` on `∂Ω`
-has a principal eigenvalue `μ_1`, in the sense that
-1. `μ_1 ∈ ℝ` is a simple eigenvalue of (1.23).
-2. `μ_1 < inf Re μ`, where the infimum is taken over all eigenvalues `μ` of (1.23) which are
-   distinct from `μ_1`.
-3. The eigenfunction `φ_1(x)` corresponding to `μ_1` can be chosen such that `φ_1 > 0` in `Ω̄`.
-4. If `μ` is an eigenvalue of (2.1) with a nonnegative eigenfunction, then `μ = μ_1`."
+1.3.6 (p. 15): the elliptic eigenvalue problem (1.23), `L φ = μ φ` in `Ω`, `B φ = 0` on `∂Ω`,
+has a principal eigenvalue `μ_1`, meaning:
+1. `μ_1` is a real, simple eigenvalue of (1.23);
+2. `μ_1 < inf Re μ`, the infimum over the eigenvalues `μ ≠ μ_1` of (1.23);
+3. an eigenfunction `φ_1` for `μ_1` can be chosen with `φ_1 > 0` in `Ω̄`;
+4. an eigenvalue `μ` of "(2.1)" with a nonnegative eigenfunction equals `μ_1`.
 
 ## Main definitions
 

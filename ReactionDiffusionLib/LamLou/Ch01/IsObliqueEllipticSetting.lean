@@ -13,12 +13,12 @@ public import PaperLib.Analysis.ParabolicEllipticSchauder.DefiningBoundary
 # The standing setting of Lam–Lou, Chapter 1, for elliptic operators
 
 K.-Y. Lam and Y. Lou, *Introduction to Reaction-Diffusion Equations*, Springer 2022, §1.1
-(pp. 3–4), with coefficients independent of time (as in §1.3): "Let `Ω` be a bounded domain in
-`ℝ^N` with smooth boundary `∂Ω`, and let `n = (n_i)` be the unit outward normal vector on `∂Ω`."
+(pp. 3–4), with coefficients independent of time (as in §1.3): `Ω` is a bounded domain in `ℝ^N`
+with smooth boundary `∂Ω`, and `n = (n_i)` is the unit outward normal on `∂Ω`.
 The operator is `L u = −a_{ij} D_{ij} u − b_i D_i u − c u` (1.1), the boundary operator is
-`B u = p_i D_i u + p_0 u` (1.2), "for each `i`, `p_i` satisfies `p_i n_i > 0` and `p_0 ≥ 0` on
-`∂Ω`"; "we assume `a_{ij}, b_i, c ∈ C^0(Ω̄_T)` and the uniform ellipticity condition; i.e. there
-exists some constant `λ_0 > 0` such that `λ_0 |ξ|² ≤ a_{ij} ξ_i ξ_j` for all `ξ ∈ ℝ^N`" (1.3).
+`B u = p_i D_i u + p_0 u` (1.2), with "`p_i n_i > 0` and `p_0 ≥ 0` on `∂Ω`"; the coefficients
+satisfy `a_{ij}, b_i, c ∈ C^0(Ω̄_T)` and uniform ellipticity (1.3): for some constant
+`λ_0 > 0`, `λ_0 |ξ|² ≤ a_{ij} ξ_i ξ_j` for all `ξ ∈ ℝ^N`.
 
 ## Main definitions
 

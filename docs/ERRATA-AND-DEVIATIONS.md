@@ -2,7 +2,7 @@
 
 This record lists where the Lean statements of the folders `GilbargTrudinger/`, `Krylov/`,
 `ParabolicEmbedding/`, `ObliqueProblem/`, `ParabolicOblique/`, `EllipticOblique/`,
-`Papers/GirardinLam/`, `Papers/CalvezLam/`, `Papers/LiuLiuLam/` and `Viscosity/` differ from the printed sources, and why. An **erratum** is a printed
+`Papers/GirardinLam/`, `Papers/CalvezLam/`, `Papers/LiuLiuLam/`, `Viscosity/` and `LamLou/` differ from the printed sources, and why. An **erratum** is a printed
 statement that is false as written; it is listed only when the evidence is a counterexample.
 Everything else, including conventions that the source fixes elsewhere (a standing assumption, a
 normalisation stated in a proof) and different proof routes, is a **deviation**. A missing argument
@@ -10,7 +10,8 @@ that the formalization supplies for a true step is a deviation (proof supplement
 For Liu–Liu–Lam III the record also lists as errata a wrong constant in a proof and a misprint in
 a proposition used in a proof, which the formal proof corrects (LLL-E2, LLL-E3); they affect no
 theorem. Locations are printed page numbers of the pinned editions (for Girardin–Lam, of the
-journal version; for Calvez–Lam, of arXiv:1809.05317v1; for Liu–Liu–Lam, of the arXiv versions):
+journal version; for Calvez–Lam, of arXiv:1809.05317v1; for Liu–Liu–Lam, of the arXiv versions;
+for Lam–Lou, of the Springer edition):
 
 * GT: D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
   reprint of the 1998 edition, Classics in Mathematics, Springer, 2001;
@@ -28,12 +29,15 @@ journal version; for Calvez–Lam, of arXiv:1809.05317v1; for Liu–Liu–Lam, o
   (2020), 3683–3714); *… II: exponentially decaying initial data*, arXiv:1908.05026v3
   (J. Differential Equations 303 (2021), 407–455); *Stacked invasion waves in a
   competition–diffusion model with three species*, arXiv:1910.04217v2 (J. Differential Equations
-  271 (2021), 665–718; this version omits Theorem C).
+  271 (2021), 665–718; this version omits Theorem C);
+* Lam–Lou: K.-Y. Lam, Y. Lou, *Introduction to Reaction-Diffusion Equations: Theory and
+  Applications to Spatial Ecology and Evolutionary Biology*, Lecture Notes on Mathematical
+  Modelling in the Life Sciences, Springer, Cham, 2022.
 
 Entries are counted once even when they recur in several statements. Every main theorem of
 these folders is proved from Mathlib, PaperLib and Tau Ceti with the axioms `propext`,
-`Classical.choice`, `Quot.sound` only; the only erratum that affects a main theorem is LLL-E1,
-and the Lean statement includes the corrected hypothesis.
+`Classical.choice`, `Quot.sound` only; the errata that affect a main theorem are LLL-E1 and
+LL-E1–LL-E14, and the Lean statements include the corrections.
 
 | Source | Errata | Deviations |
 | --- | --- | --- |
@@ -43,8 +47,9 @@ and the Lean statement includes the corrected hypothesis.
 | Girardin–Lam | 1 | 7 |
 | Calvez–Lam | 1 | 5 |
 | Liu–Liu–Lam | 3 | 10 |
+| Lam–Lou (incl. statements modelled on Húska 2006) | 14 | 26 |
 | Own statements (`ObliqueProblem/`, `ParabolicOblique/`, `EllipticOblique/`, whole-space embedding) | — | 4 |
-| **Total** | **6** | **46** |
+| **Total** | **20** | **72** |
 
 ## Gilbarg–Trudinger
 
@@ -509,6 +514,542 @@ LLL-E2 and LLL-E3 concern a proof and a proposition used in a proof; no theorem 
     not follow from lower semicontinuity of `w_{3,*}` alone). The geometric optics arguments of I,
     §3 (Evans–Souganidis) are not used.
 
+## Lam–Lou
+
+Folder `LamLou/` (namespace `ReactionDiffusionLib.LamLou`): K.-Y. Lam, Y. Lou, *Introduction to
+Reaction-Diffusion Equations: Theory and Applications to Spatial Ecology and Evolutionary Biology*,
+Springer, Cham, 2022. This release contains:
+
+* Chapter 1: Remarks 1.1.2 (items 2–5), 1.1.4, Theorems 1.1.3, 1.1.7, 1.1.9, Lemmas 1.1.6,
+  1.1.8; Corollaries 1.2.1, 1.2.4, 1.2.8, Remark 1.2.3, Theorems 1.2.5–1.2.7; Theorems 1.3.3,
+  1.3.4, 1.3.6, Lemmas 1.3.5, 1.3.9, 1.3.12–1.3.14, 1.3.20, Remarks 1.3.7, 1.3.8, 1.3.11, 1.3.18,
+  Corollary 1.3.10 and Propositions 1.3.15–1.3.17, 1.3.19 (Corollary 1.2.1 and Remark 1.1.2(2)
+  under the Lean names `lamlou_cor_1_2_1_v2`, `lamlou_rem_1_1_2_ii_v2`);
+* Chapter 2: Theorem 2.1.1, all numbered results of §2.2 with mathematical content (Lemmas 2.2.1,
+  2.2.5, 2.2.8, 2.2.10, 2.2.14, Remarks 2.2.2–2.2.4, 2.2.6, 2.2.9, 2.2.12, 2.2.15, Corollary
+  2.2.11, Theorem 2.2.13) and Theorems 2.3.1, 2.3.2;
+* Chapter 3: Theorems 3.1.2, 3.1.4, 3.1.5, Remark 3.1.3; Theorems 3.2.1, 3.2.2, 3.2.4–3.2.6,
+  3.2.8, Remarks 3.2.3, 3.2.7, Lemmas 3.2.9, 3.2.10, Corollary 3.2.11; Theorems 3.3.1–3.3.4;
+* Chapter 4: Theorem 4.2.2 (assertions 1–3), Remark 4.2.3, Lemma 4.3.1, Remark 4.3.2 and
+  Corollary 4.3.3;
+* Chapter 5: Remark 5.1.3, Proposition 5.1.6 (first part), Corollary 5.1.9, Propositions 5.1.12,
+  5.2.1, Theorems 5.2.2, 5.2.4, 5.2.5, Remark 5.2.3 and Corollary 5.2.6;
+* Appendix B: Theorems B.3.1, B.3.2, B.3.4; Appendix C: Lemma C.1.2, Theorems C.1.3, C.2.1,
+  Corollaries C.1.4, C.1.5, C.2.2, C.2.3; Appendix E, §E.1: Lemmas E.1.4, E.1.5 (first half),
+  E.1.11, E.1.14, Theorems E.1.7, E.1.15–E.1.17, Corollaries E.1.8, E.1.10, E.1.18 and
+  Proposition E.1.9;
+* statements modelled on J. Húska, J. Differential Equations 226 (2006) 541–557 (Lemmas 3.1,
+  3.2, 3.5, Propositions 3.6, 3.7), used in the proofs of the Harnack inequalities of §1.2.
+
+Not in this release: Theorems 4.1.2, 4.1.4, the existence and uniqueness part of Theorem 4.2.2,
+Theorem 4.3.4, Theorem 5.1.2 and Propositions 5.1.6 (second part), 5.1.8, 5.1.13. Locations are
+printed page numbers of the book. The errata of the book (corrections to statements, to proofs, and
+typos) are in [`LamLou/lamlou_errata.pdf`](../ReactionDiffusionLib/LamLou/lamlou_errata.pdf); this section lists
+only the corrections that a Lean statement of this release depends on, and the deliberate
+differences of encoding. Where a Lean proof takes a different route from the book's, the statement
+is unaffected; the results the book quotes from the literature without proof (Remarks 2.2.3,
+2.2.12, 2.2.15) are proved in Lean.
+
+### Errata
+
+1. **LL-E1. Theorem 1.3.6, p. 15, Remarks 1.3.7, 1.3.8 (setting pp. 3–4): regularity of the
+   boundary coefficients.**
+   Chapter 1 states no regularity for the coefficients `p^i`, `p^0` of the boundary operator
+   `B u = p^i D_i u + p^0 u`, and some regularity is needed. Evidence: let `p = n` and let `p^0`
+   be the indicator function of an arc of `∂Ω`. A positive principal eigenfunction `φ_1` lies in
+   `W^{2,p}(Ω)` for all `p < ∞`, hence in `C^1(Ω̄)`, and `B φ_1 = 0` would force
+   `p^0 = −∂_n φ_1 / φ_1` to be continuous on `∂Ω`. *Correction* (as in the errata): assume `p^i`,
+   `p^0` Lipschitz on `∂Ω`. The Lean statement `lamlou_thm_1_3_6` assumes `p` and `p^0` Lipschitz
+   on `∂Ω`, the regularity under which the `W^{2,p}` theory of oblique problems used in the proof
+   (p. 16) is available in this library (`EllipticOblique.elliptic_obliqueRobin_W2p`). Remarks
+   1.3.7 (p. 15) and 1.3.8 (p. 16), which restate the conclusion of Theorem 1.3.6, carry the same
+   assumption (`lamlou_rem_1_3_7`, `lamlou_rem_1_3_8`); for the elliptic systems of Chapter 3 see
+   LL-D22.
+
+2. **LL-E2. Theorem 2.1.1, item 2, p. 33, Theorem 3.2.2, item 2, and Remark 3.2.3, p. 63: the
+   spectral gap.** Printed: "`λ_1 < inf_{λ≠λ_1} Re λ`,
+   where the infimum is taken over all eigenvalues `λ` of (2.1) which are distinct from `λ_1`".
+   Evidence: if `(λ_1, φ_1)` is the principal eigenpair, then for every `k ∈ ℤ`,
+   `λ_1 + 2πik/T` is an eigenvalue of (2.1) with the eigenfunction `e^{2πikt/T} φ_1`; its real part
+   is `λ_1`, so the infimum equals `λ_1`. *Correction* (as in the errata): every eigenvalue with
+   `Re λ = λ_1` is of the form `λ_1 + 2πik/T`, `k ∈ ℤ`, and `λ_1 < inf Re λ` over the eigenvalues
+   `λ ∉ λ_1 + (2πi/T)ℤ`. The Lean definition `IsPeriodicParabolicPrincipalEigenvalue` (item 2)
+   asks for `δ > 0` with `λ_1 + δ ≤ Re μ` for every eigenvalue `μ ∉ λ_1 + (2πi/T)ℤ`, which
+   contains both parts of the correction; it is the conclusion of `lamlou_thm_2_1_1` and the
+   meaning of "the principal eigenvalue `λ_1`" in §§2.2–2.3. The same correction applies to the
+   periodic-parabolic systems (3.9) (eigenfunctions `e^{2πimt/T} φ`, `m ∈ ℤ`): in Theorem 3.2.2
+   and Remark 3.2.3 (`lamlou_thm_3_2_2`, `lamlou_rem_3_2_3`),
+   `IsPeriodicParabolicSystemPrincipalEigenvalue` states the gap for the eigenvalues outside `λ_1 + (2πi/T)ℤ`, and item 2 of Theorem 3.3.3
+   (pp. 69–70, `lamlou_thm_3_3_3`) is stated in the same way.
+
+3. **LL-E3. Corollary 5.2.6, (5.24), p. 105: `m` must be nonconstant.** Printed: "Suppose that `m`
+   is nonnegative and not identically zero. Then for all `d > 0` it holds that
+   `∫_Ω θ_d dx > ∫_Ω m dx = lim_{d→0+} ∫_Ω θ_d dx = lim_{d→∞} ∫_Ω θ_d dx`." Evidence: for a
+   constant `m ≡ k > 0`, the positive equilibrium of (5.11) is `θ_d ≡ k` for every `d > 0`, so
+   `∫_Ω θ_d = ∫_Ω m` and the strict inequality fails. *Correction* (as in the errata): assume in addition that `m` is
+   nonconstant (the setting of Theorem 5.2.4). The Lean statement `lamlou_cor_5_2_6` has the
+   hypothesis `m x ≠ m y` for some `x, y ∈ Ω`.
+
+4. **LL-E4. Lemma 1.1.8, p. 8: the range of `ε`.** Printed: the constant `κ`, determined by `R`,
+   `α` and the operator, serves every `0 < ε < 1`. Evidence (as in the errata): `N = 1`,
+   `R = α = 1`, `L = −∂_{xx}`; let `φ_ε = 1` on `[−ε, ε]`, linear down to `0` at `±1`, and
+   `u = h w` with `w_t = w_{xx}` in `Q`, `w(±1, t) = 0`, `w(x, −1) = φ_ε(x)`. Then `u ≥ h` on
+   `{|x| < ε, t = −1}`, but `u(0, 0) ≤ 0.108 h` for every `ε < 1` (comparison with the solution
+   for the initial value `1`), so the lower bound of the conclusion fails for `ε` close to `1`.
+   *Correction* (as in the errata): `0 < ε ≤ 1/2` (more generally `0 < ε ≤ ε_0 < 1`, with `κ`
+   depending also on `ε_0`); Step 4 of the proof of Theorem 1.1.9 uses one fixed `ε`. The Lean
+   statement `lamlou_lem_1_1_8` assumes `0 < ε ≤ 1/2`, with `κ` chosen after `R`, `α` and the
+   operator and uniform in `u`, `h`, `ε`. For the sign of `ũ_t + L ũ` see LL-D16.
+
+5. **LL-E5. Corollary 1.2.4, second part, p. 11: regularity of the boundary coefficients.** As for
+   Theorem 1.3.6 (LL-E1), the `L^p` estimates up to the boundary that give
+   `u_∞ ∈ W^{2,p}(Ω)` need regularity of `p^i`, `p^0` beyond continuity. Evidence (as in the
+   errata): `N = 2`, `Ω` the unit disc, `L = −Δ`, `p = n`; fix `α ∈ (0, 1)` and a positive
+   `ψ ∈ C^α(∂Ω)` with `ψ ∉ C^β(∂Ω)` for `β > α`, let `U ≥ 1` solve `−ΔU = k` in `Ω`,
+   `n · ∇U = −ψ` on `∂Ω` (`k = (1/π) ∫_{∂Ω} ψ`), and set `p^0 = ψ/U`,
+   `f(x, s) = U(x) − s + ks/U(x)`. Then `u = (1 − e^{−t}) U` is a bounded classical solution with
+   `B u = 0`, `u_0 ≡ 0` is a subequilibrium and `u_∞ = U`, but `U ∈ W^{2,q}(Ω)` with
+   `q > 2/(1 − α)` would give `ψ ∈ C^{1−2/q}(∂Ω)`. *Correction* (as in the errata): assume
+   `p^i, p^0 ∈ C^1(∂Ω)` in the second part. The Lean statement `lamlou_cor_1_2_4_ii` assumes that
+   `p` and `p^0` agree on `∂Ω` with `C^1` functions on `ℝ^N` (equivalent to `C^1` on the compact
+   smooth hypersurface `∂Ω`).
+
+6. **LL-E6. Theorem 1.2.7, p. 13: the constant depends on an upper bound of the radius.** Printed:
+   "there is a constant `C` determined only by `p`, `r` and bounds of the coefficients",
+   independent of `R`. Evidence (as in the errata): with `a^{ij} = δ_{ij}`, `b = 0`, `f = 0`, a
+   nonzero constant `c` and `u = e^{Λ(t − t_0)}` with `Λ` chosen so that `u_t + L u = 0`, the
+   supremum of `u` over `Q(X_0, rR)` is `1`, while `(R^{−N−2} ∫_{Q(X_0, R)} u^p)^{1/p} → 0` as
+   `R → ∞`. *Correction* (as in the errata): `C` is determined by `p`, `r`, an upper bound `R_0`
+   of `R` and bounds of the coefficients (by scaling, one `C` serves all `R ≤ R_0`). The Lean
+   statement `lamlou_thm_1_2_7` chooses `C` after `p`, `r`, an ellipticity constant, a bound of
+   the coefficients and `R_0`, uniformly in `R ∈ (0, R_0]`, `X_0`, the coefficients, `f` and `u`.
+
+7. **LL-E7. Lemma 1.3.9, p. 18: corner points.** Write `Γ_1 = (∂Ω') ∩ (∂Ω)` and
+   `Γ_2 = (∂Ω') ∩ Ω`. Printed second alternative: "`u < 0` in `Ω' ∪ Γ_1`". Evidence (as in the
+   errata): `N = 2`, `Ω` the unit disc centred at `(0, 1)`, `L = −Δ`, `p = n`, `p^0 = 0`,
+   `Ω' = {(x, y) : y > |x|, y < 1/2}`, so that `Γ_1 = {0}`; `w ≡ 1` and `u = x² − y²` satisfy all
+   hypotheses and `u < 0` in `Ω'`, but `u(0) = 0`. The Hopf lemma is not available at points where
+   `Γ_1` meets the closure of `Γ_2`. *Correction* (as in the errata): the strict inequality holds
+   away from these corner points. The Lean statement `lamlou_lem_1_3_9` states it on
+   `Ω' ∪ (Γ_1 \ closure Γ_2)`; the first alternative and the hypotheses are as printed.
+
+8. **LL-E8. Corollary 1.3.10, p. 19: the third alternative.** Printed: "`u ≡ kw` in `Ω`, and
+   equalities hold in (1.33) in the classical sense". Evidence (as in the errata): with merely
+   continuous coefficients a generalized solution need not be `C^2`; on the unit disc with
+   `L = −Δ − c` and the Neumann condition, `w = 1 + v` with `v` a sum of rescaled bumps
+   accumulating at `0` (`D^2 v` bounded but discontinuous at `0`) and `c = −Δv/(1 + v)` is a
+   generalized solution, and `u = w` satisfies the hypotheses, but `w ∉ C^2` near `0`.
+   *Correction* (as in the errata): "`u ≡ kw` in `Ω` for some `k > 0`, and equalities hold in
+   (1.33) in the generalized sense". The Lean statement `lamlou_cor_1_3_10` gives `k > 0` with
+   `u = kw` in `Ω` and `w` also a generalized subsolution of (1.33) with right side `0`.
+
+9. **LL-E9. Remark 3.1.3, p. 60: time-dependent coupling.** Printed: the condition
+   `inf_{Ω_T} c_{kℓ} > 0` (`k ≠ ℓ`) of Theorem 3.1.2 may be replaced by `c_{kℓ} ≥ 0` together with
+   irreducibility of the matrix `(sup_{Ω_T} c_{kℓ})`. Evidence (as in the errata): `K = 2`,
+   `T = 1`, `L_k = −Δ`, `B_k = n · ∇`, `c_{11} = c_{22} = 0`, `c_{12} = (t − 1/2)^+`,
+   `c_{21} = 1`, and the spatially constant functions `u_2 = −1 − t`, `u_1 = 0` for `t ≤ 1/2`,
+   `u_1 = −∫_{1/2}^t (s − 1/2)(1 + s) ds` for `t > 1/2`: hypotheses 1–3 of Theorem 3.1.2 hold with
+   `k_0 = 1`, `t_0 = 1/2` and `(sup_{Ω_T} c_{kℓ})` is irreducible, but `u_2 ≢ 0` in
+   `Ω × (0, 1/2]`. *Correction* (as in the errata): irreducibility of `(sup_{x∈Ω} c_{kℓ}(x, t))`
+   for every `t ∈ (0, T]`; for coefficients independent of `t` the two conditions agree. The Lean
+   statement `lamlou_rem_3_1_3` assumes the corrected condition.
+
+10. **LL-E10. Theorem 3.1.5, pp. 61–62: regularity of `f_k`.** The statement assumes no regularity
+    of `f_k` in `u`, and the proof uses `D_ℓ f_k`. Evidence (as in the errata): for `K = 1`,
+    `f(u) = √|u|` and the Neumann condition, `u = t²/4` and `v ≡ 0` are classical solutions with
+    `u(·, 0) = v(·, 0)`, but `u > v` for `t > 0`. *Correction* (as in the errata): `f_k`
+    differentiable in `u`, with `D_u f_k` continuous on `Ω̄_T × ℝ^K`. The Lean statement
+    `lamlou_thm_3_1_5` assumes this; Theorem 3.3.4 (p. 70), whose proof uses Theorem 3.1.5, is
+    stated with `f_k` differentiable in `(u, v)` with continuous derivative on `Ω̄_T × ℝ²`
+    (`lamlou_thm_3_3_4_i`, `lamlou_thm_3_3_4_ii`).
+
+11. **LL-E11. Theorem 3.3.1, last part, p. 69: the sign of `c_{12}`, `c_{21}`.** Printed: "Assuming
+    in addition that both `c_{12}, c_{21}` are nonnegative and nontrivial", `min{−u(x_0, t_0),
+    v(x_0, t_0)} = 0` gives `u ≡ v ≡ 0` in `Ω × [0, t_0]`. Evidence (as in the errata): the
+    added assumption contradicts the standing condition `c_{12}, c_{21} ≤ 0`, and the reading
+    "nonpositive and nontrivial" is still not enough: the conclusion can fail if `c_{21} < 0`
+    only for small `t`. *Correction* (as in the errata): `c_{12} < 0` and `c_{21} < 0` at every
+    point of `Ω_T`. The Lean statement `lamlou_thm_3_3_1_ii` assumes this.
+
+12. **LL-E12. Theorem 3.3.4, second part, p. 70: a sign condition on the solutions.** Printed: if
+    moreover `∂_v f_1 < 0` and `∂_u f_2 < 0` in `Ω_T × [0, ∞) × [0, ∞)`, then (3.23) with
+    `(u_1, v_1) ≢ (u_2, v_2)` in `Ω × {0}` gives the strict comparison. Evidence (as in the
+    errata): with `f_k` constant on `(−∞, −1]²` in `(u, v)`, negative constant solutions with
+    `u_1 = u_2`, `v_1 ≠ v_2` satisfy the hypotheses, but `u_1 < u_2` fails. *Correction* (as in
+    the errata): assume in addition `u_1 ≥ 0` and `v_2 ≥ 0` in `Ω_T`. The Lean statement
+    `lamlou_thm_3_3_4_ii` assumes this.
+
+13. **LL-E13. Lemma C.1.2, assertion 3, p. 274.** Printed: "`f(x) >_K S(x)` for all
+    `x ∈ C \ {0}`"; (S3) is only assumed on `C ∩ Int K`. Evidence (as in the errata): `X = ℝ²`,
+    `K = C = ℝ²_+`, `S(x, y) = (x/4 + y/(1 + y))(1, 1)`, `f(x, y) = (x/4 + y)(1, 1)`; `S`
+    satisfies (S1)–(S4), but `f(1, 0) = S(1, 0)`. *Correction* (as in the errata): (a)
+    `f(x) >_K S(x)` for `x ∈ C ∩ Int K`; (b) `f(x) ≥_K S(x)` for `x ∈ C`. The Lean statement
+    `lamlou_lem_C_1_2` has assertions (3a) and (3b).
+
+14. **LL-E14. Remark C.1.1 and Corollaries C.1.4, C.2.2, pp. 274–275, 277: the derivative at `0`.**
+    Since `S` is defined only on `C`, its Fréchet derivative at `0` is determined only on `C − C`;
+    if `C` is not total, "`DS(0)`" is not unique and the dichotomy can fail for some choice of it.
+    Evidence (as in the errata): `X = ℝ²`, `K = ℝ²_+`, `C = {t(1, 1) : t ≥ 0}`,
+    `S(t(1, 1)) = (t/(2(1 + t)))(1, 1)`; `S` satisfies (S1)–(S3), (S5) and `S^n(x) → 0` on `C`,
+    while `L_1 = I/2` and `L_2` with `L_2(1, 1) = (1, 1)/2`, `L_2(1, −1) = 2(1, −1)` are both
+    derivatives of `S` at `0` within `C`, with `r(L_1) = 1/2` and `r(L_2) = 2`. The compactness of
+    `DS(0)` claimed in Remark C.1.1 also uses a decomposition available when `C − C = X`.
+    *Correction* (as in the errata): assertion 1 for every derivative `L` within `C`; assertion 2
+    for `C` total and `L` compact. The Lean statements `lamlou_cor_C_1_4`, `lamlou_cor_C_2_2` take
+    the derivative within `C` and assume `IsTotalCone C` and `IsCompactOperator L` in assertion 2;
+    both hold when `C − C = X`, e.g. `C = K`.
+
+### Deviations
+
+1. **LL-D1. Principal eigenvalues as data.** Where a statement is about "the principal eigenvalue"
+   (`μ_1` of (1.37), (2.11), (5.8), (5.12); `λ_1` of (2.4); `λ(d, c)`, `λ(τ)`), the Lean statement
+   takes it as a hypothesis (`IsObliquePrincipalEigenvalue`, `IsPeriodicParabolicPrincipalEigenvalue`);
+   it exists by Theorems 1.3.6 and 2.1.1 and is unique by item 4. A principal eigenvalue "as a
+   function of `d`" (resp. `τ`) is any function whose value at each `d > 0` (resp. `τ > 0`) is the
+   principal eigenvalue there; `d → 0` is `d → 0+`. "Smooth" in Proposition 1.3.15 (p. 20) is
+   `C^∞` on `(0, ∞)`; derivatives `∂_d λ(d_1, c) < 0` (Corollary 2.2.11, p. 44) and `λ'(τ) > 0`
+   (Theorem 2.2.13, p. 45) include differentiability at the point. "The smallest eigenvalue of
+   (2.11)" (Lemma 2.2.5, p. 39; Remarks 2.2.6, 2.2.15) is its principal eigenvalue (the problem is
+   self-adjoint).
+
+2. **LL-D2. Eigenvalue problems (Theorems 1.3.4, 1.3.6, 2.1.1).** Eigenfunctions are strong
+   solutions (in `W^{2,p}(Ω)`, resp. `W^{2,1}_p(Ω_T)`, for all `p > 1`, p. 14, p. 33); complex
+   eigenvalues and eigenfunctions are encoded through real and imaginary parts. "Simple
+   eigenvalue" is read as algebraically simple (Remark B.3.3): every real eigenfunction is a
+   multiple of the positive one, and the generalized eigenvalue equation with right side `φ_1` has
+   no solution. In item 4, an eigenvalue with a nonnegative, nontrivial eigenfunction is real.
+   Theorem 1.3.4 (p. 14): assertion 1 is stated for `X ≠ {0}` (for `X = {0}`, `r(T) = 0`).
+
+3. **LL-D3. Theorem 2.1.1 (p. 33): regularity of `p`, `p^0` in time.** The book assumes the
+   coefficients `T`-periodic and continuous. The Lean statement assumes in addition `p`, `p^0`
+   Lipschitz in `x` and Hölder of some order `θ ∈ (1/2, 1]` in `t` on `∂Ω × ℝ`, the regularity under
+   which the parabolic `L^p` theory of oblique problems used in the proof (p. 34) is available in
+   this library (`ParabolicOblique.parabolic_obliqueRobin_ivp`). The statements of §§2.2–2.3 take
+   the principal eigenvalue as a hypothesis (LL-D1) and do not carry this assumption.
+
+4. **LL-D4. Theorem 1.2.6 (Harnack principle, p. 12).** The Lean statement is the uniform form of
+   its source, J. Húska (2006), Theorem 2.5: "`C` depending on `δ_0` among other things, but
+   independent of `T`" is encoded with `C` chosen after `δ_0`, an ellipticity constant, a bound of
+   `|a^{ij}|, |b|, |c|`, an obliqueness constant `κ` (`p · n ≥ κ|p|`, `|p| ≥ κ`) with
+   `p^0 ≤ Λ p · n`, and a modulus of continuity of `p`, `p^0`; `C` is uniform in `T ≥ δ_0`, in the
+   operator within these bounds, and in `u`. The condition `B u = 0` is invariant under
+   multiplying `(p, p^0)` by a positive function, so the normalisation `|p| ≥ κ` is no loss of
+   generality. The solution class `W^{2,1}_{N+1,loc} ∩ C^{0,1}(Ω̄_T)` is read as
+   `W^{2,1}_{N+1,loc} ∩ C^{1,0}(Ω̄_T)`, the regularity under which `B u = 0` holds in the classical
+   sense (Definition 1.1.1(2); a misprint corrected in the errata).
+
+5. **LL-D5. Statements modelled on Húska (2006), Lemmas 3.1, 3.2, 3.5 and Propositions 3.6, 3.7
+   (pp. 548–553).** These are our own statements, in the conventions of the book (`u_t + L u` with
+   `L = −a^{ij}D_{ij} − b^i D_i − c`, `B = p · D + p^0`, so Húska's `−u_t + L u` and `M = −B`
+   change sign). Differences from the printed statements: `Ω` is a bounded connected domain with
+   smooth boundary (the setting of the book) instead of a Lipschitz domain, and is fixed before
+   the constants; obliqueness is assumed in the form of LL-D4; the boundary condition is classical
+   (spatial gradient continuous up to the boundary) instead of Húska's one-sided difference
+   quotient; the coefficients are bounded, measurable and uniformly elliptic, with no continuity;
+   `L^∞` norms and suprema are written as pointwise bounds. In Lemma 3.5 the boundary inequality
+   is assumed on the open time interval only, the restriction `r < √t_0/4` is dropped, and `C_2`
+   is uniform in `r ≤ r_1`. In Proposition 3.7 the restrictions `δ ≤ T`, `δ ≤ r_0/2` are dropped
+   and only the interior equation is assumed (no boundary condition). In Lemma 3.2 (p. 548; one
+   statement per sentence, `huska_lem_3_2_nonneg`, `huska_lem_3_2_pos`) `B u = 0` holds
+   classically with `u ∈ C^{1,0}(Ω̄ × (0, T])`, and `u(·, 0) ≢ 0` is `u(x, 0) ≠ 0` for some
+   `x ∈ Ω`. In Proposition 3.6 (p. 552) obliqueness and the boundary inequality are assumed only
+   on the local boundary piece over the open time interval, with `p`, `p^0` replaced by their
+   products with the indicator function of `∂Ω × ℝ`, and the spatial gradient of `v` continuous up
+   to the closure of the local cylinder; `r_1` depends only on `Ω` and the obliqueness data, the
+   exponent `q` and `C_3` are uniform in `r ≤ r_1`, the restriction `r < √t_0/4` is dropped, and the
+   infimum is written as a bound at every point.
+
+6. **LL-D6. Classical and generalized senses (Definitions 1.1.1, 1.2.2 and Remark 1.1.2,
+   pp. 4–5, 10).** In the generalized sense the touching function `ũ ∈ C^{2,1}(Ū)` (resp.
+   `θ̃ ∈ C^2`) is a function of class `C^{2,1}` (resp. `C^2`) on an open neighbourhood of the point
+   in `ℝ^N × ℝ` (resp. `ℝ^N`), touching on its intersection with `Ω̄_T` (resp. `Ω̄`); the interior
+   and boundary halves are separate predicates, the continuity `u ∈ C(Ω̄_T)` is assumed separately
+   by each statement, and the elliptic generalized inequality is also defined on a subdomain
+   `D ⊆ Ω`, with the boundary condition on `∂D ∩ ∂Ω` (as used in Lemma 1.3.9 and (1.32)).
+   Boundary conditions in the classical sense use the continuous extension of the gradient to the
+   boundary. Remark 1.2.3 (p. 10) is proved for every open `Ω` and every `T`.
+
+7. **LL-D7. Limits, norms and normalisations.** `max_{Ω̄}`, `min_{Ω̄}` of continuous functions are
+   suprema and infima over `Ω` (equal for the continuous extension). Proposition 1.3.19 (p. 26):
+   `φ_1` is normalised by `sup_Ω φ_1 = 1` (the normalisation of the proof); "weakly in
+   `W^{2,p}(Ω)`" is stated for every `1 < p < ∞` as convergence of `∫ φ_1 g`, `∫ D_iφ_1 g`,
+   `∫ D_{ij}φ_1 g` for every `g ∈ L^{p'}(Ω)`, and "strongly in `C^1(Ω̄)`" as uniform convergence of
+   `φ_1` and `Dφ_1`. Lemma 2.2.1 (p. 37): each of the two equalities in (2.7) holds if and only if
+   `c` is independent of `x`.
+
+8. **LL-D8. Problem (2.4) and §2.2.** In (2.4) (p. 36) `c` is Hölder continuous on `Ω̄ × ℝ` for the
+   product metric (equivalent to parabolic Hölder continuity for a bounded periodic function) and
+   `1`-periodic in `t`. Corollary 2.2.11 (p. 44) assumes only `c ∈ C(Ω̄ × ℝ)`, as printed before it.
+   `λ(τ)` of Theorem 2.2.13 and Remark 2.2.15 (p. 45, p. 50) is the principal eigenvalue of the
+   problem on `Ω × [0, 1/τ]` printed before (2.24), equivalent to (2.24) by the change of variable
+   `t ↦ τt` stated in the book. Remark 2.2.2 (p. 38) is stated for every operator with continuous
+   `1`-periodic coefficients and every oblique `B = p^i D_i`. Remark 2.2.3 (p. 38): the paths of
+   `𝒮` take values in `Ω̄`.
+
+9. **LL-D9. The cone `𝕊_+` and Lemma 2.2.14 (p. 46).** `ζ ∈ C^{1,1}(C̄)` is read as: `ζ`, `ζ_t` and
+   `D_x ζ` extend continuously to `C̄`, and `D_x ζ(·, t)` is Lipschitz on `Ω̄` with one constant
+   for all `t ∈ [0, 1]`; this is implied by every reading of `C^{1,1}(C̄)` with a Lipschitz
+   gradient, so `𝕊_+` is at least as large. In Lemma 2.2.14, `u_τ`, `v_τ` are any positive
+   eigenfunctions in `𝕊_+` of `L_τ` and `L_τ^*` for one common real eigenvalue (which is then
+   `λ(τ)`), and the normalisation `∫ u_τ² = ∫ u_τ v_τ = 1` is not assumed (both sides of (2.27) are
+   linear in `u_τ v_τ`): weaker hypotheses.
+
+10. **LL-D10. Remarks formalized in part.** Remark 2.2.6 (p. 40): the comparison of `μ_1` with the
+    upper bound of (2.7); the pointer to Hutson et al. has no statement. Remark 2.2.9 (p. 42): the
+    two assertions about `c` independent of `t` ((2.19) holds, and `λ_1` is nondecreasing in `d`);
+    the conjecture is an open problem and is not stated. Remark 2.2.12 (p. 45): the second
+    sentence only (see LL-D11); the expansion of the first sentence and the pointer to [21] are
+    not stated. Remark 2.2.15 (p. 50): the Neumann case; the extension to other boundary
+    conditions has no statement. Remark 5.2.3 (p. 102): the dichotomy of Theorem 5.2.2 without the
+    bound (5.14), which involves `c`.
+
+11. **LL-D11. Remark 2.2.12 (p. 45): time regularity of `c`.** "It is shown in [2] that `λ_1` is
+    monotone non-decreasing for a sufficiently large diffusion rate `d`" is stated as: some
+    `d_0 > 0` with `λ_1` nondecreasing on `(d_0, ∞)`. The result of [2] (X. Bai, X. He, W.-M. Ni,
+    J. Eur. Math. Soc. 25 (2023) 4583–4637, Proposition 3.2) is stated for `h` with
+    `h_t ∈ L²((0, T); L²(Ω))`; the Lean statement assumes this of `c` (encoded as
+    `c(x, t) = c(x, 0) + ∫_0^t c_t(x, s) ds` with `c_t ∈ L²(Ω × (0, 1))`), in addition to the
+    Hölder continuity of (2.4).
+
+12. **LL-D12. §2.3: solutions and stability (pp. 51–53).** Solutions of (2.35) are classical, for
+    `t ≥ 0`, with initial data in `C(Ω̄)` (`IsCompetitionNeumannSolution`). "Globally
+    asymptotically stable among all solutions with `u_0 ≥, ≢ 0` and `v_0 ≥, ≢ 0`" (not defined in
+    the book) is Lyapunov stability together with global attraction, in the sup norm on `Ω̄`
+    (`IsCompetitionGloballyAsymptoticallyStable`), as for "locally asymptotically stable" in
+    Appendix E.1. The conclusions include the existence of the semi-trivial periodic solution
+    (`E_2 = (0, ṽ)`, resp. `E_1 = (ũ, 0)`, positive and `1`-periodic).
+
+13. **LL-D13. Theorems 2.3.1 and 2.3.2 (pp. 51, 53).** Theorem 2.3.1 is stated for `N ≥ 1` (for
+    `N = 0` the domain is a point and `u/v` is constant along solutions), and the function `m` it
+    produces is in addition Hölder continuous (stronger conclusion; the construction of the proof
+    gives it). Theorem 2.3.2: positivity of `m` is not assumed (weaker hypothesis; `∫∫ m > 0`
+    gives `E_1`, `E_2`); `m ∈ C^2` is `C^2` on `Ω̄ × ℝ`; in "`∂_{xt} m ≢ φ(x) g(t)`" the function
+    `φ` is read as `φ ∈ C(Ω̄; ℝ^N)` (printed `φ ∈ C(ℝ; ℝ)`, a misprint corrected in the errata), as
+    `∂_{xt} m = ∇_x ∂_t m` is vector-valued.
+
+14. **LL-D14. §5.1: nonnegative solutions.** Existence and uniqueness in §5.1 concern nonnegative
+    solutions: (5.4) is the standing hypothesis on `F` as printed (for `0 ≤ s_i ≤ R`), and the
+    solutions in Proposition 5.1.6, Corollary 5.1.9 and Remark 5.1.3 (pp. 97–98) are nonnegative.
+    In Corollary 5.1.9, the global existence of a nonnegative solution for every initial datum
+    `0 ≤ u_0 ≢ 0` in `C(Ω̄)` is part of the hypothesis (the a priori bounds that §5.1 takes for
+    granted). Proposition 5.1.12 (p. 99): `F` is differentiable in `u` with `F_u` continuous (needed
+    for (5.8)); the solutions there need not be nonnegative. Remark 5.1.3: "`F(x, u) ≤ C|u|`" as
+    printed (one-sided).
+
+15. **LL-D15. §5.2: initial data, convergence and splits.** "`u(x, t) → 0` regardless of the
+    initial conditions" (Theorem 5.2.2, part 1, p. 101; Remark 5.2.3) is stated for all nonnegative
+    initial data. Convergence as `t → ∞` (Theorems 5.2.2, 5.2.4) and the limits in `d` (Theorem
+    5.2.5, p. 104) are uniform on `Ω`, as `sup_{x∈Ω}` in Corollary 5.1.9; "positive equilibrium"
+    means `inf_Ω θ > 0`. Theorem 5.2.4 (p. 103) assumes `m ∈ C^α(Ω̄)`, the standing hypothesis of
+    (5.11), where the theorem prints `m ∈ C(Ω̄)` (a typo listed in the errata). Split statements: Proposition 5.1.6 (p. 97) is
+    split into finite `T` (the first part, in this release) and `T = ∞`; Theorem 5.2.2 into parts
+    1 and 2 (`lamlou_thm_5_2_2_i`, `lamlou_thm_5_2_2_ii`).
+
+16. **LL-D16. Misprints in statements.** The following statements are formalized with the
+    misprints corrected as listed among the typos of the errata. Remark 1.1.2(2) (p. 5): the
+    classical boundary inequality `B u ≤ 0` implies the generalized one for `u` of class `C^{2,1}`
+    up to `SΩ_T` (for `u` only in `C^{1,0}(Ω̄_T)` the implication fails: `u = −|t − t_0|^{1/2}`
+    with `p^0 = 0`); the statement `lamlou_rem_1_1_2_ii_v2` also assumes `Ω` open, as is the
+    domain of §1.1. Lemma 1.1.6 (p. 7): ellipticity `a^{ij} ξ_i ξ_j > 0` for `ξ ≠ 0`. Lemma 1.1.8
+    (p. 8): the class of `ũ ≥ 0` in `Q` with `ũ_t + L ũ ≥ 0` (printed `≤ 0`, the sign of the source,
+    G. M. Lieberman, *Second Order Parabolic Differential Equations*, 1996, Lemma 2.6, whose
+    operator `a^{ij} D_{ij} u + b^i D_i u + c u − u_t` has the opposite sign). Theorem 1.2.5
+    (p. 11): "on `Ω_T`" deleted. Theorem 1.3.6, item 4 (p. 15): eigenvalue of (1.23). Definition
+    3.1.1 (p. 60), used throughout §§3.1, 3.3: touching from below, `ũ ≤ u` in `U`, as in Chapter
+    1. Lemma 3.2.10 (p. 66): one constant `λ̄`. Remark 4.2.3 (p. 84): `H ≡ λ_1` (printed
+    `H(t) = e^{−λ_1 t}`) and `X_2 = {v_0 : ∫_Ω ψ_1 v_0 dx = 0}` (printed with `φ_1`), in accordance
+    with (4.22). Appendix C (pp. 273–278): (S2) and (S2′) for `x ∈ C`; `C ≠ {0}` in Lemma
+    C.1.2(5) and in the positivity of `r̃_C(f)` in Theorems C.1.3, C.2.1 (for `C = {0}`,
+    `r̃_C(f) = 0`); "`Φ_t` has a unique equilibrium" in Corollary C.2.3. Appendix E: Corollary
+    E.1.8, third condition, "a point `x ∈ C`" (p. 296); `D_2S_2(E_1) : X_2 → X_2` and
+    `D_1S_1(E_2) : X_1 → X_1` in Theorem E.1.17 and Corollary E.1.18 (p. 303). Proposition E.1.9
+    is cited as "Theorem E.1.9" on p. 51.
+
+17. **LL-D17. Comparison and monotonicity (Corollaries 1.2.1, 1.2.4, pp. 10–11).** Corollary 1.2.1
+    (`lamlou_cor_1_2_1_v2`) has two additional hypotheses: `v ∈ C^{1,0}(Ω̄ × (0, T])` (a derivative
+    `Dv`, continuous on `Ω̄ × (0, T]`, of `v(·, t)` at every point of `Ω × (0, T]`), and `∂_s f`
+    bounded above on `Ω̄_T × [−M, M] × ℝ^N` for every `M`, uniformly in the gradient variable. The
+    reduction to `f` decreasing in `u` by the factor `e^{−Kt}` (Problem 1.4.2(a), p. 28) uses this
+    bound, since the gradients of the touching functions are not a priori bounded. The printed
+    corollary, for a generalized subsolution and a generalized supersolution and `f` only `C^1` in
+    `(s, p)`, is not part of this release. The Hölder continuity of `f` in `(x, t)` is not assumed
+    (weaker hypothesis); `B(u − v) ≤ 0` in the generalized sense is the boundary part of
+    Definition 1.1.1(5) for `w = u − v`. Corollary 1.2.4 (p. 11): the coefficients are independent
+    of time (the proof compares `u(·, · + t_0)` with `u`), and both parts assume the same bound of
+    `∂_s f`; solutions are classical, with `B u = 0` classically and `u ∈ C^{1,0}(Ω̄ × (0, T])`.
+    The first part is stated for finite `T` (the case `T = ∞` follows) and gives monotonicity of
+    `t ↦ u(x, t)` on `[0, T]`. In the second part "`limsup < ∞`" is eventual boundedness,
+    `u(·, t) → u_∞` uniformly on `Ω̄`, and `u_∞` is differentiable in `Ω` and a strong solution of
+    (1.16), in `W^{2,q}(Ω)` for every `1 < q < ∞`, with `B u_∞ = 0` classically. For the
+    regularity of `p`, `p^0` in the second part see LL-E5.
+
+18. **LL-D18. §1.1: maximum principles and Remark 1.1.2 (pp. 5–8).** Theorem 1.1.3 (p. 6) and
+    Remark 1.1.4: `max_{Ω̄_T} u ≤ max_{PΩ_T} u^+` (resp. with `|u|`) is written without suprema:
+    every value `u(X)`, `X ∈ Ω̄_T`, is at most `u^+(Y)` for some `Y ∈ PΩ_T` (equivalent, as
+    `PΩ_T` is compact and `u` continuous). Theorems 1.1.3 and 1.1.9 (p. 8) are split into their
+    two parts. Lemma 1.1.6 (p. 7): `Ω` may be unbounded, and "interior point" is a point of
+    `Ω_T`. Theorem 1.1.7 (p. 7): the coefficients are read on `P_R`; "`liminf_{h→0+}` of the
+    difference quotient `> 0`" is a positive lower bound for all small `h > 0`. Lemma 1.1.8
+    (p. 8): the coefficients are read on `Q` (for `ε` see LL-E4). Remark 1.1.2 (p. 5), items 3
+    and 4: the maximum (resp. minimum) of two classical subsolutions (resp. supersolutions) has
+    the touching property of the generalized sense; its continuity on `Ω̄_T` is not asserted, as
+    the `u_i` are not assumed continuous there. Item 5 is formalized as four statements (sub- and
+    supersolutions, with and without the boundary condition): `A_i` is relatively open in `Ω̄_T`,
+    `∂A_i = closure A_i \ A_i`, `u_i` is continuous on `closure A_i ∩ Ω_T`, and `u_i := −∞` (resp.
+    `+∞`) outside `A_i`; with the boundary condition, `B u_i ≤ g` (resp. `≥ g`) holds on
+    `A_i ∩ SΩ_T` in the generalized sense, the continuity and the comparison on `∂A_i` are required
+    on `Ω̄ × (0, T]`, and the conclusion is (1.8) (resp. (1.9)) in the generalized sense for
+    `u ∈ C(Ω̄ × (0, T])`.
+
+19. **LL-D19. Harnack and local estimates (Theorems 1.2.5, 1.2.7, Corollary 1.2.8, pp. 11–13).**
+    Theorem 1.2.5 is split into (1.17) and (1.18) (`lamlou_thm_1_2_5_i`, `lamlou_thm_1_2_5_ii`). In
+    (1.17), `C_1` is chosen after `K` and `δ` and is independent of `u`; `u ∈ C(Ω̄_T)`, `u ≥ 0`, is
+    a strong solution in `W^{2,1}_{N+1,loc}`; `sup_K ≤ C_1 inf_K` is `u(x, s) ≤ C_1 u(y, t)` for
+    all points of `K`. In (1.18), `C_1` is chosen after `δ`, independent of `K` and `u`; the
+    statement assumes in addition `u ∈ C^{1,0}(Ω̄_T)` with `B u = 0` classically on `SΩ_T`, and a
+    modulus of continuity of `p`, `p^0` on `∂Ω × [0, T]` (for fixed `T` this is the continuity of
+    the standing assumptions), the form in which the source of the boundary Harnack inequality
+    (Húska 2006, (1.7)–(1.9)) controls the oscillation of the direction of `p`. Theorem 1.2.7 and
+    Corollary 1.2.8: `sup` is the essential supremum and the right side lies in `[0, ∞]`; no
+    measurability of `f` is assumed (for a nonmeasurable `f` the right side is infinite).
+    Corollary 1.2.8: `C` is chosen after `p`, `t_0` and a bound of `|b|`, `|c|`, uniformly in `b`,
+    `c`, `f`, `u` (the printed order already lets `C` depend on `t_0`); the Neumann condition holds
+    classically with `u ∈ C^{1,0}(Ω̄_T)`. For the constant of Theorem 1.2.7 see LL-E6.
+
+20. **LL-D20. §1.3: comparison and eigenvalue results (pp. 14–27).** Where a result assumes "the
+    hypotheses of Theorem 1.3.6" (Lemmas 1.3.9, 1.3.12, 1.3.13, Corollary 1.3.10, Remark 1.3.11),
+    the Lean statement assumes the standing setting without the Lipschitz condition of LL-E1
+    (weaker hypothesis), and the principal eigenvalue, where it occurs, is a hypothesis (LL-D1).
+    Lemmas 1.3.12, 1.3.13 (pp. 19–20): the assumption "`p^i ∈ C^{1+α}(Ω̄)`" printed before Lemma
+    1.3.12 is read for `i = 0, …, N`, so that also `p^0 ∈ C^{1+α}(Ω̄)` (needed for
+    `φ ∈ C^{2+α}(Ω̄)` by the Schauder theory, as in Lemma 1.3.14; listed in the errata),
+    `0 < α < 1`; "equality holds in (1.35)" (resp. (1.36)) means that `w` is a classical solution
+    of `L w = μ w`, `B w = 0`; in Lemma 1.3.13, `w ≥ 0` and `w ≢ 0` on `Ω̄`. Remark 1.3.7 (p. 15):
+    the solution is strong and positive in `Ω`. Remark 1.3.8 (p. 16): the weighted problem (1.24),
+    `β > 0` on `Ω̄`, is the problem with coefficients `β^{−1} a`, `β^{−1} b`, `β^{−1} c`, and "the
+    same conclusion" is items 1–4 of Theorem 1.3.6 for it. Remark 1.3.11 (p. 19): the first sentence
+    for a generalized strict supersolution (`L w > 0`); the second and third sentences with
+    "supersolution" in the generalized or in the strong sense. Proposition 1.3.17 and Remark
+    1.3.18 (p. 24): `c` is `α`-Hölder on `Ω̄` (the set `Ω_0 = {x ∈ Ω̄ : c(x) < sup_Ω c}` uses its
+    boundary values); `φ_1(d) > 0` in `Ω` is normalised by `sup_Ω φ_1(d) = 1`; "locally uniformly
+    in `Ω_0`" is relative to `Ω_0`, and `d → 0` is `d → 0+`. "Concentrates on the set where `c`
+    attains its global maximum value" is stated as: for every `δ > 0`, `φ_1(d) → 0` uniformly on
+    `{x ∈ Ω̄ : c(x) ≤ sup_Ω c − δ}` as `d → 0+`. Lemma 1.3.20 (p. 27): `N = 1`, `Ω = (0, L)`,
+    diffusion rate `d > 0`, drift `α`; `c` continuous on `[0, L]`, nonincreasing and nonconstant;
+    `μ_1(α)` is any function whose value at each `α` is the principal eigenvalue, and
+    "`∂μ_1/∂α > 0`" includes differentiability. Theorem 1.3.3 (p. 14) has the content and the Lean
+    encoding of Theorem B.3.1 (LL-D24).
+
+21. **LL-D21. Chapter 3: comparison for systems (Theorems 3.1.2, 3.1.4, 3.1.5, 3.3.1, 3.3.4,
+    pp. 60–70).** Each `L_k = −a_k^{ij} D_{ij} − b_k^j D_j` (no zero-order term) with its boundary
+    operator `B_k` satisfies the standing assumptions of Chapter 1, uniform ellipticity (1.3)
+    included; for the non-periodic theorems this asks `p_k · n > 0`, `p_k^0 ≥ 0` on
+    `∂Ω × [0, T]` (the book: on `SΩ_T`). Theorem 3.1.2 involves no boundary operator and uses the
+    interior part only. The generalized sense for systems (Definition 3.1.1, pp. 59–60) is that of
+    Chapter 1 for each component, with the coupling `∑_ℓ c_{kℓ} u_ℓ` evaluated at the touching
+    point. `inf_{Ω_T} c_{kℓ} > 0` is `ε ≤ c_{kℓ}` for some `ε > 0`. Split statements: Theorem 3.1.2
+    into its two conclusions, Theorem 3.3.1 into the main part with items 1–2 and the last part,
+    Theorem 3.3.4 into its two parts. Theorem 3.1.5 (p. 61): the boundary data `g_k` may depend on
+    `k`, and "`BΩ_T`" is `Ω × {0}`. Theorem 3.3.4 (p. 70): a sub- and a supersolution of (3.22) are
+    taken in the competitive order (`u_1` a subsolution and `v_1` a supersolution of their
+    equations, the reverse for `(u_2, v_2)`), the reading under which `v_1 ≥ v_2` can hold;
+    "`(u_1, v_1) ≢ (u_2, v_2)` in `Ω × {0}`" is a difference at some `x ∈ Ω`. See also LL-E9
+    (Remark 3.1.3), LL-E10 (regularity of `f_k`), LL-E11, LL-E12.
+
+22. **LL-D22. Chapter 3: eigenvalue problems (Theorems 3.2.1–3.2.6, 3.2.8, 3.3.2, 3.3.3, Remarks
+    3.2.3, 3.2.7, Lemmas 3.2.9, 3.2.10, Corollary 3.2.11, pp. 62–70).** `K ≥ 1`. The coefficients
+    "`a^{ij}, b^i, c, p^i, p^0`" of Theorems 3.2.4, 3.2.5 are read componentwise
+    (`a_k^{ij}, b_k^i, c_{kℓ}, p_k^i, p_k^0`); "`T`-periodic and continuous" is continuity on
+    `Ω̄_T` and periodicity on `Ω̄ × ℝ`, `∂Ω × ℝ`. Regularity of the boundary coefficients: the
+    periodic-parabolic statements (Theorems 3.2.1, 3.2.2, 3.3.2, 3.3.3, Remark 3.2.3) assume
+    `p_k`, `p_k^0` Lipschitz in `x` and Hölder of some order `θ ∈ (1/2, 1]` in `t`, as in LL-D3,
+    and the elliptic ones (Theorems 3.2.4, 3.2.5, 3.2.8, Lemmas 3.2.9, 3.2.10) Lipschitz on `∂Ω`,
+    as in LL-E1; the book states continuity. Corollary 3.2.11 has the Neumann condition. Eigenvalues
+    and eigenfunctions are encoded as in LL-D2, per component. Item 3 of Theorem 3.2.5 (printed
+    "in `Ω̄_T`") is on `Ω̄`. Theorems 3.3.2, 3.3.3: "`c_{12} ≤ 0` and `c_{21} ≤ 0` in `Ω`" and
+    "`max{c_{12}, c_{21}} < 0` in `Ω̄`" are read at every point of `Ω_T`, resp. `Ω̄_T`. Theorem 3.2.6
+    (p. 65): `N ≥ 1`; "simple" is algebraic multiplicity one; `Λ_1(C)` is the real eigenvalue with
+    `Re λ ≤ Λ_1(C)` for every eigenvalue `λ` (`IsPerronFrobeniusEigenvalue`). Remark 3.2.7: "any
+    matrix norm" is any norm on the space of `N × N` matrices, submultiplicative or not. Theorem
+    3.2.8 and Corollary 3.2.11 (pp. 65, 68): "the principal eigenvalue" is in the sense of Theorem
+    3.2.4, as a function of `d ∈ (0, ∞)^K` (resp. of `n`); `max{d_k} → 0` is `d → 0` within
+    `(0, ∞)^K`; `max_{x∈Ω̄} Λ_1(c(x))` is a least upper bound; convergence in `C(Ω̄)` is uniform
+    convergence of each `c^n_{kℓ}`. Lemmas 3.2.9, 3.2.10 (pp. 65–66): generalized sub- and
+    supersolutions of the elliptic system (not defined in the book) are taken componentwise in the
+    sense of Definition 1.2.2, with the coupling at the touching point, as in Definition 3.1.1; in
+    Lemma 3.2.10, "nonnegative and nontrivial" is `w_k ≥ 0` for every `k` and `w ≢ 0` (weaker than
+    every `w_k ≢ 0`).
+
+23. **LL-D23. Chapter 4 (pp. 75–86).** The coefficients satisfy (4.1)–(4.3) and (4.20):
+    `(a^{ij}, b^i, c, p^0) ∈ X_coeff` with time-dependent `a^{ij}(x, t)` (as in (4.15), (4.17); the
+    text prints `a^{ij}(x)`), `(a^{ij})` symmetric, and `p^0 ∈ C^{1+β,(1+β)/2}(∂Ω × ℝ)` as the
+    restriction of a function on `Ω̄ × ℝ`; the normalisation `|Ω| = 1` (p. 81) is not assumed.
+    Theorem 4.2.2 (pp. 81–82): assertions 1, 2, 3 are separate statements
+    (`lamlou_thm_4_2_2_harnack`, `lamlou_thm_4_2_2_decomposition`,
+    `lamlou_thm_4_2_2_exponential_separation`), each for every triple `(φ, ψ, H)` with
+    `φ, ψ ∈ C^{2+β,1+β/2}(Ω̄ × ℝ)` and `H` bounded and `β/2`-Hölder satisfying (4.18)–(4.19); the
+    existence and uniqueness of the triple is not part of this release. In (4.19)
+    `∫_Ω φψ dx = 1` holds for every `t`. Solutions of (4.23) are classical in `Ω̄ × (t_0, ∞)` with
+    the initial value taken in `L²(Ω)`; sup norms are written through bounds (`|u_0| ≤ M` on `Ω̄`
+    gives `|u(·, t)| ≤ C_2 e^{−γ(t − t_0)} M`), with `C_2`, `γ` independent of `t_0`, `t`, `u_0`.
+    Assertion 2: forward invariance of `X^1(t)`, `X^2(t)` for solutions with initial values in
+    `X^1(t_0)`, `X^2(t_0)`, and `L²(Ω) = X^1(t) ⊕ X^2(t)` as the existence of exactly one `k` with
+    `f − kφ(·, t) ∈ X^2(t)`. Corollary 4.3.3 (p. 86) has the statement of assertion 3. Lemma 4.3.1
+    (p. 85): `G` convex and `C^2`, `u` a positive classical solution, (4.32) as a derivative at
+    every `t > t_0`. Remark 4.3.2 (p. 86): `G` convex without differentiability, `G''` the a.e.
+    derivative of the right derivative, and (4.32) with `≤` in integrated form over
+    `[t_1, t_2] ⊂ (t_0, ∞)`. Remark 4.2.3 (pp. 84–85), time-independent coefficients: first part,
+    `H` is a constant `λ_1` and `φ`, `ψ` are independent of `t` (misprints LL-D16); second part,
+    decay of `e^{−(L − c)t}` on `X² ∩ C(Ω̄)` at the rate `λ_1 + γ` with `λ_1 = H(0)`, for `t > 0`.
+    The sentence on time-periodic coefficients has no precise statement and is not formalized.
+
+24. **LL-D24. Appendix B and Theorem 1.3.3 (pp. 14, 258–259).** `X` is a real Banach space; a
+    compact linear operator is a bounded operator mapping bounded sets to relatively compact sets;
+    `r(T)` is the limit (B.1); `X^*` is the continuous dual and `T^* f = f ∘ T`. Theorem B.3.2:
+    assertion 1 is stated for `X ≠ {0}` (for `X = {0}`, `r(T) = 0`); simplicity is geometric, as
+    printed; complex eigenvalues are those of the complexification. Theorem B.3.4: `λ` is real.
+    Theorem 1.3.3 is identical to Theorem B.3.1.
+
+25. **LL-D25. Appendix C (pp. 273–278).** `C ⊆ K` is a closed cone; `S` is defined on `X` and only
+    its values on `C` are used; a compact map sends bounded subsets of `C` to precompact sets
+    (continuity not included); the Fréchet derivative at `0` is taken within `C`; `r̃_C(f)` is the
+    Bonsall cone spectral radius, with values in `[0, ∞]`; "exactly one of the alternatives"
+    (Corollaries C.1.5, C.2.3) is an exclusive disjunction. Semiflows (§C.2): `(t, x) ↦ Φ_t(x)` is
+    continuous on `[0, ∞) × C`, an equilibrium is fixed by every `Φ_t`, and convergence is along
+    real `t → ∞`. Continuity of the limit maps: as decided in the errata, the map `f` of (S4) is
+    assumed continuous on `C` (Lemma C.1.2, Theorem C.1.3, the (S4) alternative of Corollary
+    C.1.5), and in (S4′) every `f_t`, `t > 0`, is continuous (Theorem C.2.1, the (S4′) alternative
+    of Corollary C.2.3; continuity of `f_1` would suffice). The proof of Lemma C.1.2(5) uses
+    Corollary B.4.4, which is stated for continuous maps, and continuity of the limit map is not
+    automatic (example in the errata); whether the printed statements hold without it is open. See
+    also LL-E13, LL-E14 and the misprints in LL-D16.
+
+26. **LL-D26. Appendix E, §E.1 (pp. 291–303).** `X = X_1 × X_2` carries the product norm (any
+    equivalent norm gives the same statements); `K = X_1^+ × (−X_2^+)`; `S` is defined on `X` and
+    only its values on `C = C_1 × C_2` are used; `ω(x)` is the set of limits of subsequences of
+    `S^n(x)`; a positive fixed point is a fixed point in `Int C` (p. 293); "continuously
+    differentiable near `E_i`" is `C^1` on `U ∩ C` for a neighbourhood `U` of `E_i`, with
+    derivatives within `C`; "strongly positive w.r.t. `C_j`" is `T(C_j \ {0}) ⊆ Int C_j`.
+    "Locally asymptotically stable relative to `I`" (not defined in the book) is Lyapunov stability
+    with local attractivity within `I`; in Theorem E.1.16 and Corollary E.1.18 it is taken relative
+    to `C`, equivalent at points of `Int C`. "A unique positive fixed point `E^*` with
+    `S^n(x) → E^*`" is: exactly one positive fixed point, and it attracts every `x ∈ C` with
+    `x_1, x_2 ≠ 0`. Theorem E.1.7 (p. 294): "exactly one" is an exclusive disjunction; Theorem
+    E.1.15 (p. 302): the trichotomy is "at least one of" (what the proof shows). Corollary E.1.8
+    (p. 296): "both unstable relative to `I`" (not defined in the book) is stated as "neither is
+    locally asymptotically stable relative to `I`", which follows from either reading of
+    instability (not Lyapunov stable; repelling, as glossed on p. 296), so the statement contains
+    the printed one. Corollary E.1.10 (p. 298): "linearly unstable" is the disjunction of the
+    conditions of Proposition E.1.9 (at `E_2`; the symmetric conditions at `E_1`). Proposition
+    E.1.9 (p. 297): `B_δ(E_2)` (defined in the book only for `E_0`) is the closed `δ`-ball about
+    `E_2` within `{0} × C_2`. Lemma E.1.4 (p. 293) assumes only the setting and (H3), as printed.
+    Lemma E.1.5 (p. 294): the first half only (`E_0` is the only fixed point in `B_δ(E_0)`), under
+    the setting, (H2) and `x̂_i ∈ Int C_i`; the index assertion `i(S, B_δ(E_0), I) = 0`, which
+    needs the index of Appendix A, is not formalized. Lemma E.1.11 (p. 298) assumes (H1)–(H4)
+    (added hypothesis): the lemma lists none, but `E_2` is defined through (H3) and the proof uses
+    (H1) and (H3). Lemma E.1.14 (p. 300): an isolated fixed point has a neighbourhood containing no
+    other fixed point of `C`.
+
 ## Proof routes
 
 Where a Lean proof follows a route different from the book's, the statement is unaffected; the
@@ -519,6 +1060,6 @@ half-space models reduced to Krylov's whole-space theory.
 
 ## Outside scope
 
-The Lam–Lou book (a later release). Sources consulted only as
+The parts of the Lam–Lou book not listed in `LamLou/README.md` (later releases). Sources consulted only as
 references (cited with "See also" in the code, not checked against the original): Evans; Evans–
 Gariepy; Adams–Fournier; Ladyzhenskaya–Solonnikov–Ural'tseva; Stein; McShane.

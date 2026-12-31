@@ -17,11 +17,11 @@ import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 /-!
 # The Hopf boundary point lemma for strong supersolutions
 
-The second step of the proof of Lam–Lou, Lemma 1.3.5: "In the latter case `w > 0` in `Ω` and
-`w(x₀) = 0` for some `x₀ ∈ ∂Ω`. By the Hopf boundary lemma, this implies that `Bw = pⁱDᵢw` …
-at `x₀`", with the footnote: "By the Alexandrov–Bakelman–Pucci maximum principle [16,
-Theorem 9.1], one can repeat the proof of [16, Lemma 3.4] … to compare the supersolution `w` (in
-the strong sense) with the barrier function."
+The second step of the proof of Lam–Lou, Lemma 1.3.5: in the remaining case `w > 0` in `Ω` and
+`w(x₀) = 0` at some `x₀ ∈ ∂Ω`, and the Hopf boundary lemma is applied to `Bw = pⁱDᵢw` at
+`x₀`. A footnote explains that, by the Alexandrov–Bakelman–Pucci maximum
+principle [16, Theorem 9.1], the proof of [16, Lemma 3.4] can be repeated to compare the
+strong supersolution `w` with the barrier function.
 
 Lean route. The comparison of `w` with the barrier `εh` in the annulus
 `A = B_R(y) \ B̄_{R/2}(y)` needs a weak maximum principle for `W^{2,n}` strong subsolutions with

@@ -11,9 +11,9 @@ import Mathlib.Algebra.Order.Floor.Semiring
 /-!
 # From a local forward Harnack inequality to compact sets (internal)
 
-Abstract form of the chaining step in the proof of Lam–Lou, Theorem 1.2.5, (1.17): "For each
-compact set `K ⊂ Ω` and `δ > 0`, there exists a `C_1 = C_1(K)` such that (1.17)
-`sup_K u(·, s) ≤ C_1 inf_K u(·, t)` for every `s, t ∈ [0, T]` satisfying `s ≥ δ`, `t − s ≥ δ`."
+Abstract form of the chaining step in the proof of Lam–Lou, Theorem 1.2.5, (1.17): for every
+compact `K ⊂ Ω` and `δ > 0` there is `C_1 = C_1(K)` with (1.17)
+`sup_K u(·, s) ≤ C_1 inf_K u(·, t)` whenever `s, t ∈ [0, T]`, `s ≥ δ` and `t − s ≥ δ`.
 
 The local input is a forward Harnack inequality at one scale `r`: `u(x, s) ≤ H u(y, t)` whenever
 `x, y` lie in a fixed compact `C ⊆ Ω`, `dist y x ≤ r`, `s ≥ δ`, `t ≤ T` and

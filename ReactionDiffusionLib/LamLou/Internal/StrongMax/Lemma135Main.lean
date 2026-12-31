@@ -14,8 +14,8 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.ContinuousRepresentative
 # Lam–Lou, Lemma 1.3.5 in the setting of Chapter 1 (internal form)
 
 K.-Y. Lam and Y. Lou, *Introduction to Reaction-Diffusion Equations*, Springer 2022, Lemma 1.3.5
-(p. 15): "Let `p > N`. Suppose `w ∈ W^{2,p}(Ω)` is a nonnegative, strong solution to `L w ≥ 0`
-in `Ω`, `B w ≥ 0` on `∂Ω`. If `inf_Ω w = 0`, then `w ≡ 0` in `Ω̄`."
+(p. 15): for `p > N`, a nonnegative strong solution `w ∈ W^{2,p}(Ω)` of `L w ≥ 0` in `Ω`,
+`B w ≥ 0` on `∂Ω` with `inf_Ω w = 0` satisfies `w ≡ 0` in `Ω̄`.
 
 This file derives the statement in the standing setting of Chapter 1 (smooth bounded domain,
 coefficients continuous on `Ω̄`, uniform ellipticity, `pⁱnᵢ > 0`) from the internal form

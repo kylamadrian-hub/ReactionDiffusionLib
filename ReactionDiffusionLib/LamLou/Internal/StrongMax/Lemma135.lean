@@ -11,8 +11,8 @@ import ReactionDiffusionLib.LamLou.Internal.StrongMax.SmoothW2p
 /-!
 # The touching lemma for strong solutions (internal form of Lam–Lou, Lemma 1.3.5)
 
-Lam–Lou, Lemma 1.3.5: "Let `p > N`. Suppose `w ∈ W^{2,p}(Ω)` is a nonnegative, strong solution
-to `𝓛w ≥ 0` in `Ω`, `𝓑w ≥ 0` on `∂Ω`. If `inf_Ω w = 0`, then `w ≡ 0` in `Ω`."
+Lam–Lou, Lemma 1.3.5: for `p > N`, a nonnegative strong solution `w ∈ W^{2,p}(Ω)` of `𝓛w ≥ 0`
+in `Ω`, `𝓑w ≥ 0` on `∂Ω` with `inf_Ω w = 0` vanishes identically in `Ω`.
 
 This file assembles the two steps of the book's proof: interior strong positivity
 (`eqOn_zero_or_pos_of_bookOp_nonneg`) and the Hopf lemma at a boundary zero
