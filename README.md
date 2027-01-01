@@ -539,8 +539,7 @@ Liu–Liu–Lam 10, Lam–Lou 26, own statements 4). The main items:
 * **Girardin–Lam, Lemma 4.18 (GL-E1).** The interface asserted by Lemma 4.18 does not exist for
   large times (the profile `χ_c` decays more slowly than the lemma uses). The lemma enters only
   the proof of Proposition 1.4, used for Theorem 1.2; the Lean proof of Theorem 1.2 uses a
-  modified profile `χ̂` and the theorems hold as stated. An erratum by the authors is
-  in preparation.
+  modified profile `χ̂` and the theorems hold as stated.
 * **Calvez–Lam (CL-E1, CL-D1).** The hypothesis `u ≥ 0` (or `u` bounded below) on viscosity
   solutions is implicit throughout the paper and is missing from the printed statement of
   Proposition 14 (a typo, CL-E1). The formalization does not use Proposition 14. Theorem 2 is

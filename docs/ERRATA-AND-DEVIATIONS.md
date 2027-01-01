@@ -249,8 +249,7 @@ every one is proved in Lean with the axioms `propext`, `Classical.choice`, `Quot
    which also replaces the left part `α_L` and Lemma 4.17. With `χ̂` in place of `χ_c`, the
    construction gives Proposition 1.4 with `(1 − a)/2` replaced by `k` in item (6) (the printed
    item when `λ(c)² < (1 − a)/2`, i.e. `c > 3√((1 − a)/2)`), which is all that the proof of
-   Theorem 1.2 uses. An erratum by the authors, with a proof of Theorem 1.2 by comparison with a
-   scalar Fisher–KPP equation in a shifting habitat, is in preparation.
+   Theorem 1.2 uses.
 
 ### Deviations
 
