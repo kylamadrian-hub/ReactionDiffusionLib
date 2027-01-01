@@ -251,6 +251,15 @@ every one is proved in Lean with the axioms `propext`, `Classical.choice`, `Quot
    item when `λ(c)² < (1 − a)/2`, i.e. `c > 3√((1 − a)/2)`), which is all that the proof of
    Theorem 1.2 uses.
 
+   *Alternative route (not formalized).* Theorem 1.2 can also be proved without Proposition 1.4
+   by comparison with a scalar Fisher–KPP equation in a shifting habitat. Suppose
+   `c₁ < f(c₂)` and fix `s ∈ (max(2, c₁), f(c₂))`. Since `u ≥ 0`, `v` lies below a front of
+   speed `c₁`, so `∂ₜu − ∂ₓₓu ≥ u(g(x − st) − u)` for a nondecreasing habitat `g` from `1 − a`
+   to `1`. By Theorem 1.4 of É. Bouin, K.-Y. Lam and C.-H. Wu, *Logarithmic corrections and
+   interacting fronts in shifting environments and competition systems* (arXiv:2610.26702), the
+   solutions of this scalar problem spread at speed `f⁻¹(s) > c₂`; a comparison on the half-line
+   `x > 0` and the limiting argument of §3.1 then contradict the definition of `c₂`.
+
 ### Deviations
 
 1. **GL-D1. Lemma 4.11 (p. 1308) and §4.3.2 (p. 1316): reading of `χ_c`.** In Lemma 4.11 and

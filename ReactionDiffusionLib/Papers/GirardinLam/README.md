@@ -256,6 +256,9 @@ One erratum and one reading are recorded in
 Lemma 4.18 is false as printed (the profile $\underline{\chi_c}$ decays more slowly than the
 lemma uses); it enters only the proof of Proposition 1.4, which is used only for Theorem 1.2.
 The theorems hold as stated, and the Lean proof avoids the lemma as described above.
+Another proof of Theorem 1.2 that avoids Proposition 1.4, by comparison with a scalar
+Fisher–KPP equation in a shifting habitat, follows from Theorem 1.4 of Bouin–Lam–Wu
+(arXiv:2610.26702); it is outlined in the same document and is not formalized.
 
 ## How to check
 
