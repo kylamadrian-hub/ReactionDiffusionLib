@@ -12,6 +12,32 @@ only be weakened or encoded equivalently. Proofs may take a different route from
 Everything is proved from Mathlib, PaperLib, Tau Ceti and ReactionDiffusionLib, using only the axioms `propext`,
 `Classical.choice` and `Quot.sound`.
 
+## Roadmap
+
+Status on 31 December 2026. "Proved" means that every numbered result of the named section is a
+theorem in Lean, checked by the kernel, with no `sorry`. Order: Chapters 4–5, then the
+appendices, then Chapters 6–10. Everything proved is in this folder; statements whose proofs are
+not finished are not published and are added when they are proved.
+
+| Part of the book | Status |
+| --- | --- |
+| **Ch. 1** The Maximum Principle and the Principal Eigenvalues for Single Equations | **Proved, in this folder**: all numbered results of §§1.1–1.3 (43 statements; theorems, lemmas, propositions, corollaries and remarks with mathematical content). Corollary 1.2.1 is proved with the additional hypothesis `v ∈ C^{1,0}` (see LL-D17). |
+| Húska (2006), Lemmas 3.1, 3.2, 3.5, Propositions 3.6, 3.7 | Proved, in this folder; used in Chapter 1. |
+| **Ch. 2** The Principal Eigenvalue for Periodic-Parabolic Problems | **Proved, in this folder**: all numbered results of §§2.1–2.3 (17 statements). |
+| **Ch. 3** The Maximum Principle and the Principal Eigenvalue for Systems | **Proved, in this folder**: all numbered results of §§3.1–3.3 (22 statements). |
+| **Ch. 4** The Principal Floquet Bundle for Parabolic Equations | Proved: Theorem 4.2.2, assertions 1–3 (Harnack inequality, decomposition, exponential separation), Remarks 4.2.3, 4.3.2, Lemma 4.3.1, Corollary 4.3.3, in this folder. To go: Theorems 4.1.2, 4.1.4 and the existence and uniqueness part of Theorem 4.2.2; Theorem 4.3.4 waits for parabolic Hölder spaces on $\bar\Omega\times\mathbb{R}$. |
+| **Ch. 5** The Logistic Equation With Diffusion | 11 of 16 statements proved, **in this folder** (table below). To go: Theorem 5.1.2, Proposition 5.1.6 (second part), Proposition 5.1.8, Proposition 5.1.13. |
+| **Ch. 6** Spreading in Homogeneous and Shifting Environments | Planned. |
+| **Ch. 7** The Lotka–Volterra Competition-Diffusion Systems for Two Species | Planned. |
+| **Ch. 8** Dynamics of Phytoplankton Populations | Planned. |
+| **Ch. 9** Elements of Adaptive Dynamics | Planned. |
+| **Ch. 10** Selection-Mutation Models | Planned. |
+| **App. A** The Fixed Point Index | Next after Ch. 4–5. |
+| **App. B** The Krein–Rutman Theorem | §B.3 proved, in this folder (Theorems B.3.1, B.3.2, B.3.4). §B.4 (Theorem B.4.1 and its lemmas and corollaries): next after Ch. 4–5. |
+| **App. C** Subhomogeneous Dynamics | Proved, in this folder (all of App. C): Lemma C.1.2, Theorems C.1.3, C.2.1, Corollaries C.1.4, C.1.5, C.2.2, C.2.3. |
+| **App. D** Existence of Connecting Orbits | Next after Ch. 4–5. |
+| **App. E** Abstract Competition Systems in Ordered Banach Spaces | §E.1 proved, in this folder (Lemmas E.1.4, E.1.5, E.1.11, E.1.14, Theorems E.1.7, E.1.15–E.1.17, Proposition E.1.9, Corollaries E.1.8, E.1.10, E.1.18). §E.2 (continuous-time systems): next after Ch. 4–5. |
+
 ## What is in this folder now
 
 | Folder | Contents |
@@ -156,32 +182,6 @@ LL-D17. The oblique-derivative problem has its own Palomar entry; see
 The differences from the printed statements (errata LL-E1–LL-E14, deviations LL-D1–LL-D26) are in
 [`docs/ERRATA-AND-DEVIATIONS.md`](../../docs/ERRATA-AND-DEVIATIONS.md#lamlou); each declaration's
 docstring also lists its encoding choices.
-
-## Roadmap
-
-Status on 31 December 2026. "Proved" means that every numbered result of the named section is a
-theorem in Lean, checked by the kernel, with no `sorry`. Order: Chapters 4–5, then the
-appendices, then Chapters 6–10. Everything proved is in this folder; statements whose proofs are
-not finished are not published and are added when they are proved.
-
-| Part of the book | Status |
-| --- | --- |
-| **Ch. 1** The Maximum Principle and the Principal Eigenvalues for Single Equations | **Proved, in this folder**: all numbered results of §§1.1–1.3 (43 statements; theorems, lemmas, propositions, corollaries and remarks with mathematical content). Corollary 1.2.1 is proved with the additional hypothesis `v ∈ C^{1,0}` (see LL-D17). |
-| Húska (2006), Lemmas 3.1, 3.2, 3.5, Propositions 3.6, 3.7 | Proved, in this folder; used in Chapter 1. |
-| **Ch. 2** The Principal Eigenvalue for Periodic-Parabolic Problems | **Proved, in this folder**: all numbered results of §§2.1–2.3 (17 statements). |
-| **Ch. 3** The Maximum Principle and the Principal Eigenvalue for Systems | **Proved, in this folder**: all numbered results of §§3.1–3.3 (22 statements). |
-| **Ch. 4** The Principal Floquet Bundle for Parabolic Equations | Proved: Theorem 4.2.2, assertions 1–3 (Harnack inequality, decomposition, exponential separation), Remarks 4.2.3, 4.3.2, Lemma 4.3.1, Corollary 4.3.3, in this folder. To go: Theorems 4.1.2, 4.1.4 and the existence and uniqueness part of Theorem 4.2.2; Theorem 4.3.4 waits for parabolic Hölder spaces on $\bar\Omega\times\mathbb{R}$. |
-| **Ch. 5** The Logistic Equation With Diffusion | 11 of 16 statements proved, **in this folder** (table above). To go: Theorem 5.1.2, Proposition 5.1.6 (second part), Proposition 5.1.8, Proposition 5.1.13. |
-| **Ch. 6** Spreading in Homogeneous and Shifting Environments | Planned. |
-| **Ch. 7** The Lotka–Volterra Competition-Diffusion Systems for Two Species | Planned. |
-| **Ch. 8** Dynamics of Phytoplankton Populations | Planned. |
-| **Ch. 9** Elements of Adaptive Dynamics | Planned. |
-| **Ch. 10** Selection-Mutation Models | Planned. |
-| **App. A** The Fixed Point Index | Next after Ch. 4–5. |
-| **App. B** The Krein–Rutman Theorem | §B.3 proved, in this folder (Theorems B.3.1, B.3.2, B.3.4). §B.4 (Theorem B.4.1 and its lemmas and corollaries): next after Ch. 4–5. |
-| **App. C** Subhomogeneous Dynamics | Proved, in this folder (all of App. C): Lemma C.1.2, Theorems C.1.3, C.2.1, Corollaries C.1.4, C.1.5, C.2.2, C.2.3. |
-| **App. D** Existence of Connecting Orbits | Next after Ch. 4–5. |
-| **App. E** Abstract Competition Systems in Ordered Banach Spaces | §E.1 proved, in this folder (Lemmas E.1.4, E.1.5, E.1.11, E.1.14, Theorems E.1.7, E.1.15–E.1.17, Proposition E.1.9, Corollaries E.1.8, E.1.10, E.1.18). §E.2 (continuous-time systems): next after Ch. 4–5. |
 
 ## Corrections
 
